@@ -150,6 +150,19 @@ const APARTMENTS = [
     nameHe: 'צימר ט״ז 8',
     nameEn: 'Tet-Zayin 8',
   },
+  {
+    // twenty-one photos from 1536 px sources, so the largest file of each is the 1280 one
+    id: 'villa-bechaf-hei',
+    second: 'dining-hall',
+    secondWidth: 1280,
+    photos: 21,
+    maxGuests: 14,
+    bathrooms: 3,
+    kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'view', 'courtyard'],
+    gridSrc: FULL_SRC,
+    nameHe: 'הווילה בכ"ה',
+    nameEn: "Villa B'Chaf-Hei",
+  },
 ];
 
 const LOCALES = [

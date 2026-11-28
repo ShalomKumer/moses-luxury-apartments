@@ -56,9 +56,11 @@ Every real apartment lists **Wi-Fi** in its features (he: "אינטרנט אלח
   on how many (the user, 2026-11-18: the source folders hold 14 to 40 photos); only the five of the grid weigh anything on a page, so more is possible
   while the weight check still passes. A phone's page shows the main photo and three small ones.
 
-- **A photo made or edited by AI is not used** (the user, 2026-11-03). I look for the marks in the file (a Content Credentials record, a
-  tool name) and for a picture that looks like an edited copy of another (a new sky, lights added, things removed); such a photo stays out
-  and the plan says so, with the reason. A phone screenshot or a WhatsApp copy is used only when no original exists, and the rights row says
+- **Light and colour edits only, in any tool** (the user, 2026-11-28; this replaces the 2026-11-03 rule that no AI-edited photo is used).
+  No object, furniture, device, picture, plant or window view may be added, removed or replaced. I look for the marks in the file (a Content
+  Credentials record, a tool name) and compare a marked photo with the original of the same spot; one where something changed stays out and
+  the plan says so, with the reason. A photo with no original to compare goes up only after the user or the owner confirms that it shows the
+  apartment as it is, and its rights row says so. The site carries no note about the editing. A phone screenshot or a WhatsApp copy is used only when no original exists, and the rights row says
   the original is to be sent. A source narrower than 1280 px gets only the 640 and 960 files, and its `src` is the 960 one.
 
 ## What I do with it
