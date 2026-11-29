@@ -81,6 +81,8 @@ function monthSection(month: YearMonth, o: RenderOptions): HTMLElement {
   heading.id = `cal-${month.year}-${month.month}`;
   const table = element('table', 'cal__grid');
   table.setAttribute('aria-labelledby', heading.id);
+  // a finished stay: the styles draw the band between its two ends
+  if (o.range.end) table.dataset.ranged = '';
   const head = element('thead');
   head.append(weekdayHeadings(o.locale));
   const body = element('tbody');

@@ -54,6 +54,8 @@ describe('no availability for visitors', () => {
     'src/components/booking/DateRangePicker.astro',
     'src/components/booking/calendar-render.ts',
     'src/components/booking/picker-controller.ts',
+    'src/components/booking/picker-position.ts',
+    'src/components/booking/stay-header.ts',
   ];
 
   /** A file's code without its comments, so a comment may explain what the picker does not do. */

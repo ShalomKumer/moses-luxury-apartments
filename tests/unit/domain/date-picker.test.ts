@@ -10,7 +10,7 @@ import {
   viewMonthFor,
 } from '@domain/dates/calendar-month';
 import { isNavigationKey, navigate } from '@domain/dates/day-navigation';
-import { EMPTY_RANGE, isBetween, pickDay, rangeNights } from '@domain/dates/range-selection';
+import { EMPTY_RANGE, isBetween, pickDay, rangeNights, removeEnd } from '@domain/dates/range-selection';
 
 describe('calendar months', () => {
   it('knows the length of every month, leap years included', () => {
@@ -193,5 +193,21 @@ describe('which months the calendar shows', () => {
     expect(viewMonthFor('2027-01-05', view, today, 1)).toEqual({ year: 2027, month: 1 });
     expect(viewMonthFor('2027-03-05', view, today, 2)).toEqual({ year: 2027, month: 2 });
     expect(viewMonthFor('2026-11-20', view, today, 2)).toEqual({ year: 2026, month: 11 });
+  });
+});
+
+describe('removing one end of a stay (the x beside each date)', () => {
+  const stay = { start: '2027-01-28', end: '2027-01-30' };
+
+  it('removing the check-out keeps the check-in', () => {
+    expect(removeEnd(stay, 'end')).toEqual({ start: '2027-01-28', end: null });
+  });
+
+  it('removing the check-in removes the stay: a check-out never stands alone', () => {
+    expect(removeEnd(stay, 'start')).toEqual({ start: null, end: null });
+  });
+
+  it('removing from an empty choice changes nothing', () => {
+    expect(removeEnd({ start: null, end: null }, 'end')).toEqual({ start: null, end: null });
   });
 });

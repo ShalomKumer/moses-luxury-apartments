@@ -21,6 +21,11 @@ export function pickDay(range: Range, day: DateKey): Range {
   return { start: range.start, end: day };
 }
 
+/** Takes one date out of the choice. A check-out never stands alone, so removing the check-in empties both. */
+export function removeEnd(range: Range, which: 'start' | 'end'): Range {
+  return which === 'start' ? EMPTY_RANGE : { start: range.start, end: null };
+}
+
 /** Tells whether a day lies between the check-in and the check-out (the ends themselves are not in between). */
 export function isBetween(range: Range, day: DateKey): boolean {
   return Boolean(range.start && range.end && day > range.start && day < range.end);
