@@ -30,8 +30,14 @@ export const he = {
   },
   nav: {
     main: 'ניווט ראשי',
-    cabins: 'הדירות',
+    cabins: 'הדירות שלנו',
+    about: 'אודות',
+    safed: 'קצת על צפת',
+    management: 'ניהול נכסים',
     contact: 'יצירת קשר',
+    menu: 'תפריט',
+    close: 'סגירה',
+    drawer: 'תפריט האתר',
     breadcrumb: 'פירורי לחם',
     allCabins: 'כל הדירות',
   },
@@ -74,6 +80,14 @@ export const he = {
         'check-in-past': 'תאריך הכניסה כבר עבר.',
         'check-out-not-after': 'תאריך היציאה צריך להיות אחרי תאריך הכניסה.',
       },
+    },
+    // the two sentences are the user's own, from the "about" page (content/pages/he/about.md), word for word
+    about: {
+      heading: 'קצת עלינו',
+      story:
+        'כבר קרוב ל־13 שנה שאנחנו מארחים באהבה משפחות, זוגות וקבוצות מכל רחבי הארץ והעולם, ומעניקים להם חופשה מיוחדת שמשלבת יוקרה, נוחות, פרטיות ואווירה צפתית קסומה.',
+      goal: 'המטרה שלנו פשוטה: שתגיעו כאורחים, תרגישו בבית, ותעזבו עם זיכרונות יפים ורצון לחזור שוב.',
+      more: 'עוד עלינו',
     },
     cabinsHeading: 'הדירות',
     moreApartments: {
@@ -174,13 +188,13 @@ export const he = {
     heading: 'יצירת קשר',
     whatsapp: 'וואטסאפ',
     newTabHint: '(נפתח בכרטיסייה חדשה)',
+    whatsappFloat: 'שליחת הודעה בוואטסאפ',
     whatsappMessage: 'שלום, יש לי שאלה על {name}.',
   },
   footer: {
     legalHeading: 'מידע ומדיניות',
   },
   legal: {
-    toc: 'בעמוד הזה',
     draft: 'טיוטה.',
     coordinator: {
       heading: 'רכז הנגישות',

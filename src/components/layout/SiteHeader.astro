@@ -1,10 +1,18 @@
 ---
-/** The logo, the main navigation and the language switch. */
+/**
+ * The logo and the main menu (docs/design/menu.md). A wide screen shows the links beside the logo and the language switch
+ * at the far end; a narrow one shows a "menu" button that opens the side drawer. Without JavaScript the row stays at every
+ * width, because a button that cannot open anything would take the links away. With it, the bar leaves on the way down and
+ * comes back on the way up (header-reveal.ts).
+ */
+import Icon from '@components/ui/Icon.astro';
 import { SITE } from '@config/site';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 import { localizedPath } from '@i18n/paths';
 import LanguageSwitch from './LanguageSwitch.astro';
+import MenuDrawer from './MenuDrawer.astro';
+import NavLinks from './NavLinks.astro';
 
 interface Props {
   locale: Locale;
@@ -20,28 +28,39 @@ const home = localizedPath('/', locale);
   <div class="container site-header__inner">
     <a class="site-header__logo" href={home}>
       <img
-        src={SITE.logo.name.src}
+        src={SITE.logo.full.src}
         alt={t.brand.logoAlt}
-        width={SITE.logo.name.width}
-        height={SITE.logo.name.height}
+        width={SITE.logo.full.width}
+        height={SITE.logo.full.height}
         decoding="async"
       />
     </a>
-    <nav aria-label={t.nav.main}>
+    <nav class="site-header__nav" aria-label={t.nav.main}>
       <ul role="list" class="site-header__links">
-        <li>
-          <a href={`${home}#cabins`}>{t.nav.cabins}</a>
-        </li>
-        <li>
-          <a href={`${home}#contact`}>{t.nav.contact}</a>
-        </li>
+        <NavLinks locale={locale} path={path} />
         <li>
           <LanguageSwitch locale={locale} path={path} />
         </li>
       </ul>
     </nav>
+    <button
+      type="button"
+      class="site-header__menu"
+      aria-haspopup="dialog"
+      aria-controls="site-menu"
+      aria-expanded="false"
+      data-menu-open
+    >
+      <Icon name="menu" />
+      <span class="visually-hidden">{t.nav.menu}</span>
+    </button>
   </div>
 </header>
+<MenuDrawer locale={locale} path={path} />
+
+<script>
+  import './header-reveal';
+</script>
 
 <style>
   .site-header {
@@ -53,9 +72,19 @@ const home = localizedPath('/', locale);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block: var(--space-3);
+    column-gap: var(--space-8);
+    row-gap: var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  /* the links start right after the logo, on the logo's side in both languages */
+  .site-header__nav {
+    flex: 1 1 auto;
+  }
+
+  /* the language switch is not one of the site's pages: it stays at the far end */
+  .site-header__links li:last-child {
+    margin-inline-start: auto;
   }
 
   .site-header__logo {
@@ -63,9 +92,10 @@ const home = localizedPath('/', locale);
     line-height: 0;
   }
 
-  /* The logo is an image on white; multiply drops the white so it sits on any light surface. */
+  /* The whole logo, with the lines under the names, kept low so the bar is not tall (the user, 2026-11-29).
+     It is an image on white; multiply drops the white so it sits on any light surface. */
   .site-header__logo img {
-    height: 3.75rem;
+    height: 4.75rem;
     width: auto;
     mix-blend-mode: multiply;
   }
@@ -74,11 +104,91 @@ const home = localizedPath('/', locale);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
+    column-gap: var(--space-6);
+    row-gap: var(--space-2);
   }
 
-  .site-header__links a:not([data-lang-switch]) {
+  .site-header__links :global(a:not([data-lang-switch])) {
     display: inline-block;
     padding-block: var(--space-2);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__links :global(a:not([data-lang-switch]):hover) {
+    text-decoration: underline;
+  }
+
+  /* the current page: bold with a gold line under it, so it is not told apart by colour alone */
+  .site-header__links :global(a[aria-current='page']) {
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 var(--color-accent);
+  }
+
+  .site-header__menu {
+    display: none;
+    margin-inline-start: auto;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
+    padding: 0;
+    font-size: 1.35rem;
+    border: 2px solid var(--color-text);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* the icon is the whole button: no room for a word beside it */
+  .site-header__menu :global(.icon) {
+    margin-inline-end: 0;
+  }
+
+  /* floating, once the script runs: it slides out upwards and back */
+  .site-header[data-returning] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 4;
+    transition: translate 0.2s ease-out;
+  }
+
+  .site-header[data-returning][data-hidden] {
+    translate: 0 -100%;
+  }
+
+  /* whatever the script says, a bar with the keyboard's focus in it is on the screen at once */
+  .site-header[data-returning]:has(:focus-visible) {
+    translate: 0 0;
+    transition: none;
+  }
+
+  /* a link's target, and an element the keyboard moves to, stop below the floating bar (2.4.11) */
+  :global(html:has(.site-header[data-returning])) {
+    scroll-padding-block-start: calc(var(--header-height, 6rem) + var(--space-2));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header[data-returning] {
+      transition: none;
+    }
+  }
+
+  /* Only where a script can open the drawer does the row give way to the button. The width is also in menu-drawer.ts. */
+  @media (scripting: enabled) and (max-width: 63.99rem) {
+    .site-header__nav {
+      display: none;
+    }
+
+    .site-header__menu {
+      display: inline-flex;
+    }
+
+    .site-header__logo img {
+      height: 4.5rem;
+    }
   }
 </style>

@@ -150,7 +150,8 @@ const onlyOthersShowAi = !photos.some((photo) => photo.ai) && ordered.some((othe
   @media (min-width: 62rem) and (min-height: 48rem) {
     .cabin__aside {
       position: sticky;
-      inset-block-start: var(--space-4);
+      /* below the top bar while it is shown (header-reveal.ts) */
+      inset-block-start: calc(var(--header-offset, 0px) + var(--space-4));
     }
   }
 </style>

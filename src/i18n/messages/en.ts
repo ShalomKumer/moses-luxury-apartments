@@ -33,8 +33,14 @@ export const en: Messages = {
   },
   nav: {
     main: 'Main navigation',
-    cabins: 'Apartments',
+    cabins: 'Our Apartments',
+    about: 'About Us',
+    safed: 'About Safed',
+    management: 'Property Management',
     contact: 'Contact',
+    menu: 'Menu',
+    close: 'Close',
+    drawer: 'Site menu',
     breadcrumb: 'Breadcrumb',
     allCabins: 'All apartments',
   },
@@ -77,6 +83,14 @@ export const en: Messages = {
         'check-in-past': 'The check-in date has already passed.',
         'check-out-not-after': 'The check-out date must be after the check-in date.',
       },
+    },
+    // the two sentences are the user's own, from the "about" page (content/pages/en/about.md), word for word
+    about: {
+      heading: 'A Little About Us',
+      story:
+        'For nearly 13 years, we have had the pleasure of welcoming families, couples, and groups from Israel and around the world, offering an unforgettable hospitality experience in the heart of historic Tzfat (Safed).',
+      goal: 'Arrive as guests. Feel at home. Leave with beautiful memories – and a desire to return.',
+      more: 'More about us',
     },
     cabinsHeading: 'The apartments',
     moreApartments: {
@@ -177,13 +191,13 @@ export const en: Messages = {
     heading: 'Contact',
     whatsapp: 'WhatsApp',
     newTabHint: '(opens in a new tab)',
+    whatsappFloat: 'Send us a WhatsApp message',
     whatsappMessage: 'Hello, I have a question about {name}.',
   },
   footer: {
     legalHeading: 'Information and policies',
   },
   legal: {
-    toc: 'On this page',
     draft: 'Draft.',
     coordinator: {
       heading: 'Accessibility coordinator',

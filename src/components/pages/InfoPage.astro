@@ -1,0 +1,31 @@
+---
+/**
+ * An info page in one language (/about, /safed, /property-management): the reading layout of the legal pages, centred,
+ * without a date or a draft notice, and the ways to reach the owner after the text of a page that offers something.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import ContactDetails from '@components/contact/ContactDetails.astro';
+import BaseLayout from '@components/layout/BaseLayout.astro';
+import LegalHead from '@components/legal/LegalHead.astro';
+import ReadingBody from '@components/legal/ReadingBody.astro';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  /** The page's entry: its id is "<language>/<page>". */
+  entry: CollectionEntry<'pages'>;
+  locale: Locale;
+}
+
+const { entry, locale } = Astro.props;
+const slug = entry.id.split('/')[1];
+const { Content } = await render(entry);
+const { title, description, contact } = entry.data;
+---
+
+<BaseLayout locale={locale} path={`/${slug}`} title={title} description={description}>
+  <LegalHead locale={locale} title={title} description={description} centered />
+  <ReadingBody centered>
+    <Content />
+  </ReadingBody>
+  {contact && <ContactDetails locale={locale} />}
+</BaseLayout>
