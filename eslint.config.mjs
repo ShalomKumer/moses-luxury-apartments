@@ -8,7 +8,8 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['dist/', 'node_modules/', '.astro/', '.wrangler/', 'graphify-out/', 'docs/', 'public/'] },
+  // 'צימרים/' is the git-ignored folder of the owner's photo originals and the local tools that work on them.
+  { ignores: ['dist/', 'node_modules/', '.astro/', '.wrangler/', 'graphify-out/', 'docs/', 'public/', 'צימרים/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,

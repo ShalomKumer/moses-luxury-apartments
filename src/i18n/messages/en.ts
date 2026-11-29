@@ -148,6 +148,7 @@ export const en: Messages = {
     close: 'Close',
     all: 'All photos',
     position: '{n} of {total}',
+    aiNote: 'Some photos were created or edited with artificial intelligence and may differ from reality.',
   },
   booking: {
     whatsapp: 'Send a request on WhatsApp',

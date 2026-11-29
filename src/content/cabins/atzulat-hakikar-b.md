@@ -45,74 +45,217 @@ features:
   - he: אינטרנט אלחוטי
     en: Wi-Fi
 photos:
-  - src: /photos/atzulat-hakikar-b/living-room-1280.webp
-    widths: [640, 960, 1280, 1920]
+  - src: /photos/atzulat-hakikar-b/photo-22-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: הסלון ופינת האוכל, עם ספה שחורה גדולה, שולחן עגול וקיר אבן
-      en: The living and dining area, with a large black sofa, a round table and a stone wall
+      he: סלון ופינת אוכל, עם ספה שחורה, שולחן עץ אליפטי, נברשת, חלונות וצמח גדול
+      en: The living and dining area, with a black sofa, an oval wooden table, a chandelier, windows and a large plant
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-01-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: סלון ופינת אוכל, עם ספה שחורה, שולחן עץ אליפטי, שלושה חלונות וקיר אבן
+      en: The living and dining area, with a black sofa, an oval wooden table, three windows and a stone wall
     width: 1280
     height: 854
-  - src: /photos/atzulat-hakikar-b/jacuzzi-1280.webp
-    widths: [640, 960, 1280, 1920]
+  - src: /photos/atzulat-hakikar-b/photo-02-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: ג׳קוזי ספא מבעבע בחדר רחצה, עם ארון עץ ומראה עגולה
-      en: A bubbling spa jacuzzi in a bathroom, with a wooden cabinet and a round mirror
+      he: כיור לבן על משטח שחור, מראה עגולה ושתי מנורות קיר בחדר רחצה כהה
+      en: A white basin on a black counter, a round mirror and two wall lamps in a dark bathroom
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-03-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר עם מיטות קומותיים לבנות, בפינה
+      en: A room with white bunk beds set in a corner
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-04-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: המטבח, עם ארונות לבנים, משטח כהה, כיור כפול וברז מוזהב, ליד קיר אבן
+      en: The kitchen, with white cabinets, a dark counter, a double sink and a gold tap, beside a stone wall
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-05-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: פינת ישיבה בכניסה, עם שולחן וכיסאות תכלת, צמח בעציץ ופתח אל הדירה
+      en: A sitting corner by the entrance, with a light blue table and chairs, a potted plant and the open door of the apartment
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-06-960.webp
+    widths: [640, 960]
+    alt:
+      he: כיור על משטח שחור מעל ארונית עץ, מראה עגולה ומנורות קיר מאירות
+      en: A basin on a black counter over a wooden unit, with a round mirror and lit wall lamps
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-07-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר רחצה עם כיור, מראה עגולה, אמבטיה, מחיצת זכוכית וקיר בדוגמת עץ
+      en: A bathroom with a basin, a round mirror, a bathtub, a glass screen and a wood-pattern wall
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-08-960.webp
+    widths: [640, 960]
+    alt:
+      he: ג'קוזי גדול בחדר לבן עם תקרת קורות, ומדרגה שחורה לפניו
+      en: A large jacuzzi in a white room with a beamed ceiling, with a black step in front of it
+    width: 960
+    height: 1438
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-09-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר הג'קוזי, עם מראה עגולה, ספסל ופתח אל חדר השינה
+      en: The jacuzzi room, with a round mirror, a bench and a doorway to a bedroom
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-10-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם מיטה זוגית, שני חלונות מקושתים בקיר אבן, כורסה וצמח
+      en: A bedroom with a double bed, two arched windows in a stone wall, an armchair and a plant
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-11-960.webp
+    widths: [640, 960]
+    alt:
+      he: אמבטיית ג'קוזי מוארת בכחול בחדר רחצה עם קירות כהים ועיטורי עץ
+      en: A jacuzzi bath lit in blue in a bathroom with dark walls and wood details
+    width: 960
+    height: 1440
+  - src: /photos/atzulat-hakikar-b/photo-12-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר הג'קוזי עם וילון לבן ארוך ופתח אל חדר השינה
+      en: The jacuzzi room with a long white curtain and a doorway to a bedroom
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-13-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: סלון, פינת אוכל ומטבח בחלל פתוח, עם ספה שחורה, נברשת וחלונות בקיר אבן
+      en: An open living, dining and kitchen space, with a black sofa, a chandelier and windows in a stone wall
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-14-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: שולחן אוכל אליפטי עם כיסאות שחורים, ומאחוריו המטבח, מקרר לבן ועמוד אבן
+      en: An oval dining table with black chairs, with the kitchen, a white fridge and a stone pillar behind it
     width: 1280
     height: 854
-  - src: /photos/atzulat-hakikar-b/courtyard-1280.webp
-    widths: [640, 960, 1280, 1920]
+  - src: /photos/atzulat-hakikar-b/photo-15-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: חצר מקורה חלקית, עם נדנדה, פינת ישיבה ומנגל גז
-      en: A partly covered courtyard, with a swing seat, a seating area and a gas grill
+      he: חצר עם נדנדה, מנגל גז, כורסאות אפורות ופרגולה כחולה
+      en: A courtyard with a swing seat, a gas grill, grey armchairs and a blue pergola
     width: 1280
-    height: 854
-  - src: /photos/atzulat-hakikar-b/bedroom-stone-1280.webp
-    widths: [640, 960, 1280, 1920]
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-16-960.webp
+    widths: [640, 960]
     alt:
-      he: חדר שינה עם מיטה זוגית, קיר אבן וחלונות מקושתים עם וילונות
-      en: A bedroom with a double bed, a stone wall and arched windows with curtains
-    width: 1280
-    height: 854
-  - src: /photos/atzulat-hakikar-b/kitchen-dining-1280.webp
-    widths: [640, 960, 1280, 1920]
+      he: חדר עם מיטת קומותיים לבנה ותאורה בתקרה
+      en: A room with a white bunk bed and ceiling lighting
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-17-960.webp
+    widths: [640, 960]
     alt:
-      he: הסלון, פינת האוכל והמטבח בחלל אחד, עם חלונות גדולים וקיר אבן
-      en: The living room, dining area and kitchen in one space, with large windows and a stone wall
-    width: 1280
-    height: 854
-  - src: /photos/atzulat-hakikar-b/kitchen-1280.webp
-    widths: [640, 960, 1280, 1920]
+      he: מסדרון ארוך ומואר בגוון בהיר, עם תמונה על הקיר
+      en: A long, light, well-lit hallway with a picture on the wall
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-18-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: המטבח, עם ארונות לבנים, משטח עבודה כהה וברז זהוב
-      en: The kitchen, with white cabinets, a dark worktop and a gold tap
+      he: ג'קוזי עם מים מבעבעים, ומאחוריו ארון עץ, מראה עגולה ומסדרון
+      en: A jacuzzi with bubbling water, with a wooden cabinet, a round mirror and the hallway behind it
     width: 1280
-    height: 854
-  - src: /photos/atzulat-hakikar-b/bedroom-double-1280.webp
-    widths: [640, 960, 1280, 1920]
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-19-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: חדר שינה עם מיטה זוגית מוצעת בלבן, שמיכה תכלכלה ומראה
-      en: A bedroom with a double bed made up in white, a pale blue blanket and a mirror
+      he: חדר שינה עם שתי מיטות יחיד, ציור ענפים על הקיר, חלון ומנורה תלויה
+      en: A bedroom with two single beds, a painted branch design on the wall, a window and a hanging lamp
     width: 1280
-    height: 854
-  - src: /photos/atzulat-hakikar-b/bedroom-twin-1280.webp
-    widths: [640, 960, 1280, 1920]
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-20-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: חדר עם שתי מיטות יחיד, חלון ווילון ותליון זכוכית
-      en: A room with two single beds, a window with a curtain and a glass pendant lamp
+      he: חדר שינה עם מיטה זוגית, שמיכה בגוון טורקיז, חלונות מקושתים בקיר אבן ומנורות תלויות
+      en: A bedroom with a double bed, a turquoise throw, arched windows in a stone wall and hanging lamps
     width: 1280
-    height: 854
-  - src: /photos/atzulat-hakikar-b/bathroom-bath-1280.webp
-    widths: [640, 960, 1280, 1920]
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-21-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: חדר רחצה עם אמבטיה, כיור לבן וחיפוי בדוגמת פרקט
-      en: A bathroom with a bathtub, a white basin and herringbone wood-effect tiles
+      he: החצר עם פרגולה כחולה, נדנדה, מנגל גז וכורסאות אפורות, מזווית נוספת
+      en: The courtyard with a blue pergola, a swing seat, a gas grill and grey armchairs, from another angle
     width: 1280
-    height: 854
-  - src: /photos/atzulat-hakikar-b/bathroom-sink-1280.webp
-    widths: [640, 960, 1280, 1920]
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-23-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: חדר רחצה כהה עם כיור לבן, מראה עגולה ומגבות
-      en: A dark bathroom with a white basin, a round mirror and towels
+      he: פינה בחדר שינה, עם ארון, מראה, שעון קיר, צמח וכורסה שחורה
+      en: A bedroom corner with a wardrobe, a mirror, a wall clock, a plant and a black armchair
     width: 1280
-    height: 854
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-24-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חצר מקורה בחלקה, עם ספה וכורסאות אפורות, נדנדה ודלת זכוכית אל הדירה
+      en: A partly covered courtyard with a grey sofa and armchairs, a swing seat and a glass door into the apartment
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-25-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר רחצה עם אמבטיה, כיור, מראה עגולה ורצפה בדוגמת עץ
+      en: A bathroom with a bathtub, a basin, a round mirror and a wood-pattern floor
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-26-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם מיטה זוגית, ראש מיטה אפור, מנורות קיר ומראה גבוהה
+      en: A bedroom with a double bed, a grey headboard, wall lamps and a tall mirror
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/atzulat-hakikar-b/photo-27-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: שולחן אוכל עגול, ספה שחורה פינתית, נברשת, מקרר וקירות אבן
+      en: A round dining table, a black corner sofa, a chandelier, a fridge and stone walls
+    width: 1280
+    height: 853
+    ai: true
 ---

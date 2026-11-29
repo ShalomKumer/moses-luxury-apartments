@@ -53,74 +53,145 @@ features:
   - he: אינטרנט אלחוטי חינם
     en: Free Wi-Fi
 photos:
-  - src: /photos/tarpat-18/terrace-960.webp
-    widths: [640, 960]
-    alt:
-      he: החצר, עם שולחן אוכל וכיסאות, פרגולה לבנה עם פינות ישיבה, גדר במבוק ונוף להרים
-      en: The courtyard, with a dining table and chairs, a white pergola with seating areas, a bamboo fence and a view of the hills
-    width: 960
-    height: 640
-  - src: /photos/tarpat-18/living-dining-1280.webp
+  - src: /photos/tarpat-18/photo-06-1280.webp
     widths: [640, 960, 1280, 1920]
     alt:
-      he: הסלון ופינת האוכל בחלל אחד, עם ספה כחולה, שולחן עץ וכיסאות עור כהים, קשת אבן ומראה גדולה
-      en: The living room and dining area in one space, with a blue sofa, a wooden table with dark leather chairs, a stone arch and a large mirror
+      he: סלון ופינת אוכל בחלל אחד, עם קשת אבן, ספה כחולה ושולחן עץ
+      en: The living and dining area in one space, with a stone arch, a blue sofa and a wooden table
     width: 1280
     height: 852
-  - src: /photos/tarpat-18/bedroom-double-960.webp
-    widths: [640, 960]
+  - src: /photos/tarpat-18/photo-01-1280.webp
+    widths: [640, 960, 1280, 1920]
     alt:
-      he: חדר שינה בעליית גג עם מיטה רחבה לבנה, תקרת עץ משופעת, קיר אבן וחלון
-      en: An attic bedroom with a wide white bed, a sloped wooden ceiling, a stone wall and a window
-    width: 960
-    height: 640
-  - src: /photos/tarpat-18/seating-corner-1280.webp
+      he: קשת אבן בין פינת האוכל לבין מדרגות, עם מקרר ומראה עומדת
+      en: A stone arch between the dining area and the stairs, with a fridge and a standing mirror
+    width: 1280
+    height: 852
+  - src: /photos/tarpat-18/photo-02-1280.webp
+    widths: [640, 960, 1280, 1920]
+    alt:
+      he: שולחן אוכל מעץ עם כיסאות עור כהים, מתחת לקשת אבן
+      en: A wooden dining table with dark leather chairs under a stone arch
+    width: 1280
+    height: 852
+  - src: /photos/tarpat-18/photo-03-1280.webp
+    widths: [640, 960, 1280, 1920]
+    alt:
+      he: פינת אוכל מתחת לקשת אבן, עם נברשת, ארונות כהים וספה כחולה
+      en: The dining area under a stone arch, with a chandelier, dark cabinets and a blue sofa
+    width: 1280
+    height: 852
+  - src: /photos/tarpat-18/photo-04-1280.webp
     widths: [640, 960, 1280]
     alt:
-      he: פינת ישיבה מתחת לפרגולה, עם שתי ספות עץ בכריות בהירות, שולחן עגול, גדר במבוק ונוף להרים
-      en: A seating corner under the pergola, with two wooden sofas with light cushions, a round table, a bamboo fence and a view of the hills
+      he: סלון עם ספה כחולה, טלוויזיה ופינת אוכל, בין קירות וקשתות אבן
+      en: A living room with a blue sofa, a television and the dining table, among stone walls and arches
+    width: 1280
+    height: 852
+  - src: /photos/tarpat-18/photo-05-1280.webp
+    widths: [640, 960, 1280, 1920]
+    alt:
+      he: שתי ספות כחולות ופינת אוכל, עם מראה גדולה על קיר אבן
+      en: Two blue sofas and the dining table, with a large mirror on a stone wall
+    width: 1280
+    height: 852
+  - src: /photos/tarpat-18/photo-07-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: ספה כחולה וטלוויזיה על שידה כהה, לפני וילונות בגוון זהוב
+      en: A blue sofa and a television on a dark unit in front of golden curtains
+    width: 1280
+    height: 852
+  - src: /photos/tarpat-18/photo-08-1280.webp
+    widths: [640, 960, 1280, 1920]
+    alt:
+      he: ספה כחולה מבעד לקשת אבן, לפני וילונות ארוכים
+      en: A blue sofa seen through a stone arch, in front of long curtains
+    width: 1280
+    height: 852
+  - src: /photos/tarpat-18/photo-09-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר בעליית גג עם תקרת עץ, שלוש מיטות יחיד וחלון
+      en: An attic room with a wooden ceiling, three single beds and a window
+    width: 960
+    height: 640
+  - src: /photos/tarpat-18/photo-10-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר בעליית גג עם שתי מיטות יחיד וחלון בתקרה
+      en: An attic room with two single beds and a skylight
+    width: 960
+    height: 640
+  - src: /photos/tarpat-18/photo-11-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר בעליית גג עם שתי מיטות צמודות, תקרת עץ וחלון
+      en: An attic room with two beds side by side, a wooden ceiling and a window
+    width: 960
+    height: 640
+  - src: /photos/tarpat-18/photo-12-960.webp
+    widths: [640, 960]
+    alt:
+      he: מרפסת הגג לעת שקיעה, עם שולחן אוכל ארוך, פרגולה ותאורה
+      en: The roof terrace at sunset, with a long dining table, a pergola and lights
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/tarpat-18/photo-13-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר רחצה עם תקרת עץ, כיור, אסלה ומחיצת זכוכית מחורצת
+      en: A bathroom with a wooden ceiling, a basin, a toilet and a ribbed glass screen
+    width: 960
+    height: 1280
+    ai: true
+  - src: /photos/tarpat-18/photo-14-960.webp
+    widths: [640, 960]
+    alt:
+      he: כיור עם ברז מוזהב ליד דלתות מקלחון מזכוכית מחורצת
+      en: A basin with a gold tap beside ribbed glass shower doors
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/tarpat-18/photo-15-960.webp
+    widths: [640, 960]
+    alt:
+      he: רחבת כניסה מוארת עם קיר אבן, דלת, עציצים ופרחים
+      en: A lit entrance patio with a stone wall, a door, pots and flowers
+    width: 960
+    height: 1280
+    ai: true
+  - src: /photos/tarpat-18/photo-16-640.webp
+    widths: [640]
+    alt:
+      he: מרפסת הגג ביום, עם שולחן אוכל, פרגולה ומנגל
+      en: The roof terrace by day, with a dining table, a pergola and a grill
+    width: 640
+    height: 1389
+    ai: true
+  - src: /photos/tarpat-18/photo-17-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר בעליית גג עם מיטה זוגית, תקרת עץ וחלון
+      en: An attic room with a double bed, a wooden ceiling and a window
+    width: 960
+    height: 1280
+    ai: true
+  - src: /photos/tarpat-18/photo-18-960.webp
+    widths: [640, 960]
+    alt:
+      he: כיור עם ברז מוזהב ומראה, ליד מקלחון זכוכית
+      en: A basin with a gold tap and a mirror, next to a glass shower
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/tarpat-18/photo-19-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: סלון ופינת אוכל מתחת לקשת אבן, עם ספה כחולה, טלוויזיה ונברשת
+      en: The living and dining area under a stone arch, with a blue sofa, a television and a chandelier
     width: 1280
     height: 853
-  - src: /photos/tarpat-18/stone-arch-stairs-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: אזור האוכל מבעד לקשת אבן, עם מדרגות אבן, מראה עומדת ומקרר לבן
-      en: The dining area seen through a stone arch, with stone stairs, a standing mirror and a white refrigerator
-    width: 1280
-    height: 852
-  - src: /photos/tarpat-18/living-kitchen-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: הסלון עם ספה כחולה וטלוויזיה, שולחן אוכל מעץ וכיסאות עור, והמטבח עם ארונות כהים ברקע
-      en: The living room with a blue sofa and a television, a wooden dining table with leather chairs, and the kitchen with dark cabinets behind
-    width: 1280
-    height: 852
-  - src: /photos/tarpat-18/bedroom-twin-one-960.webp
-    widths: [640, 960]
-    alt:
-      he: חדר בעליית גג עם מיטות יחיד ומצעים לבנים, קיר אבן, תקרת עץ משופעת וחלון
-      en: An attic room with single beds in white linen, a stone wall, a sloped wooden ceiling and a window
-    width: 960
-    height: 640
-  - src: /photos/tarpat-18/bedroom-twin-two-960.webp
-    widths: [640, 960]
-    alt:
-      he: חדר בעליית גג עם מיטות יחיד ומצעים לבנים, קיר אבן, תקרת עץ וחלון גג
-      en: An attic room with single beds in white linen, a stone wall, a wooden ceiling and a skylight
-    width: 960
-    height: 640
-  - src: /photos/tarpat-18/bedroom-attic-960.webp
-    widths: [640, 960]
-    alt:
-      he: חדר שינה בעליית גג עם מיטה לבנה, תקרת עץ משופעת וחלון עם וילון
-      en: An attic bedroom with a white bed, a sloped wooden ceiling and a window with a curtain
-    width: 960
-    height: 1280
-  - src: /photos/tarpat-18/bathroom-shower-960.webp
-    widths: [640, 960]
-    alt:
-      he: חדר רחצה עם כיור לבן וברז זהוב, קירות שיש לבנים, מקלחון מזכוכית מחורצת ותקרת עץ
-      en: A bathroom with a white basin and a gold tap, white marble walls, a ribbed glass shower and a wooden ceiling
-    width: 960
-    height: 1280
+    ai: true
 ---
