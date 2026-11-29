@@ -5,20 +5,23 @@
 import { expect, test, type Page } from '@playwright/test';
 import { axeViolations } from './helpers/run-axe';
 
+/** How many photos Tarpat 18 has. */
+const PHOTOS = 19;
+
 const PAGES = [
   {
     label: 'Hebrew',
     path: '/cabins/tarpat-18/',
     forward: 'ArrowLeft',
     rtl: true,
-    position: (n: number) => `(${n} מתוך 10)`,
+    position: (n: number) => `(${n} מתוך ${PHOTOS})`,
   },
   {
     label: 'English',
     path: '/en/cabins/tarpat-18/',
     forward: 'ArrowRight',
     rtl: false,
-    position: (n: number) => `(${n} of 10)`,
+    position: (n: number) => `(${n} of ${PHOTOS})`,
   },
 ];
 
@@ -60,13 +63,13 @@ async function shown(page: Page, index: number) {
 
 for (const { label, path, forward, rtl, position } of PAGES) {
   test.describe(`photo viewer frame, ${label}`, () => {
-    test('keeps its size and every control in place across all ten photos', async ({ page }) => {
+    test('keeps its size and every control in place across all of its photos', async ({ page }) => {
       await page.goto(path);
       await page.locator('[data-gallery-all]').click();
       await shown(page, 0);
       const first = await frame(page);
       expect(first.dialog).not.toBeNull();
-      for (let index = 1; index < 10; index += 1) {
+      for (let index = 1; index < PHOTOS; index += 1) {
         await page.keyboard.press(forward);
         await expect(page.locator('[data-gallery-caption]')).toContainText(position(index + 1));
         await shown(page, index);
@@ -104,7 +107,7 @@ for (const { label, path, forward, rtl, position } of PAGES) {
       await page.goto(path);
       await page.locator('[data-gallery-all]').click();
       const counter = page.locator('[data-gallery-counter]');
-      await expect(counter).toHaveText('1 / 10');
+      await expect(counter).toHaveText(`1 / ${PHOTOS}`);
       await expect(counter).toBeVisible();
       await expect(counter).toHaveAttribute('aria-hidden', 'true');
       // the words of the photo are in the live line, out of sight (visually hidden), with the position
@@ -114,7 +117,7 @@ for (const { label, path, forward, rtl, position } of PAGES) {
       expect(((await caption.textContent()) ?? '').length).toBeGreaterThan(position(1).length + 3);
       expect((await caption.boundingBox())?.width ?? 99).toBeLessThanOrEqual(1);
       await page.keyboard.press(forward);
-      await expect(counter).toHaveText('2 / 10');
+      await expect(counter).toHaveText(`2 / ${PHOTOS}`);
     });
 
     test('a tap anywhere closes the viewer, the photo included; an arrow, a key or a drag does not', async ({

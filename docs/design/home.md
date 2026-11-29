@@ -139,6 +139,9 @@ The code follows the decision above. Where it differs from the drawing, or the d
   until it is opened, and the page-weight check does not count a lazy image folded in a closed `<details>`. The number shown is
   `ROWS_SHOWN` in `HomePage.astro`; with five apartments nothing is folded yet, the fold appears with the sixth. Considered and not chosen: a JavaScript button (heavier without JS), a separate "all apartments"
   page, smaller rows, and changing only how the weight is measured.
+- **Changed 2026-11-29 (the user):** when a photo on the home page (the top photo or a row's) was made or edited with AI, the same one line
+  as on an apartment's page (`AiNote`) is the last thing of the page, under the contact details. Nothing is drawn on a photo. The
+  top photo is now the Artist's Estate's roof terrace (an AI file of the new folder).
 
 ## Open for the user
 

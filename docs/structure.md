@@ -64,7 +64,7 @@ Every exported function carries a one-line comment saying what it does.
 │   │   ├── booking/  BookingRequest + request-controller.ts (the home page's request with an apartment choice, and
 │   │   │             #   the apartment page's with the apartment fixed), BookingLinks + booking-links.ts,
 │   │   │             #   DateRangePicker + calendar-render.ts + picker-controller.ts (the one date picker: a calendar that only fills the message), BookingGuests + GuestCounter (couples, children, total), BookingName
-│   │   └── ui/       Prose, UpdatedDate, HeartRule, Icon (+ icons/: the path data of the three icons and their licences)
+│   │   └── ui/       Prose, UpdatedDate, HeartRule, AiNote (the one line about AI photos), Icon (+ icons/: the path data of the three icons and their licences)
 │   │
 │   ├── styles/       tokens.css (the logo's palette), fonts.css (@font-face), global.css
 │   └── pages/        index, cabins/[id], [legal], 404, and the same three under en/; sitemap.xml.ts, robots.txt.ts     # ROUTES: thin files over components/pages

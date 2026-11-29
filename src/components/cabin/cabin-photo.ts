@@ -10,6 +10,8 @@ export interface PagePhoto {
   small: string;
   full: string;
   alt: string;
+  /** Made or edited with AI: the page that shows it carries the line about it (`AiNote`). */
+  ai: boolean;
   width: number;
   height: number;
 }
@@ -19,6 +21,7 @@ export function toPagePhoto(photo: CollectionEntry<'cabins'>['data']['photos'][n
   return {
     ...photoSources(photo.src, photo.widths),
     alt: pick(photo.alt, locale),
+    ai: photo.ai === true,
     width: photo.width,
     height: photo.height,
   };

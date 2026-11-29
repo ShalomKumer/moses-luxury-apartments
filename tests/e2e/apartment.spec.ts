@@ -12,7 +12,7 @@ const PAGES = [
   {
     base: '/cabins',
     label: 'Hebrew',
-    position: /1 מתוך 10/,
+    position: /1 מתוך 33/,
     home: '/',
     all: 'כל הדירות',
     hide: 'הסתרת הדירות הנוספות',
@@ -20,7 +20,7 @@ const PAGES = [
   {
     base: '/en/cabins',
     label: 'English',
-    position: /1 of 10/,
+    position: /1 of 33/,
     home: '/en/',
     all: 'All apartments',
     hide: 'Hide the other apartments',
@@ -114,7 +114,7 @@ for (const { base, label, position, home, all, hide } of PAGES) {
       const caption = page.locator('[data-gallery-caption]');
       await page.locator('[data-gallery-item="2"]').click();
       await expect(page.locator('[data-gallery-dialog]')).toBeVisible();
-      await expect(caption).toHaveText(/3 (מתוך|of) 10/);
+      await expect(caption).toHaveText(/3 (מתוך|of) 33/);
       await page.keyboard.press('Escape');
       await page.locator('[data-gallery-item="0"]').click();
       await expect(caption).toHaveText(position);
@@ -180,9 +180,9 @@ for (const { base, label, position, home, all, hide } of PAGES) {
     });
 
     test('the list wraps to the start, so the last apartment is not left without others', async ({ page }) => {
-      await page.goto(`${base}/tet-zayin-8/`);
+      await page.goto(`${base}/villa-bechaf-hei/`);
       await expect(page.locator('.cabin__more .row:visible')).toHaveCount(3);
-      await expect(page.locator('.cabin__more a[href*="/cabins/tet-zayin-8"]')).toHaveCount(0);
+      await expect(page.locator('.cabin__more a[href*="/cabins/villa-bechaf-hei"]')).toHaveCount(0);
       await expect(page.locator('.cabin__more .row a.button').first()).toHaveAttribute(
         'href',
         new RegExp(`${base}/artist-estate/?$`),

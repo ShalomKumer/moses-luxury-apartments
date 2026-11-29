@@ -1,5 +1,5 @@
-// The real apartments (stage 5), one table entry each: ten photos unless the entry says `photos`, so the grid shows five and
-// the viewer reaches all of them; the photos are WebP with a srcset; the request takes up to the apartment's own guest cap; the page works without
+// The real apartments (stage 5), one table entry each: the grid shows five of the entry's `photos` and the viewer reaches
+// all of them; the photos are WebP with a srcset; the request takes up to the apartment's own guest cap; the page works without
 // JavaScript; the features list says Wi-Fi (the owner's standing rule). The home page opens with the first apartment's photo.
 // Add an entry when a real apartment arrives.
 import { expect, test } from '@playwright/test';
@@ -10,7 +10,9 @@ const FULL_SRC = [1280, 1280, 1280, 1280, 1280];
 const APARTMENTS = [
   {
     id: 'artist-estate',
-    second: 'living-room',
+    second: 'photo-01',
+    secondWidth: 1920,
+    photos: 33,
     maxGuests: 14,
     bathrooms: 7,
     kinds: ['wifi', 'shabbos-kitchen', 'view', 'courtyard'],
@@ -20,17 +22,21 @@ const APARTMENTS = [
   },
   {
     id: 'atzulat-hakikar-b',
-    second: 'jacuzzi',
+    second: 'photo-01',
+    secondWidth: 1280,
+    photos: 27,
     maxGuests: 11,
     bathrooms: 3,
     kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'courtyard'],
-    gridSrc: FULL_SRC,
+    gridSrc: [1280, 1280, 1280, 960, 1280],
     nameHe: 'אצולת הכיכר ב׳',
     nameEn: 'Atzulat HaKikar B',
   },
   {
     id: 'atzulat-hakikar-a',
-    second: 'bedroom-stone',
+    second: 'photo-01',
+    secondWidth: 1280,
+    photos: 35,
     maxGuests: 11,
     bathrooms: 4,
     kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'pool', 'balcony', 'courtyard'],
@@ -40,17 +46,21 @@ const APARTMENTS = [
   },
   {
     id: 'tarpat-18',
-    second: 'living-dining',
+    second: 'photo-01',
+    secondWidth: 1920,
+    photos: 19,
     maxGuests: 9,
     bathrooms: 2,
     kinds: ['wifi', 'shabbos-kitchen', 'view', 'courtyard'],
-    gridSrc: [960, 1280, 960, 1280, 1280],
+    gridSrc: FULL_SRC,
     nameHe: 'תרפ"ט 18',
     nameEn: 'Tarpat 18',
   },
   {
     id: 'ahuzat-hamaayan',
-    second: 'living-loft',
+    second: 'photo-06',
+    secondWidth: 1280,
+    photos: 28,
     maxGuests: 9,
     bathrooms: 2,
     kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'courtyard', 'loft', 'murals'],
@@ -60,17 +70,21 @@ const APARTMENTS = [
   },
   {
     id: 'panorami-yerushalayim-97',
-    second: 'living-dining',
+    second: 'photo-01',
+    secondWidth: 1920,
+    photos: 31,
     maxGuests: 18,
     bathrooms: 6,
     kinds: ['wifi', 'shabbos-kitchen', 'view', 'stone'],
-    gridSrc: FULL_SRC,
+    gridSrc: [1280, 1280, 1280, 960, 1280],
     nameHe: 'פנורמי ירושלים 97',
     nameEn: 'Panorami',
   },
   {
     id: 'avira-drashbi',
-    second: 'living-sofa',
+    second: 'photo-01',
+    secondWidth: 1280,
+    photos: 33,
     maxGuests: 14,
     bathrooms: 4,
     kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'sauna', 'view'],
@@ -106,9 +120,9 @@ const APARTMENTS = [
     nameEn: "Ma'ayan B",
   },
   {
-    // eight photos; the main photo is under 1920 px wide (no 1920 file), the second one has a 1920 file
     id: 'nobility-1',
-    second: 'bed',
+    second: 'photo-01',
+    secondWidth: 1280,
     photos: 8,
     maxGuests: 2,
     bathrooms: 1,
@@ -119,7 +133,9 @@ const APARTMENTS = [
   },
   {
     id: 'nobility-2',
-    second: 'bedroom-jacuzzi',
+    second: 'photo-01',
+    secondWidth: 1920,
+    photos: 14,
     maxGuests: 2,
     bathrooms: 1,
     kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'view', 'balcony', 'separate-bedroom'],
@@ -129,7 +145,9 @@ const APARTMENTS = [
   },
   {
     id: 'nobility-3',
-    second: 'suite-wide',
+    second: 'photo-01',
+    secondWidth: 1920,
+    photos: 16,
     maxGuests: 2,
     bathrooms: 1,
     kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'view', 'balcony', 'separate-bedroom'],
@@ -138,17 +156,29 @@ const APARTMENTS = [
     nameEn: 'Nobility 3',
   },
   {
-    // six photos from 1024 px web copies, so every file is at most 960 px wide
     id: 'tet-zayin-8',
-    second: 'jacuzzi-bath',
-    secondWidth: 960,
-    photos: 6,
+    second: 'photo-01',
+    secondWidth: 1920,
+    photos: 8,
     maxGuests: 2,
     bathrooms: 1,
     kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'stone'],
-    gridSrc: [960, 960, 960, 960, 960],
+    gridSrc: [1280, 1280, 960, 960, 960],
     nameHe: 'צימר ט״ז 8',
     nameEn: 'Tet-Zayin 8',
+  },
+  {
+    // twenty-one photos from 1536 px sources, so the largest file of each is the 1280 one
+    id: 'villa-bechaf-hei',
+    second: 'dining-hall',
+    secondWidth: 1280,
+    photos: 21,
+    maxGuests: 14,
+    bathrooms: 3,
+    kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'view', 'courtyard'],
+    gridSrc: FULL_SRC,
+    nameHe: 'הווילה בכ"ה',
+    nameEn: "Villa B'Chaf-Hei",
   },
 ];
 
@@ -262,11 +292,11 @@ for (const { label, home, nameKey } of [
   { label: 'English', home: '/en/', nameKey: 'nameEn' as const },
 ]) {
   test.describe(`the home page, ${label}`, () => {
-    test('opens with the Artist’s Estate terrace photo, described in words', async ({ page }) => {
+    test('opens with the Artist’s Estate roof terrace photo, described in words', async ({ page }) => {
       await page.goto(home);
       const hero = page.locator('.hero__photo');
-      await expect(hero).toHaveAttribute('src', /\/photos\/artist-estate\/terrace-sunset-1280\.webp$/);
-      await expect(hero).toHaveAttribute('srcset', /terrace-sunset-640\.webp 640w, .*terrace-sunset-1280\.webp 1280w/);
+      await expect(hero).toHaveAttribute('src', /\/photos\/artist-estate\/photo-06-1280\.webp$/);
+      await expect(hero).toHaveAttribute('srcset', /photo-06-640\.webp 640w, .*photo-06-1280\.webp 1280w/);
       expect(await hero.getAttribute('alt')).not.toBe('');
       expect(await hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     });

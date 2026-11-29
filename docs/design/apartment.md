@@ -170,6 +170,12 @@ Not drawn here, because the page has none: loading, empty and error states of da
 
 **Not taken:** the full-bleed hero of 2, the chapters of 3, the stuck column of 4 and the action bar of 5.
 
+**Changed 2026-11-29 (the user, `feature/replace-apartment-photos`):** one line under the gallery of an apartment that has a photo
+made or edited with AI: "some photos were created or edited with artificial intelligence and may differ from reality" (small,
+muted text, `AiNote`; outside the gallery's box, so the "All photos" button keeps its place). Nothing is drawn on a photo, in
+the grid or in the viewer. On a page whose own gallery has no such photo but whose other apartments' rows show one (Ma'ayan A and B),
+the line is under those rows, so every page that shows such a photo says it, once. A very small "AI" in the corner of each such photo was built first, and the user asked to remove it.
+
 ## Built (feature/build-apartment-page, 2026-11-02)
 
 The page follows the decision above. Where the build differs or decides something the drawing did not:

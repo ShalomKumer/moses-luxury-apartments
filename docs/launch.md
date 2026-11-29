@@ -172,6 +172,12 @@ the bare domain answers 301 to `www` and keeps the path and the query string (`/
 - `npm run launch:live -- https://www.mosesluxuryapartments.com --preview https://ahuzot-moses.ahuzot-moses.workers.dev`: 13 checks passed; `preview-noindex` timed out (the local resolver, as on the first day) and was checked by hand with `curl --resolve` against an address from `nslookup <host> 1.1.1.1`: 200 and `x-robots-tag: noindex`. The live apartment page carries the new link `/#all-cabins` and the fold; no `Set-Cookie` on the home page.
 - No dashboard setting changed.
 
+**2026-11-19, the third release** (release PR #64, `dev` into `main`; `main` at `cc1ead8`; it carries PR #63, the email button on computers):
+
+- `npm run verify` on `main`: one browser test (the Gmail test on a touch computer) failed once with `SyntaxError: Unexpected end of JSON input` and passed 12 of 12 alone; the other steps passed when run one by one. There was no single green run of the whole chain.
+- `npx wrangler deploy`: Worker version **`291daf28-828c-4b4c-adc1-b32c10ff1372`**; the version before was `99f3665e-cece-4ce7-93c7-28853e5ffcff`.
+- `npm run launch:live`: 13 checks passed; `preview-noindex` was checked by hand, as on the second release.
+
 **Not done yet:** the `wrangler rollback` trial (S18), the screen-reader pass (A5), and the decision on whose Cloudflare account this is.
 
 ## What this guide could not test

@@ -56,10 +56,12 @@ Every real apartment lists **Wi-Fi** in its features (he: "אינטרנט אלח
   on how many (the user, 2026-11-18: the source folders hold 14 to 40 photos); only the five of the grid weigh anything on a page, so more is possible
   while the weight check still passes. A phone's page shows the main photo and three small ones.
 
-- **A photo made or edited by AI is not used** (the user, 2026-11-03). I look for the marks in the file (a Content Credentials record, a
-  tool name) and for a picture that looks like an edited copy of another (a new sky, lights added, things removed); such a photo stays out
-  and the plan says so, with the reason. A phone screenshot or a WhatsApp copy is used only when no original exists, and the rights row says
-  the original is to be sent. A source narrower than 1280 px gets only the 640 and 960 files, and its `src` is the 960 one.
+- **AI photos are declared, not marked** (the user, 2026-11-29; this replaces the 2026-11-28 rule of light and colour edits only). A photo made or
+  edited with AI may be published as sent: its entry gets `ai: true` and its row in `photos.md` says `counted as AI on the site`; nothing
+  is drawn on the photo, and the page shows the one line about AI photos. I look for the marks in each file (a Content Credentials record, a tool name, a `_ChatGPT` screenshot name), compare it
+  with the original when there is one, and tell the user what differs. Never published: a file that removed or rewrote a photographer's
+  watermark. A phone screenshot or a WhatsApp copy is used only when no original exists, and the rights row says the original is to be
+  sent. A source narrower than 1280 px gets only the 640 and 960 files, and its `src` is the 960 one.
 
 ## What I do with it
 
