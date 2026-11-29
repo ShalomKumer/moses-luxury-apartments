@@ -1,0 +1,24 @@
+---
+/** The `<li>`s of the main menu, in one language. The page the visitor is on is marked with `aria-current`. */
+import { NAV_ITEMS } from '@config/nav';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+import { localizedPath } from '@i18n/paths';
+
+interface Props {
+  locale: Locale;
+  /** The page's own address without a language. */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const t = getMessages(locale);
+---
+
+{NAV_ITEMS.map((item) => (
+  <li>
+    <a href={localizedPath(item.path, locale)} aria-current={item.path === path ? 'page' : undefined}>
+      {t.nav[item.key]}
+    </a>
+  </li>
+))}

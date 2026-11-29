@@ -1,7 +1,7 @@
 /**
  * The outlines of the icons, as plain path data on a 24 x 24 grid, so a component draws them without any markup
  * from outside (the site never writes HTML from a string, S1). Their licences sit beside this file: the phone, the envelope and the apartment features (Wi-Fi, bath, flame, waves, mountain, door, trees, bed, wall,
- * brush, utensils; the back-to-top arrow; the viewer's two arrows and its cross; the date picker's calendar; Lucide v0.469.0) are from Lucide (ISC,
+ * brush, utensils; the back-to-top arrow; the viewer's two arrows and its cross; the menu's three lines; the date picker's calendar; Lucide v0.469.0) are from Lucide (ISC,
  * LICENSE-lucide.txt), the WhatsApp mark is from Simple Icons (CC0, LICENSE-simple-icons.txt). The WhatsApp name and mark
  * stay Meta's trademark: the mark is drawn unchanged, only to say "this opens WhatsApp", next to the word (C2).
  */
@@ -26,6 +26,7 @@ export type IconName =
   | 'chevron-left'
   | 'chevron-right'
   | 'x'
+  | 'menu'
   | 'calendar';
 
 /** One icon: drawn as an outline (a stroke) or as a solid shape (a fill), from one or more paths. */
@@ -140,6 +141,8 @@ export const ICONS: Record<IconName, IconShape> = {
   'chevron-left': { style: 'stroke', paths: ['m15 18-6-6 6-6'] },
   'chevron-right': { style: 'stroke', paths: ['m9 18 6-6-6-6'] },
   x: { style: 'stroke', paths: ['M18 6 6 18', 'm6 6 12 12'] },
+  // the phone's menu button (Lucide "menu": its three lines written as paths)
+  menu: { style: 'stroke', paths: ['M4 6h16', 'M4 12h16', 'M4 18h16'] },
   // the date picker's field (Lucide calendar: its rectangle written as a path)
   calendar: {
     style: 'stroke',

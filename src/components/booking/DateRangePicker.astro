@@ -1,7 +1,8 @@
 ---
 /**
- * The one date field of the booking request: "When?", a button that opens a window with the calendar, "from date to
- * date". The calendar only fills the dates of the message (WhatsApp or Gmail): it never looks anything up, shows no
+ * The one date field of the booking request: "When?", a button that opens the calendar, "from date to date": a panel under
+ * the field on a wide screen and a sheet at the bottom of a phone, with the two dates above the months (the user,
+ * 2026-11-29; the arrangement follows an example the user showed, and only the arrangement, C6). The calendar only fills the dates of the message (WhatsApp or Gmail): it never looks anything up, shows no
  * day as free or taken and books nothing (H7, tests/policy/no-public-availability.test.ts). Three hidden fields carry the
  * choice to the request's script (the check-in and the check-out); nothing is stored or sent anywhere (L3, S9). The months are drawn by
  * `picker-controller.ts`, because "today" is the visitor's day. Without the script the whole request's fields stay hidden.
@@ -26,7 +27,8 @@ const texts = {
   summaryStart: t.summaryStart,
   hintStart: t.hintStart,
   hintEnd: t.hintEnd,
-  hintDone: t.hintDone,
+  dialog: t.dialog,
+  noDate: t.noDate,
   checkIn: t.checkIn,
   checkOut: t.checkOut,
   inStay: t.inStay,
@@ -52,17 +54,34 @@ const texts = {
   <input type="hidden" data-stay-in />
   <input type="hidden" data-stay-out />
 
-  <dialog class="picker__dialog" data-picker-dialog closedby="any" aria-labelledby={`${idPrefix}-dates-title`}>
-    <div class="picker__bar">
-      <h2 class="picker__title" id={`${idPrefix}-dates-title`}>
-        {t.dialog}
-      </h2>
-      <button type="button" class="picker__close" data-picker-close>
-        <Icon name="x" />
-        <span class="visually-hidden">{t.close}</span>
-      </button>
+  <dialog class="picker__dialog" data-picker-dialog closedby="any" aria-label={t.dialog}>
+    <div class="picker__top">
+      <div class="picker__heading" role="status" aria-atomic="true">
+        <h2 class="picker__title" data-picker-title>
+          {t.dialog}
+        </h2>
+        <p class="picker__hint" data-picker-hint></p>
+      </div>
+      <div class="picker__stay">
+        {(
+          [
+            { which: 'start', label: t.checkIn, remove: t.removeCheckIn, value: 'data-picker-in' },
+            { which: 'end', label: t.checkOut, remove: t.removeCheckOut, value: 'data-picker-out' },
+          ] as const
+        ).map((end) => (
+          <div class="picker__end" data-picker-end={end.which}>
+            <span class="picker__end-label">{end.label}</span>
+            <span class="picker__end-value" {...{ [end.value]: '' }}>
+              {t.noDate}
+            </span>
+            <button type="button" class="picker__remove" data-picker-remove={end.which} hidden>
+              <Icon name="x" />
+              <span class="visually-hidden">{end.remove}</span>
+            </button>
+          </div>
+        ))}
+      </div>
     </div>
-    <p class="picker__hint" role="status" data-picker-hint></p>
     <div class="picker__calendar">
       <button type="button" class="picker__step picker__step--previous" data-picker-prev>
         <Icon name="chevron-left" />
@@ -75,7 +94,7 @@ const texts = {
       </button>
     </div>
     <div class="picker__actions">
-      <button type="button" class="button button--secondary" data-picker-clear>
+      <button type="button" class="picker__clear" data-picker-clear>
         {t.clear}
       </button>
       <button type="button" class="button" data-picker-done>
@@ -121,81 +140,161 @@ const texts = {
   }
 
   /*
-   * The window is a modal dialog: the page behind is inert and the focus stays inside (the browser does both). On a
-   * phone it is one sheet the width of the screen, fixed to the bottom; on a wide screen it is a centred box with two
-   * months side by side.
+   * A modal dialog: the page behind is inert and the focus stays inside (the browser does both). On a wide screen it is a
+   * panel under the date field (picker-position.ts puts it there); on a phone it is a sheet at the bottom of the screen.
    */
   .picker__dialog {
     box-sizing: border-box;
-    width: min(94vw, 46rem);
+    width: min(100vw - 1rem, 45rem);
     max-width: none;
-    max-height: 94vh;
+    max-height: calc(100vh - 1rem);
     margin: auto;
-    padding: var(--space-4);
-    border: none;
+    padding: var(--space-4) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-block-start: 4px solid var(--color-accent);
     border-radius: calc(var(--radius) * 2);
     background: var(--color-surface);
     color: var(--color-text);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--color-scrim) 28%, transparent);
     overflow: auto;
     overscroll-behavior: contain;
   }
 
   .picker__dialog[open] {
     display: grid;
+    align-content: start;
     gap: var(--space-3);
   }
 
+  /* beside the panel the page is only a little darker: it reads as a part of the page, and a click there closes it */
   .picker__dialog::backdrop {
-    background: color-mix(in srgb, var(--color-scrim) var(--scrim-strength), transparent);
-    overflow: hidden;
-    overscroll-behavior: contain;
+    background: color-mix(in srgb, var(--color-scrim) 18%, transparent);
   }
 
-  @supports (height: 100dvh) {
-    .picker__dialog {
-      max-height: 94dvh;
-    }
+  /* the page does not scroll away from under the panel */
+  :global(html:has(.picker__dialog[open])) {
+    overflow: hidden;
   }
 
   @media (max-width: 47.99rem) {
     .picker__dialog {
       width: 100vw;
+      max-height: 94vh;
+      max-height: 94dvh;
       margin-block-end: 0;
+      padding-inline: var(--space-3);
+      border-inline: 0;
+      border-block-end: 0;
       border-end-start-radius: 0;
       border-end-end-radius: 0;
-      padding-inline: var(--space-3);
+    }
+
+    .picker__dialog::backdrop {
+      background: color-mix(in srgb, var(--color-scrim) var(--scrim-strength), transparent);
     }
   }
 
-  .picker__bar {
+  /* the nights and what to do next, and beside them (under them on a phone) the two dates */
+  .picker__top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-2);
+    gap: var(--space-3);
   }
 
   .picker__title {
     margin: 0;
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
   }
 
-  .picker__close,
+  /* its room is kept so the calendar does not jump */
+  .picker__hint {
+    min-height: 1.5em;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .picker__stay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 0 1 22rem;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 47.99rem) {
+    .picker__stay {
+      flex-basis: 100%;
+    }
+  }
+
+  .picker__end {
+    position: relative;
+    display: grid;
+    gap: 0.1rem;
+    padding: var(--space-2) var(--space-3);
+    padding-inline-end: calc(var(--target-size) + var(--space-1));
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+  }
+
+  /* the date the next click on a day will set */
+  .picker__end[data-active] {
+    border-color: var(--color-text);
+  }
+
+  .picker__end-label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .picker__end-value {
+    white-space: nowrap;
+    font-size: var(--text-sm);
+  }
+
+  .picker__remove {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--target-size);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .picker__remove :global(.icon),
+  .picker__step :global(.icon) {
+    margin-inline-end: 0;
+  }
+
+  .picker__remove[hidden] {
+    display: none;
+  }
+
   .picker__step {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: var(--target-size);
     min-height: var(--target-size);
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
     border-radius: 50%;
-    background: var(--color-surface);
+    background: transparent;
     color: var(--color-text);
     cursor: pointer;
   }
 
-  .picker__close:hover,
   .picker__step:hover {
-    background: var(--color-bg);
+    border-color: var(--color-border);
   }
 
   /* the arrows are drawn for a left-to-right page; a right-to-left page mirrors them (as the photo viewer does) */
@@ -206,15 +305,6 @@ const texts = {
   .picker__step[aria-disabled='true'] {
     opacity: 0.4;
     cursor: default;
-  }
-
-  /* a short line that says what to pick next; its room is kept so the calendar does not jump */
-  .picker__hint {
-    min-height: 1.5em;
-    margin: 0;
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    font-weight: 600;
   }
 
   /* the two arrows sit in the corners, at the height of the month titles, so the days keep the whole width */
@@ -239,7 +329,7 @@ const texts = {
   .picker__months {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+    gap: var(--space-8);
   }
 
   @media (min-width: 48rem) {
@@ -250,8 +340,23 @@ const texts = {
 
   .picker__actions {
     display: flex;
-    justify-content: space-between;
-    gap: var(--space-3);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .picker__clear {
+    min-height: var(--target-size);
+    padding-inline: var(--space-2);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
   }
 
   /* the months are drawn by the script, so they are styled from here */
@@ -262,7 +367,8 @@ const texts = {
     min-height: var(--target-size);
     margin: 0;
     padding-inline: calc(var(--target-size) + var(--space-2));
-    font-size: var(--text-base);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
     font-weight: 700;
     text-align: center;
   }
@@ -287,11 +393,14 @@ const texts = {
 
   .picker__months :global(.cal__day) {
     box-sizing: border-box;
+    display: block;
     width: 100%;
+    max-width: var(--target-size);
     min-height: var(--target-size);
+    margin: 1px auto;
     padding: 0;
     border: 1px solid transparent;
-    border-radius: var(--radius);
+    border-radius: 50%;
     background: transparent;
     color: var(--color-text);
     font: inherit;
@@ -314,9 +423,25 @@ const texts = {
     border-color: var(--color-text);
   }
 
-  .picker__months :global(.cal__day[data-between]) {
-    border-radius: 0;
-    background: var(--color-notice-bg);
+  /* the nights of the stay are one band from the first day to the last; the two ends are circles on it */
+  .picker__months :global(.cal__cell:has([data-between])) {
+    background: linear-gradient(var(--color-band), var(--color-band)) center / 100% var(--target-size) no-repeat;
+  }
+
+  .picker__months :global(.cal__grid[data-ranged] .cal__cell:has([data-edge])) {
+    --band-from: right;
+    background: linear-gradient(to var(--band-from), transparent 50%, var(--color-band) 50%) center / 100%
+      var(--target-size) no-repeat;
+  }
+
+  /* the band leaves the first day towards the last: to the right in a left-to-right month, to the left in Hebrew */
+  .picker__months :global(.cal__grid[data-ranged] .cal__cell:has([data-edge='end'])),
+  :global(html[dir='rtl']) .picker__months :global(.cal__grid[data-ranged] .cal__cell:has([data-edge='start'])) {
+    --band-from: left;
+  }
+
+  :global(html[dir='rtl']) .picker__months :global(.cal__grid[data-ranged] .cal__cell:has([data-edge='end'])) {
+    --band-from: right;
   }
 
   .picker__months :global(.cal__day[data-edge]) {
@@ -328,7 +453,8 @@ const texts = {
 
   .picker__months :global(.cal__day:focus-visible),
   .picker__step:focus-visible,
-  .picker__close:focus-visible,
+  .picker__remove:focus-visible,
+  .picker__clear:focus-visible,
   .picker__field:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;

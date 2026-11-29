@@ -83,4 +83,19 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { cabins, legal };
+/**
+ * The pages about the business and the town (about, Safed, property management): one file per language, in pages/he and
+ * pages/en, with the same file names. Their words are the user's, kept word for word.
+ */
+const pages = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './src/content/pages' }),
+  schema: z.strictObject({
+    title: z.string().min(1),
+    description: z.string().min(1).max(200),
+    order: z.number().int(),
+    /** True on a page that offers something: the ways to reach the owner are shown at its end. */
+    contact: z.boolean().optional(),
+  }),
+});
+
+export const collections = { cabins, legal, pages };

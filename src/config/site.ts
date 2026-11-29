@@ -6,7 +6,8 @@
 export const SITE = {
   /**
    * The owner's logo, cut from the file the user sent on 2026-11-15 (docs/design/brand/logo-new-original.jpg) with
-   * `npm run brand:build`: the whole lockup for the contact area, and the roof with both names for the top of the page.
+   * `npm run brand:build`: the whole lockup, shown at the top of every page (the user, 2026-11-29), in the phone's menu and
+   * in the contact area; and the roof with both names, which no page shows since then.
    * The sizes are those of the files (tests/unit/config/logo-files.test.ts fails when they differ).
    */
   logo: {

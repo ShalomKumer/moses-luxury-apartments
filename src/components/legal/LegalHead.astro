@@ -1,5 +1,5 @@
 ---
-/** The head of a legal page on the paper tone: the title, the heart rule, one sentence on the page, and its date. */
+/** The head of a text page on the paper tone: the title, the heart rule, one sentence on the page, and a legal page's date. */
 import HeartRule from '@components/ui/HeartRule.astro';
 import UpdatedDate from '@components/ui/UpdatedDate.astro';
 import type { Locale } from '@i18n/locales';
@@ -8,18 +8,21 @@ interface Props {
   locale: Locale;
   title: string;
   description: string;
-  updated: string;
+  /** The date of a legal page's last change; the info pages show none. */
+  updated?: string;
+  /** True on the info pages, whose text is centred (the user, 2026-11-29). */
+  centered?: boolean;
 }
 
-const { locale, title, description, updated } = Astro.props;
+const { locale, title, description, updated, centered } = Astro.props;
 ---
 
-<header class="legal-head">
+<header class="legal-head" data-centered={centered ? '' : undefined}>
   <div class="container">
     <h1>{title}</h1>
     <HeartRule />
     <p class="legal-head__summary">{description}</p>
-    <UpdatedDate locale={locale} date={updated} />
+    {updated && <UpdatedDate locale={locale} date={updated} />}
   </div>
 </header>
 
@@ -41,9 +44,19 @@ const { locale, title, description, updated } = Astro.props;
     font-size: var(--text-lg);
   }
 
-  .legal-head :global(p:last-child) {
+  .legal-head :global(p:last-child:not(.legal-head__summary)) {
     margin-block-end: 0;
     color: var(--color-text-muted);
     font-size: var(--text-sm);
+  }
+
+  .legal-head[data-centered] {
+    text-align: center;
+  }
+
+  .legal-head[data-centered] h1,
+  .legal-head[data-centered] .legal-head__summary,
+  .legal-head[data-centered] :global(.heart-rule) {
+    margin-inline: auto;
   }
 </style>

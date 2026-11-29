@@ -62,6 +62,8 @@ font at the same size, so the swap does not move the text.
 
 ## The logo file
 
+- **2026-11-29 (the user):** the top of every page now shows the whole lockup, `logo-full.webp`, at 6.5rem (6rem on a phone).
+  The notes below that give the top of the page to `logo-name.webp` are history.
 - **The file in use (2026-11-15, `docs/design/brand/logo-new-original.jpg`)** is a 1426 x 1103 JPEG (a lockup of 1239 x 960 px on white): the
   same roof (a richer gold), names, Hebrew gold lines, heart rule and Hebrew slogan, **without the English lines and the English
   slogan** of the earlier file (the English page shows its own slogan as text beside the logo) and with a thin gold rule under the

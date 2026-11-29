@@ -178,7 +178,15 @@ the bare domain answers 301 to `www` and keeps the path and the query string (`/
 - `npx wrangler deploy`: Worker version **`291daf28-828c-4b4c-adc1-b32c10ff1372`**; the version before was `99f3665e-cece-4ce7-93c7-28853e5ffcff`.
 - `npm run launch:live`: 13 checks passed; `preview-noindex` was checked by hand, as on the second release.
 
-**Not done yet:** the `wrangler rollback` trial (S18), the screen-reader pass (A5), and the decision on whose Cloudflare account this is.
+**2026-11-29, the fourth release** (release PR #67, `dev` into `main`, a merge commit; `main` at `f10d153`; it carries PR #65, the villa, and PR #66, the new photos of eleven apartments):
+
+- `npm run verify` on `main`: every step passed, run in parts because of a tool's time limit (536 unit and 1,315 browser tests, 19 skipped).
+- `npx astro build` and `npx wrangler deploy`: 794 files uploaded, 91 already there. Worker version **`caa263f6-debe-4a18-92ff-66e8886d2788`**; the version before was `291daf28-828c-4b4c-adc1-b32c10ff1372`, so `npx wrangler rollback 291daf28-828c-4b4c-adc1-b32c10ff1372 --name ahuzot-moses --message "<why>"` goes back.
+- `npm run launch:live -- https://www.mosesluxuryapartments.com --preview https://ahuzot-moses.ahuzot-moses.workers.dev`: all 14 checks passed, `preview-noindex` included.
+- By hand: all 819 photo files of the build answered 200, and 10 sampled removed photos answered 404. In a browser (the Artist's Estate, Ma'ayan A, the home page and the villa in English) the line about AI was in place, with no request or script from another host, no cookie and no console error.
+- No dashboard setting changed.
+
+**Not done yet:** the screen-reader pass (A5). The `wrangler rollback` trial (S18) and the decision on whose Cloudflare account this is were both made on 2026-11-18 (above).
 
 ## What this guide could not test
 

@@ -1,8 +1,8 @@
 import type { HastPluginDefinition } from 'satteri';
 
 /**
- * A Markdown page plugin (Sätteri): makes each section heading a target that keyboard focus can move to (a link in the
- * table of contents lands on it, 2.4.3), and wraps each table in a scrollable region that a keyboard can reach and that
+ * A Markdown page plugin (Sätteri): makes each section heading a target that focus can move to (a link to the heading's
+ * address then moves the keyboard there, 2.4.3), and wraps each table in a scrollable region that a keyboard can reach and that
  * is named, with a caption, by the section above it (1.4.10, 2.1.1). It is a factory so each page starts with no section.
  */
 export const pageStructurePlugin = (): HastPluginDefinition => {

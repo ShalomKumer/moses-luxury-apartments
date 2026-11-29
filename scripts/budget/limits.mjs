@@ -6,7 +6,7 @@ export const PAGE_LIMITS = {
   /** All JavaScript the page loads. The site needs almost none: a gallery dialog and a link builder. */
   js: 30_000,
   /** The page itself plus its stylesheets and scripts: what must arrive before anything can be drawn. */
-  code: 110_000,
+  code: 125_000,
   /** Everything the page asks for on first load, pictures included (a picture below the fold counts too: on purpose). */
   total: 1_000_000,
 };
@@ -14,11 +14,12 @@ export const PAGE_LIMITS = {
 /**
  * The code ceiling of an apartment page: it carries every other apartment's row folded under its button (their photos are
  * lazy and not counted, but their markup is), and its own gallery, which grows by about 0.6 KB of markup a photo. The
- * user's decisions of 2026-11-19 (125 KB) and 2026-11-28 (140 KB here and 110 KB for the other pages, for the long
- * galleries of the new photos); the JS and total ceilings are the same as for any page, and the other pages keep
- * `PAGE_LIMITS.code`.
+ * user's decisions of 2026-11-19 (125 KB), 2026-11-28 (140 KB here and 110 KB for the other pages, for the long galleries
+ * of the new photos) and 2026-11-29 (155 KB here and 125 KB for the other pages, for the new menu, the returning bar, the
+ * floating WhatsApp button and the calendar's panel); the JS and total ceilings are the same as for any page, and the
+ * other pages keep `PAGE_LIMITS.code`.
  */
-export const APARTMENT_CODE_LIMIT = 140_000;
+export const APARTMENT_CODE_LIMIT = 155_000;
 
 /** The ceilings of one built page, by its path under `dist/client` (an apartment page lives in `cabins/` or `en/cabins/`). */
 export function limitsFor(pagePath) {

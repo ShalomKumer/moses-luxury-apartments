@@ -1,0 +1,75 @@
+---
+/**
+ * The floating WhatsApp button (the user, 2026-11-29): in the bottom corner the language starts on (right in Hebrew, left
+ * in English; "back to top" has the other one). A plain link to the site's WhatsApp number with a short message ready to
+ * send: no script of WhatsApp's is loaded and nothing is sent until the visitor presses send there (L6, L7).
+ */
+import Icon from '@components/ui/Icon.astro';
+import { WHATSAPP_PHONE } from '@config/site';
+import { toInternationalDigits } from '@domain/booking/phone-number';
+import { whatsappLink } from '@domain/booking/whatsapp-link';
+import { fillTemplate } from '@domain/text/fill-template';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+const digits = toInternationalDigits(WHATSAPP_PHONE);
+---
+
+{digits && (
+  <a
+    class="whatsapp-float"
+    href={whatsappLink(digits, fillTemplate(t.contact.whatsappMessage, { name: t.brand.name }))}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-whatsapp-float
+  >
+    <Icon name="whatsapp" />
+    <span class="visually-hidden">
+      {t.contact.whatsappFloat} {t.contact.newTabHint}
+    </span>
+  </a>
+)}
+
+<style>
+  .whatsapp-float {
+    position: fixed;
+    z-index: 5;
+    inset-inline-start: var(--space-4);
+    /* above an apartment's request bar on a phone and above the language offer, like "back to top" */
+    inset-block-end: calc(
+      var(--space-4) + var(--bottom-bar, 0px) + var(--offer-bar, 0px) + env(safe-area-inset-bottom, 0px)
+    );
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-scrim) 30%, transparent);
+  }
+
+  .whatsapp-float:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  /* the icon is the whole button here: no space beside it */
+  .whatsapp-float :global(.icon) {
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    margin-inline-end: 0;
+  }
+
+  /* a focused element is never scrolled to a place under the button (2.4.11) */
+  :global(html:has([data-whatsapp-float])) {
+    scroll-padding-block-end: calc(var(--offer-bar, 0px) + var(--bottom-bar, 0px) + 5.5rem);
+  }
+</style>
