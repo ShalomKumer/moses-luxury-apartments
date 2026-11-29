@@ -1,7 +1,7 @@
 ---
 /**
- * Home: a full-width photo with the booking-request bar, the apartments as large rows, three points, and how to reach
- * the owner, in one language (docs/design/home.md).
+ * Home: a full-width photo with the booking-request bar, a short "about us", the apartments as large rows, three points,
+ * and how to reach the owner, in one language (docs/design/home.md).
  */
 import { getCollection } from 'astro:content';
 import ContactDetails from '@components/contact/ContactDetails.astro';
@@ -9,6 +9,7 @@ import BookingRequest from '@components/booking/BookingRequest.astro';
 import ApartmentRows from '@components/cabin/ApartmentRows.astro';
 import MoreApartments from '@components/cabin/MoreApartments.astro';
 import { toPagePhoto } from '@components/cabin/cabin-photo';
+import HomeAbout from '@components/home/HomeAbout.astro';
 import HomeHero from '@components/home/HomeHero.astro';
 import HomePoints from '@components/home/HomePoints.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
@@ -37,6 +38,8 @@ const showsAi = cabins.some((cabin) => cabin.data.photos[0].ai);
   <HomeHero locale={locale} photo={toPagePhoto(cabins[0].data.photos[0], locale)}>
     <BookingRequest locale={locale} cabins={cabins} />
   </HomeHero>
+
+  <HomeAbout locale={locale} />
 
   <!-- an empty anchor at the start of the list: "#all-cabins" lands here and opens the fold (open-folds.ts) -->
   <div id="all-cabins"></div>

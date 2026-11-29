@@ -149,6 +149,72 @@ for (const { label, home, apartment, rtl, firstWeekday, threeNights, inStay, pla
       if (last.slice(8) < '31' && (await beyond.count()) > 0) await expect(beyond).toBeDisabled();
     });
 
+    test('opens under the date field on a wide screen, and as a sheet at the bottom of a phone', async ({
+      page,
+      viewport,
+    }) => {
+      await page.goto(home);
+      await openPicker(page);
+      const box = (await dialog(page).boundingBox())!;
+      const { width, height } = viewport!;
+      if (width >= 768) {
+        const field = (await page.locator('[data-request-bar] [data-picker-open]').boundingBox())!;
+        expect(Math.abs(box.y - (field.y + field.height + 8))).toBeLessThanOrEqual(2);
+        // lined up with the side of the field the language starts on, unless the screen's edge moved it
+        const fromField = rtl ? box.x + box.width - (field.x + field.width) : box.x - field.x;
+        if (box.x > 9 && box.x + box.width < width - 9) expect(Math.abs(fromField)).toBeLessThanOrEqual(2);
+      } else {
+        expect(Math.round(box.width)).toBe(width);
+        expect(Math.abs(box.y + box.height - height)).toBeLessThanOrEqual(1);
+      }
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height).toBeLessThanOrEqual(height + 1);
+    });
+
+    test('shows both dates above the calendar and the nights as its title; each date can be removed', async ({
+      page,
+    }) => {
+      await page.goto(home);
+      await openPicker(page);
+      const checkIn = page.locator('[data-request-bar] [data-picker-in]');
+      const checkOut = page.locator('[data-request-bar] [data-picker-out]');
+      const removeIn = page.locator('[data-request-bar] [data-picker-remove="start"]');
+      const removeOut = page.locator('[data-request-bar] [data-picker-remove="end"]');
+      await expect(removeIn).toBeHidden();
+      await expect(removeOut).toBeHidden();
+      await clickDay(page, dayFromNow(10));
+      await clickDay(page, dayFromNow(13));
+      await expect(checkIn).toHaveText(/^\d{2}\.\d{2}\.\d{4}$/);
+      await expect(checkOut).toHaveText(/^\d{2}\.\d{2}\.\d{4}$/);
+      await expect(page.locator('[data-request-bar] [data-picker-title]')).toHaveText(threeNights);
+      await removeOut.click();
+      await expect(page.locator('[data-stay-in]')).toHaveValue(dayFromNow(10));
+      await expect(page.locator('[data-stay-out]')).toHaveValue('');
+      // the button that was clicked is gone, so the focus moved to a day and stayed in the window
+      await expect(page.locator('[data-request-bar] [data-picker-months] [data-date]:focus')).toHaveCount(1);
+      await removeIn.click();
+      await expect(page.locator('[data-stay-in]')).toHaveValue('');
+      await expect(dialog(page)).toBeVisible();
+    });
+
+    test('a press that starts on the calendar and is let go beside it does not close it', async ({ page }) => {
+      await page.goto(home);
+      await openPicker(page);
+      const title = (await page.locator('[data-request-bar] [data-picker-title]').boundingBox())!;
+      await page.mouse.move(title.x + 5, title.y + 5);
+      await page.mouse.down();
+      await page.mouse.move(4, 4, { steps: 4 });
+      await page.mouse.up();
+      await expect(dialog(page)).toBeVisible();
+    });
+
+    test('a click beside the calendar closes it', async ({ page }) => {
+      await page.goto(home);
+      await openPicker(page);
+      await page.mouse.click(4, 4);
+      await expect(dialog(page)).toBeHidden();
+    });
+
     test('stores nothing: no cookie and no browser storage after a stay is chosen', async ({ page, context }) => {
       await page.goto(home);
       await pickStay(page, 10, 13);

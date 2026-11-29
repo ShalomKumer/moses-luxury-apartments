@@ -14,14 +14,21 @@ interface FocusReport {
  * Presses Tab through the whole page and returns the focusable elements whose middle is hidden behind something else
  * (WCAG 2.2, success criterion 2.4.11, focus not obscured). A sticky header or a cookie bar that covers the focused
  * link fails here. The browser scrolls a focused element into view, so a covered one is covered by the page's own
- * content, not by the scroll position.
+ * content, not by the scroll position. With `Shift+Tab` it walks the page backwards, the way up on which the floating top
+ * bar comes back; there each step first lets the page's scroll handler run and its slides finish.
  */
-export async function obscuredFocus(page: Page): Promise<string[]> {
+export async function obscuredFocus(page: Page, key: 'Tab' | 'Shift+Tab' = 'Tab'): Promise<string[]> {
   const limit = (await page.locator('a[href], button, input, select, textarea, summary, [tabindex]').count()) + 2;
   const found: string[] = [];
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   for (let step = 0; step < limit; step += 1) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(key);
+    if (key === 'Shift+Tab') {
+      await page.evaluate(async () => {
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        await Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+      });
+    }
     const report = await page.evaluate((): FocusReport => {
       const element = document.activeElement;
       if (!element || element === document.body || element === document.documentElement) {

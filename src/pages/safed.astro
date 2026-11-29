@@ -1,0 +1,7 @@
+---
+/** /safed */
+import InfoPage from '@components/pages/InfoPage.astro';
+import { infoEntry } from '@components/pages/info-entry';
+---
+
+<InfoPage locale="he" entry={await infoEntry('he', 'safed')} />

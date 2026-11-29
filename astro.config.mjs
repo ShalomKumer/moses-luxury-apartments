@@ -22,7 +22,13 @@ export default defineConfig({
   // No source maps in production (S4); scripts as files, never inline, so the CSP can stay "script-src 'self'".
   vite: { build: { sourcemap: false, assetsInlineLimit: 0 } },
   // Legal pages: a part still to fill becomes a labelled box; section headings and tables become keyboard targets (L11, A3).
-  markdown: { processor: satteri({ hastPlugins: [fillMarkersPlugin, pageStructurePlugin] }) },
+  // No "smart" punctuation: the info pages carry the user's texts character for character (a Hebrew geresh stays a geresh).
+  markdown: {
+    processor: satteri({
+      features: { smartPunctuation: false },
+      hastPlugins: [fillMarkersPlugin, pageStructurePlugin],
+    }),
+  },
   // No environment variables today: the site shows no availability (2026-10-31), so no calendar address is read.
   // When the admin view exists, its calendar addresses are declared here as secrets (S13).
 });

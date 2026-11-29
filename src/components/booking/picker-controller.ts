@@ -3,9 +3,12 @@ import { dateKeyFromParts, toDateKey, type DateKey } from '@domain/dates/date-ke
 import { isNavigationKey, navigate } from '@domain/dates/day-navigation';
 import { formatDateKey } from '@domain/dates/format-date';
 import { shiftMonth, type YearMonth } from '@domain/dates/month';
-import { EMPTY_RANGE, pickDay, rangeNights, type Range } from '@domain/dates/range-selection';
+import { EMPTY_RANGE, pickDay, rangeNights, removeEnd, type Range } from '@domain/dates/range-selection';
 import { fillTemplate } from '@domain/text/fill-template';
+import { closeOnOutsideClick } from '../ui/close-on-outside-click';
 import { renderMonths } from './calendar-render';
+import { placeUnderField } from './picker-position';
+import { renderStay } from './stay-header';
 
 /** The words the page gives the picker, in the page's language. */
 interface PickerTexts {
@@ -14,7 +17,8 @@ interface PickerTexts {
   summaryStart: string;
   hintStart: string;
   hintEnd: string;
-  hintDone: string;
+  dialog: string;
+  noDate: string;
   checkIn: string;
   checkOut: string;
   inStay: string;
@@ -44,7 +48,8 @@ function findParts(root: HTMLElement) {
     next: find<HTMLButtonElement>('[data-picker-next]'),
     clear: find<HTMLButtonElement>('[data-picker-clear]'),
     done: find<HTMLButtonElement>('[data-picker-done]'),
-    close: find<HTMLButtonElement>('[data-picker-close]'),
+    title: find('[data-picker-title]'),
+    stay: find('.picker__stay'),
     stayIn: find<HTMLInputElement>('[data-stay-in]'),
     stayOut: find<HTMLInputElement>('[data-stay-out]'),
   };
@@ -59,7 +64,7 @@ function setArrow(button: HTMLElement, enabled: boolean): void {
 }
 
 /**
- * Starts the date picker of the booking request: a window with the calendar, "from date to date". A click on a day makes
+ * Starts the date picker of the booking request: a panel with the calendar, "from date to date". A click on a day makes
  * it the check-in, and the next later day the check-out; an earlier day starts over, and a day that passed or lies more
  * than a year ahead cannot be chosen. The choice goes into two hidden fields and a
  * `change` event that the request's script listens to; nothing is stored, sent or looked up, and no day is marked free or
@@ -91,12 +96,18 @@ export function initDatePicker(root: HTMLElement): void {
     view = viewMonthFor(day, view, today, visibleMonths());
   };
 
+  /** "One night" or "3 nights" for a finished stay, or null while the check-out is missing. */
+  const nightsText = (): string | null => {
+    const count = rangeNights(range);
+    if (count === null) return null;
+    return count === 1 ? texts.nightsOne : fillTemplate(texts.nights, { count });
+  };
+
   /** The text of the field: the placeholder, a check-in waiting for a check-out, or the stay with its nights. */
   const summaryText = (): string => {
     if (!range.start) return texts.placeholder;
     if (!range.end) return fillTemplate(texts.summaryStart, { from: formatDateKey(range.start) });
-    const count = rangeNights(range) ?? 0;
-    const nights = count === 1 ? texts.nightsOne : fillTemplate(texts.nights, { count });
+    const nights = nightsText() ?? '';
     return fillTemplate(texts.summary, { from: formatDateKey(range.start), to: formatDateKey(range.end), nights });
   };
 
@@ -110,13 +121,13 @@ export function initDatePicker(root: HTMLElement): void {
     root.dispatchEvent(new Event('change', { bubbles: true }));
   };
 
-  /** Draws the months, the arrows and the hint. */
+  /** Draws the two dates, the months and the arrows. */
   const render = () => {
     const months = Array.from({ length: visibleMonths() }, (_, index) => shiftMonth(view, index));
     renderMonths(parts.months, { months, today, range, focus, locale, texts });
     setArrow(parts.previous, monthIsReachable(shiftMonth(view, -1), today));
     setArrow(parts.next, monthIsReachable(shiftMonth(view, visibleMonths()), today));
-    parts.hint.textContent = !range.start ? texts.hintStart : !range.end ? texts.hintEnd : texts.hintDone;
+    renderStay(parts, range, nightsText(), texts);
   };
 
   /** Draws again and puts the focus on a day's button. */
@@ -132,6 +143,9 @@ export function initDatePicker(root: HTMLElement): void {
     focus = start;
     view = clampView(monthOf(start));
     parts.dialog.showModal();
+    render();
+    // placed once it is drawn (its height is known), and before the focus so that nothing scrolls it again
+    placeUnderField(parts.dialog, parts.open, { wide: wide.matches, rtl });
     renderAndFocus(focus);
   });
 
@@ -177,8 +191,22 @@ export function initDatePicker(root: HTMLElement): void {
     renderAndFocus(focus);
   });
 
+  // the x beside a date takes it out; its button then goes away, so the focus moves to a day
+  parts.stay.addEventListener('click', (event) => {
+    const which = (event.target as Element).closest<HTMLElement>('[data-picker-remove]')?.dataset.pickerRemove;
+    if (which !== 'start' && which !== 'end') return;
+    range = removeEnd(range, which);
+    publish();
+    renderAndFocus(focus);
+  });
+
   parts.done.addEventListener('click', () => parts.dialog.close());
-  parts.close.addEventListener('click', () => parts.dialog.close());
+
+  closeOnOutsideClick(parts.dialog);
+
+  window.addEventListener('resize', () => {
+    if (parts.dialog.open) placeUnderField(parts.dialog, parts.open, { wide: wide.matches, rtl });
+  });
 
   // a window resized or turned between one month and two is drawn again, with the same day in focus
   wide.addEventListener('change', () => {
@@ -186,5 +214,7 @@ export function initDatePicker(root: HTMLElement): void {
     view = clampView(view);
     showDay(focus);
     render();
+    // the panel now has another size, and the resize may have placed it before this drawing
+    placeUnderField(parts.dialog, parts.open, { wide: wide.matches, rtl });
   });
 }

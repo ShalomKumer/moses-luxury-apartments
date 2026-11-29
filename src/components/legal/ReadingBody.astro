@@ -1,0 +1,90 @@
+---
+/**
+ * The reading layout of the text pages (docs/design/legal.md): one text column, with no table of contents (the user,
+ * 2026-11-29). The legal pages and the info pages (about, Safed, property management) share it.
+ */
+interface Props {
+  /** True on the info pages, whose text is centred (the user, 2026-11-29). */
+  centered?: boolean;
+}
+
+const { centered } = Astro.props;
+---
+
+<div class="container section legal" data-centered={centered ? '' : undefined}>
+  <div class="legal__text">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .legal__text {
+    min-inline-size: 0;
+    max-inline-size: 42rem;
+    font-size: 1.03rem;
+    line-height: 1.75;
+  }
+
+  .legal__text :global(h2) {
+    margin-block: var(--space-8) var(--space-3);
+    scroll-margin-block-start: var(--space-6);
+  }
+
+  /* a short gold bar under each section heading; the heart rule stays on the page head */
+  .legal__text :global(h2)::after {
+    content: '';
+    display: block;
+    inline-size: 2.5rem;
+    block-size: 3px;
+    margin-block-start: var(--space-2);
+    background: var(--color-accent);
+  }
+
+  .legal__text :global(h2:focus) {
+    outline: none;
+  }
+
+  .legal__text :global(h2:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  .legal__text :global(.table-scroll) {
+    margin-block: var(--space-4);
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .legal__text :global(.table-scroll:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .legal__text :global(table) {
+    inline-size: 100%;
+    min-inline-size: 30rem;
+    border-collapse: collapse;
+  }
+
+  .legal__text :global(th),
+  .legal__text :global(td) {
+    padding: var(--space-2) var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .legal__text :global(th) {
+    background: var(--color-surface);
+  }
+
+  .legal[data-centered] .legal__text {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .legal[data-centered] .legal__text :global(h2)::after {
+    margin-inline: auto;
+  }
+</style>

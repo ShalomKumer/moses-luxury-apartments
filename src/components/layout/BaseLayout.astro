@@ -10,6 +10,7 @@ import LanguageOffer from './LanguageOffer.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import SkipLink from './SkipLink.astro';
+import WhatsappFloat from './WhatsappFloat.astro';
 
 interface Props {
   locale: Locale;
@@ -49,6 +50,7 @@ const pageDescription = description ?? t.brand.description;
       <slot />
     </main>
     <SiteFooter locale={locale} path={path} />
+    <WhatsappFloat locale={locale} />
     <BackToTop locale={locale} />
   </body>
 </html>

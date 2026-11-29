@@ -1,6 +1,6 @@
-// The owner's logo (2026-11-08): the roof and both names at the top of every page, the whole lockup (with its English lines)
-// in the contact area. Both load, keep the size their width and height attributes reserve, have their alt text, and do
-// not make the page scroll sideways.
+// The owner's logo: the whole lockup at the top of every page (the user, 2026-11-29; before that the top showed only the
+// roof and both names) and in the contact area. Both load, keep the size their width and height attributes reserve, have
+// their alt text, and do not make the page scroll sideways.
 import { expect, test } from '@playwright/test';
 
 const PAGES = [
@@ -12,11 +12,15 @@ const PAGES = [
 
 for (const { label, path, alt } of PAGES) {
   test.describe(label, () => {
-    test('the header logo is the roof and the names, loads, and reserves its own size', async ({ page }) => {
+    test('the header logo is the whole lockup, large enough to read, and reserves its own size', async ({ page }) => {
       await page.goto(path);
       const logo = page.locator('.site-header__logo img');
-      await expect(logo).toHaveAttribute('src', '/brand/logo-name.webp');
+      await expect(logo).toHaveAttribute('src', '/brand/logo-full.webp');
       await expect(logo).toHaveAttribute('alt', alt);
+      // low enough for a short bar (the user, 2026-11-29), and no lower: under this the gold lines become a smear
+      const height = (await logo.boundingBox())!.height;
+      expect(height).toBeGreaterThanOrEqual(72);
+      expect(height).toBeLessThanOrEqual(80);
       const sizes = await logo.evaluate((img: HTMLImageElement) => ({
         loaded: img.complete && img.naturalWidth > 0,
         natural: [img.naturalWidth, img.naturalHeight],
