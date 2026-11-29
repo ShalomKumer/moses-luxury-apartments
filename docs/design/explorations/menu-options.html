@@ -1,0 +1,298 @@
+<title>Moses menu options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<style>
+  /* Layout: a working sheet. Three phone menus, each shown closed and open, then the computer header, a scored table and a pick.
+     The site is light only (docs/design/brand.md), so this sheet commits to its one light look on purpose. */
+  :root {
+    color-scheme: light;
+    --bg: #faf8f3;
+    --surface: #ffffff;
+    --ink: #201f20;
+    --muted: #5b564d;
+    --border: #8c867a;
+    --hair: #ddd7ca;
+    --gold: #c9972c;
+    --bronze: #86601f;
+    --band: #f1ead9;
+    --scrim: #12100e;
+    --on-scrim: #ffffff;
+    --pick: #e4eddc;
+    --pick-ink: #27431f;
+    --font-head: 'Frank Ruhl Libre', Georgia, 'Noto Serif Hebrew', serif;
+    --font-body: Heebo, system-ui, 'Segoe UI', Arial, sans-serif;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding-block: 28px 56px; direction: rtl;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3 { font-family: var(--font-head); margin: 0; text-wrap: balance; }
+  h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.4rem; margin-top: 40px; }
+  .lede { color: var(--muted); max-width: 64ch; margin: 6px 0 22px; }
+  .note { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; padding: 14px 16px; max-width: 70ch; }
+  .note ul { margin: 6px 0 0; padding-inline-start: 20px; }
+
+  .variant { margin-top: 34px; display: grid; gap: 14px; }
+  .variant header { display: grid; gap: 4px; max-width: 70ch; }
+  .variant header p { margin: 0; color: var(--muted); }
+  .tag { justify-self: start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--pick); color: var(--pick-ink); }
+  .pair { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+  .pair figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
+  .pair figcaption { font-size: 13px; color: var(--muted); }
+
+  /* the phone frame: a 375 x 812 screen drawn at 0.68 */
+  .phone { width: 255px; height: 552px; border: 8px solid var(--ink); border-radius: 30px; overflow: hidden; background: var(--bg); position: relative; }
+  .screen { width: 375px; height: 812px; transform: scale(0.68); transform-origin: top right; position: absolute; top: 0; right: 0;
+    overflow: hidden; background: var(--bg); direction: rtl; }
+
+  /* the page behind the menu */
+  .bar { height: 68px; background: var(--surface); border-bottom: 1px solid var(--hair); display: flex; align-items: center;
+    justify-content: space-between; padding-inline: 16px; position: relative; z-index: 1; }
+  .bar img { height: 52px; width: auto; mix-blend-mode: multiply; display: block; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding-inline: 12px; border: 1.5px solid var(--ink);
+    border-radius: 8px; background: var(--surface); font-weight: 500; font-size: 15px; color: var(--ink); }
+  .menu-btn svg { width: 20px; height: 20px; }
+  .menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
+  .hero { height: 300px; position: relative; background:
+      radial-gradient(120% 70% at 70% 20%, #e9c98a 0%, transparent 55%),
+      linear-gradient(160deg, #b98d55 0%, #7d5a35 38%, #4d3a28 70%, #2b221a 100%); }
+  .hero span { position: absolute; inset: auto 0 0 0; padding: 40px 16px 16px; color: var(--on-scrim); font-family: var(--font-head);
+    font-size: 1.5rem; line-height: 1.3; background: linear-gradient(to bottom, transparent, rgb(18 16 14 / 0.72) 40px); }
+  .lines { padding: 18px 16px; display: grid; gap: 10px; }
+  .lines i { display: block; height: 12px; border-radius: 6px; background: var(--hair); }
+  .lines i:nth-child(2) { width: 82%; } .lines i:nth-child(3) { width: 64%; }
+  .dim { position: absolute; inset: 0; background: rgb(18 16 14 / 0.5); z-index: 2; }
+
+  /* shared menu pieces */
+  .close { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding-inline: 10px; border: 0; background: none;
+    font: inherit; font-size: 15px; color: var(--ink); }
+  .close svg { width: 22px; height: 22px; }
+  .lang { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding-inline: 18px; border: 1.5px solid var(--ink);
+    border-radius: 999px; font-weight: 500; background: var(--surface); }
+  .heart { display: flex; align-items: center; gap: 10px; color: var(--gold); justify-content: center; }
+  .heart::before, .heart::after { content: ''; height: 1.5px; width: 70px; background: var(--gold); }
+  .heart svg { width: 18px; height: 18px; }
+
+  /* A: the side drawer */
+  .drawer { position: absolute; inset: 0 0 0 auto; width: 84%; background: var(--surface); z-index: 3; display: flex; flex-direction: column;
+    box-shadow: -8px 0 24px rgb(18 16 14 / 0.18); }
+  .drawer .top { display: flex; justify-content: flex-end; padding: 12px 12px 0; }
+  .drawer .logo { display: block; width: 210px; margin: 4px auto 14px; mix-blend-mode: multiply; }
+  .drawer ul { list-style: none; margin: 0; padding: 0 0 0; border-top: 1px solid var(--hair); }
+  .drawer li a { display: flex; align-items: center; min-height: 58px; padding-inline: 22px; border-bottom: 1px solid var(--hair);
+    font-family: var(--font-head); font-size: 1.3rem; color: var(--ink); text-decoration: none; }
+  .drawer li a[aria-current="page"] { font-weight: 700; box-shadow: inset -4px 0 0 var(--gold); background: var(--bg); }
+  .drawer .foot { margin-top: auto; padding: 18px 22px 26px; display: grid; gap: 12px; justify-items: start; }
+  .drawer .foot small { color: var(--muted); font-size: 14px; }
+
+  /* B: the full screen */
+  .sheet { position: absolute; inset: 0; background: var(--bg); z-index: 3; display: flex; flex-direction: column; align-items: center; }
+  .sheet .top { align-self: stretch; display: flex; justify-content: flex-end; padding: 12px 12px 0; }
+  .sheet .logo { width: 230px; margin: 0 0 18px; mix-blend-mode: multiply; }
+  .sheet ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; text-align: center; }
+  .sheet li a { display: block; padding: 10px 24px; font-family: var(--font-head); font-size: 1.65rem; color: var(--ink); text-decoration: none; }
+  .sheet li a[aria-current="page"] { font-weight: 700; text-decoration: underline 2px var(--gold); text-underline-offset: 8px; }
+  .sheet .heart { margin: 14px 0 20px; }
+
+  /* C: the panel under the bar */
+  .panel { position: absolute; inset: 68px 0 auto 0; background: var(--surface); z-index: 3; padding: 16px; display: grid; gap: 12px;
+    border-bottom: 4px solid var(--gold); box-shadow: 0 10px 24px rgb(18 16 14 / 0.18); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tiles a { display: grid; gap: 6px; justify-items: center; align-content: center; min-height: 96px; border: 1px solid var(--hair);
+    border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 16px; text-align: center; padding: 8px; }
+  .tiles a svg { width: 28px; height: 28px; color: var(--bronze); }
+  .tiles a[aria-current="page"] { border: 2px solid var(--ink); font-weight: 700; }
+  .panel .row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  .gold-btn { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; background: var(--gold);
+    color: var(--ink); font-weight: 700; }
+
+  /* the computer header */
+  .desk-scroll { overflow-x: auto; border: 1px solid var(--hair); border-radius: 10px; background: var(--surface); }
+  .desk { min-width: 980px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 28px; direction: rtl; }
+  .desk img { height: 60px; width: auto; mix-blend-mode: multiply; display: block; }
+  .desk nav { display: flex; align-items: center; gap: 26px; font-size: 16px; }
+  .desk nav a { color: var(--ink); text-decoration: none; padding-block: 8px; }
+  .desk nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px 0 var(--gold); }
+
+  /* the table */
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; background: var(--surface); font-size: 14px; }
+  th, td { border: 1px solid var(--hair); padding: 8px 10px; text-align: start; vertical-align: top; }
+  thead th { background: var(--band); font-weight: 700; }
+  td.n, th.n { text-align: center; font-variant-numeric: tabular-nums; width: 70px; }
+  tr.total td { font-weight: 700; background: var(--bg); }
+  .pick { margin-top: 18px; background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: 16px 18px; max-width: 72ch; }
+  .pick ol { margin: 8px 0 0; padding-inline-start: 22px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+  <h1>התפריט החדש: שלוש צורות לטלפון</h1>
+  <p class="lede">
+    הקישורים כמו שביקשתם: הדירות שלנו, אודות, קצת על צפת, ניהול נכסים, ובנוסף יצירת קשר ומעבר לאנגלית. כל צורה מוצגת סגורה
+    ופתוחה, בטלפון ברוחב 375 פיקסלים. באנגלית הכול הפוך, והתפריט נפתח מצד שמאל.
+  </p>
+  <div class="note">
+    <b>בכל השלוש:</b>
+    <ul>
+      <li>בסרגל העליון נשארים הגג והשם. השורות הזהובות והסלוגן לא ייקראו בגובה של סרגל, ולכן הלוגו המלא מופיע בתוך התפריט.</li>
+      <li>הכפתור כתוב במילה "תפריט" ולא רק בציור, בגודל 44 פיקסלים לפחות. אפשר לסגור את התפריט ב-Esc, והמיקוד חוזר לכפתור.</li>
+      <li>הדף הנוכחי מסומן בהדגשה ובקו זהב, לא רק בצבע.</li>
+    </ul>
+  </div>
+
+  <!-- A -->
+  <section class="variant" aria-labelledby="a-title">
+    <header>
+      <span class="tag">ההמלצה שלי</span>
+      <h2 id="a-title">א. תפריט צד</h2>
+      <p>לוח לבן שנכנס מימין ומכסה את רוב המסך. הדף נשאר מעומעם בצד. בראש הלוח הלוגו המלא, מתחתיו הקישורים בשורות גדולות, ובתחתית המעבר לאנגלית והטלפון.</p>
+    </header>
+    <div class="pair">
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="bar"><img src="logo-name.webp" alt="דירת מוזס"><span class="menu-btn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</span></div>
+          <div class="hero"><span>חוויה של יוקרה, שלווה ונוף עוצר נשימה</span></div>
+          <div class="lines"><i></i><i></i><i></i></div>
+        </div></div>
+        <figcaption>סגור</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="bar"><img src="logo-name.webp" alt=""><span class="menu-btn" aria-expanded="true">תפריט</span></div>
+          <div class="hero"><span>חוויה של יוקרה, שלווה ונוף עוצר נשימה</span></div>
+          <div class="lines"><i></i><i></i><i></i></div>
+          <div class="dim"></div>
+          <div class="drawer">
+            <div class="top"><span class="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</span></div>
+            <img class="logo" src="logo-full.webp" alt="דירת מוזס, דירות יוקרה בלב העיר העתיקה צפת">
+            <ul>
+              <li><a href="#a-title">הדירות שלנו</a></li>
+              <li><a href="#a-title" aria-current="page">אודות</a></li>
+              <li><a href="#a-title">קצת על צפת</a></li>
+              <li><a href="#a-title">ניהול נכסים</a></li>
+              <li><a href="#a-title">יצירת קשר</a></li>
+            </ul>
+            <div class="foot"><span class="lang">English</span><small>ווטסאפ וטלפון: 053-436-9490</small></div>
+          </div>
+        </div></div>
+        <figcaption>פתוח, בדף "אודות"</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="variant" aria-labelledby="b-title">
+    <header>
+      <h2 id="b-title">ב. מסך מלא</h2>
+      <p>התפריט ממלא את כל המסך בצבע הנייר של האתר. הלוגו המלא במרכז, הקישורים גדולים וממורכזים, ומתחתם קו הלב של הלוגו. זו הצורה החגיגית מכולן, אבל הדף נעלם עד שסוגרים.</p>
+    </header>
+    <div class="pair">
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="bar"><img src="logo-name.webp" alt="דירת מוזס"><span class="menu-btn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</span></div>
+          <div class="hero"><span>חוויה של יוקרה, שלווה ונוף עוצר נשימה</span></div>
+          <div class="lines"><i></i><i></i><i></i></div>
+        </div></div>
+        <figcaption>סגור</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sheet">
+            <div class="top"><span class="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>סגירה</span></div>
+            <img class="logo" src="logo-full.webp" alt="דירת מוזס, דירות יוקרה בלב העיר העתיקה צפת">
+            <ul>
+              <li><a href="#b-title">הדירות שלנו</a></li>
+              <li><a href="#b-title" aria-current="page">אודות</a></li>
+              <li><a href="#b-title">קצת על צפת</a></li>
+              <li><a href="#b-title">ניהול נכסים</a></li>
+              <li><a href="#b-title">יצירת קשר</a></li>
+            </ul>
+            <div class="heart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+            <span class="lang">English</span>
+          </div>
+        </div></div>
+        <figcaption>פתוח, בדף "אודות"</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="variant" aria-labelledby="c-title">
+    <header>
+      <h2 id="c-title">ג. לוח שנפתח מתחת לסרגל</h2>
+      <p>הסרגל נשאר במקומו, ומתחתיו נפתח לוח עם ארבע משבצות עם סמלים. מתחתן כפתור זהב ליצירת קשר ומעבר לאנגלית. זו הצורה הקלה מכולן, אבל אין בה מקום ללוגו המלא, והיא לא "סייד-בר".</p>
+    </header>
+    <div class="pair">
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="bar"><img src="logo-name.webp" alt="דירת מוזס"><span class="menu-btn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</span></div>
+          <div class="hero"><span>חוויה של יוקרה, שלווה ונוף עוצר נשימה</span></div>
+          <div class="lines"><i></i><i></i><i></i></div>
+        </div></div>
+        <figcaption>סגור</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="bar"><img src="logo-name.webp" alt=""><span class="menu-btn" aria-expanded="true">סגירה</span></div>
+          <div class="hero"><span>חוויה של יוקרה, שלווה ונוף עוצר נשימה</span></div>
+          <div class="lines"><i></i><i></i><i></i></div>
+          <div class="dim" style="top:68px"></div>
+          <div class="panel">
+            <div class="tiles">
+              <a href="#c-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7M6 10v10h12V10"/><path d="M10 14h4v6h-4z"/></svg>הדירות שלנו</a>
+              <a href="#c-title" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>אודות</a>
+              <a href="#c-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 19l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="6" r="2"/></svg>קצת על צפת</a>
+              <a href="#c-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>ניהול נכסים</a>
+            </div>
+            <div class="row"><span class="gold-btn">יצירת קשר</span><span class="lang">English</span></div>
+          </div>
+        </div></div>
+        <figcaption>פתוח, בדף "אודות"</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <h2>במחשב (לכל שלוש הצורות)</h2>
+  <p class="lede">במסך רחב אין כפתור תפריט: כל הקישורים בשורה אחת ליד הלוגו, כמו היום, רק עם הקישורים החדשים. במסך צר יותר מ-960 פיקסלים בערך מופיע כפתור "תפריט".</p>
+  <div class="desk-scroll">
+    <div class="desk">
+      <img src="logo-name.webp" alt="דירת מוזס">
+      <nav aria-label="דוגמה לתפריט במחשב">
+        <a href="#b-title">הדירות שלנו</a>
+        <a href="#b-title" aria-current="page">אודות</a>
+        <a href="#b-title">קצת על צפת</a>
+        <a href="#b-title">ניהול נכסים</a>
+        <a href="#b-title">יצירת קשר</a>
+        <span class="lang">English</span>
+      </nav>
+    </div>
+  </div>
+
+  <h2>השוואה</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>מה בודקים (1 עד 5)</th><th class="n">א. צד</th><th class="n">ב. מסך מלא</th><th class="n">ג. לוח</th></tr></thead>
+      <tbody>
+        <tr><td>מתאים למה שביקשתם ("סייד-בר")</td><td class="n">5</td><td class="n">3</td><td class="n">2</td></tr>
+        <tr><td>יש מקום ללוגו המלא</td><td class="n">5</td><td class="n">5</td><td class="n">1</td></tr>
+        <tr><td>קל ללחוץ באגודל, קישורים גדולים וברורים</td><td class="n">5</td><td class="n">4</td><td class="n">5</td></tr>
+        <tr><td>הדף לא נעלם, רואים איפה הייתם</td><td class="n">4</td><td class="n">2</td><td class="n">5</td></tr>
+        <tr><td>מקום לקישורים נוספים בעתיד</td><td class="n">5</td><td class="n">3</td><td class="n">2</td></tr>
+        <tr><td>נגישות במקלדת ובקורא מסך (חלון מודאלי רגיל)</td><td class="n">5</td><td class="n">5</td><td class="n">4</td></tr>
+        <tr class="total"><td>סך הכול (מתוך 30)</td><td class="n">29</td><td class="n">22</td><td class="n">19</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pick">
+    <b>ההמלצה שלי: א, תפריט צד.</b>
+    <ol>
+      <li>זה בדיוק ה"סייד-בר" שביקשתם, וזו צורה שאורחים מכירים מאתרי מלונות.</li>
+      <li>יש בה מקום ללוגו המלא, בגודל שבו גם השורות הקטנות נקראות.</li>
+      <li>הקישורים הם שורות רחבות וגבוהות, ויש מקום לקישורים נוספים בעתיד בלי לשנות עיצוב.</li>
+    </ol>
+    <p style="margin:10px 0 0">מצורה ב הייתי לוקח את קו הלב של הלוגו מתחת לקישורים.</p>
+  </div>
+</div>

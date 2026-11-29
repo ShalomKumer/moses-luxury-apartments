@@ -24,6 +24,11 @@ apartment pages. The user approved one layout with all its states in the plan (2
   serves the same file, so each block declares its own language and direction (A7, S4).
 - The name stays as in the logo for now ("דירת מוזס", units are "דירות"; the user, 2026-11-02).
 
+## Changed 2026-11-29 (the user)
+
+**No table of contents** on any legal page, on a computer or a phone: one text column. Everything below about the table of
+contents (point 3 of the layout, its state and its checks) is history; the component and its function were removed.
+
 ## The layout
 
 1. Header: the logo and the two links (the home page's), with the skip link before it (shown on focus).

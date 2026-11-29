@@ -142,6 +142,10 @@ The code follows the decision above. Where it differs from the drawing, or the d
 - **Changed 2026-11-29 (the user):** when a photo on the home page (the top photo or a row's) was made or edited with AI, the same one line
   as on an apartment's page (`AiNote`) is the last thing of the page, under the contact details. Nothing is drawn on a photo. The
   top photo is now the Artist's Estate's roof terrace (an AI file of the new folder).
+- **Changed 2026-11-29 (the user):** between the top photo and the apartment rows there is now a short, centred "about us"
+  (`HomeAbout`): a heading, two sentences of the "about" page word for word, and a link to it (`docs/design/menu.md`).
+- **Changed 2026-11-29 (the user):** the date picker's window is now a panel under the date field (a sheet on a phone) with the
+  two dates above the months. What is written above about the window is history; see `docs/design/menu.md`, "Third round".
 
 ## Open for the user
 

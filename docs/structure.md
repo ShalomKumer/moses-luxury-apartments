@@ -42,7 +42,7 @@ Every exported function carries a one-line comment saying what it does.
 │   │   ├── booking/                # booking-message, phone-number, whatsapp-link, mailto-link, gmail-link, phone-or-tablet (phone or tablet by the browser's operating system: the email button's choice of the mail app or Gmail), tel-link, stay-dates, guests, party (couples, children and the total within the apartment's guests), guest-name (the name made safe for the message)
 │   │   ├── gallery/                # gallery-shape (how many photos the grid shows), swipe (what a finger's movement across the viewer means)
 │   │   ├── photos/                 # photo-sources (the src, srcset, smallest and largest file of a photo from its widths)
-│   │   ├── text/                   # fill-template, paragraphs, fill-markers (a part still to fill), table-of-contents
+│   │   ├── text/                   # fill-template, paragraphs, fill-markers (a part still to fill)
 │   │   └── availability/           # KEPT, UNWIRED: iCal parsing (dates only), freshness, "unknown, never free"
 │   │
 │   ├── markdown/                   # BUILD TIME: Markdown page plugins for Sätteri (Astro's processor): fill-markers-plugin
@@ -54,20 +54,21 @@ Every exported function carries a one-line comment saying what it does.
 │   │   ├── seo/                    # absolute-url (a page's path + the site address), share-meta (the Open Graph and Twitter tags), sitemap-xml, robots-txt (E2-E4, E6)
 │   ├── components/                 # UI ONLY: markup, styles, DOM events; logic comes from domain/
 │   │   ├── seo/      SeoHead (canonical, hreflang, sharing tags, noindex), language-links.ts (the absolute hreflang list), site-pages.ts (every page's path), seo-documents.ts (sitemap and robots text)
-│   │   ├── layout/   BaseLayout, SkipLink, SiteHeader (logo), SiteFooter, BackToTop + back-to-top.ts (the corner button that returns to the top), LanguageOffer + language-offer.ts (the thin "also in English / בעברית" bar)
-│   │   ├── home/     HomeHero, HomePoints   # the home page's own parts
+│   │   ├── layout/   BaseLayout, SkipLink, SiteHeader (logo and the menu's row) + header-reveal.ts (the bar that comes back on the way up; the decision is domain/scroll/header-reveal.ts) + NavLinks (the links, from config/nav.ts) + MenuDrawer + menu-drawer.ts (the phone's side menu), SiteFooter, BackToTop + back-to-top.ts (the corner button that returns to the top), WhatsappFloat (the floating WhatsApp link in the other corner), LanguageOffer + language-offer.ts (the thin "also in English / בעברית" bar)
+│   │   ├── ui/       also close-on-outside-click.ts (the calendar's and the side menu's "a click beside it closes")
+│   │   ├── home/     HomeHero, HomeAbout (the short "about us"), HomePoints   # the home page's own parts
 │   │   ├── cabin/    CabinGallery + gallery-controller.ts (the viewer), cabin-photo.ts (content photo -> page photo), CabinFacts, CabinHighlights + highlight-icons.ts (the badges and their icons), JumpToRequest, ApartmentRow, ApartmentRows, MoreApartments + open-folds.ts (the folded rows of the home page and of an apartment's page; `#all-cabins` opens them)
 │   │   │             #   (the rows are shared by the home page and the apartment pages)
-│   │   ├── legal/    LegalHead, LegalToc (sticky beside the text, folded <details> on a phone), DraftNotice,
+│   │   ├── legal/    ReadingBody (the text pages' two columns, shared by the legal and the info pages), LegalHead, DraftNotice,
 │   │   │             #   CoordinatorCard (the accessibility coordinator, from config/site.ts)
 │   │   ├── contact/  ContactDetails       # WhatsApp, phones, email (no map embed: L7)
 │   │   ├── booking/  BookingRequest + request-controller.ts (the home page's request with an apartment choice, and
 │   │   │             #   the apartment page's with the apartment fixed), BookingLinks + booking-links.ts,
-│   │   │             #   DateRangePicker + calendar-render.ts + picker-controller.ts (the one date picker: a calendar that only fills the message), BookingGuests + GuestCounter (couples, children, total), BookingName
+│   │   │             #   DateRangePicker + calendar-render.ts + picker-controller.ts + picker-position.ts (the panel under the field) + stay-header.ts (the nights and the two dates) (the one date picker: a calendar that only fills the message), BookingGuests + GuestCounter (couples, children, total), BookingName
 │   │   └── ui/       Prose, UpdatedDate, HeartRule, AiNote (the one line about AI photos), Icon (+ icons/: the path data of the three icons and their licences)
 │   │
 │   ├── styles/       tokens.css (the logo's palette), fonts.css (@font-face), global.css
-│   └── pages/        index, cabins/[id], [legal], 404, and the same three under en/; sitemap.xml.ts, robots.txt.ts     # ROUTES: thin files over components/pages
+│   └── pages/        index, cabins/[id], [legal], about, safed, property-management (over components/pages/InfoPage + info-entry.ts; their words are content/pages/<he|en>/), 404, and the same under en/ (404 is one file); sitemap.xml.ts, robots.txt.ts     # ROUTES: thin files over components/pages
 │
 ├── scripts/
 │   ├── audit/                      # the dependency audit gate (S14): audit-gate (pure: what fails in `npm audit --json`), reviewed-advisories
