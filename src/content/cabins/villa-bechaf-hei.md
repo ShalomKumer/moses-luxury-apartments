@@ -55,6 +55,7 @@ photos:
       en: "A terrace with artificial grass, a white sofa and armchairs with grey cushions and a low table, a white railing and a view of rooftops and trees at sunset"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/dining-hall-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -62,6 +63,7 @@ photos:
       en: "A dining area with a long wooden table and upholstered chairs, a chandelier, a painting of a yellow forest and a green clock on a narrow table"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-canal-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -69,6 +71,7 @@ photos:
       en: "A bedroom with a cream double bed, white linen and red cushions, two bedside lamps and a picture of a row of town houses above the bed"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/jacuzzi-room-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -76,6 +79,7 @@ photos:
       en: "A spa room with a filled jacuzzi, rolled towels, artificial grass, two potted trees, woven chairs and a picture of a beach with boats"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/living-sofa-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -83,6 +87,7 @@ photos:
       en: "A living room with a grey corner sofa and an ottoman, a television on the wall, a small chair and a curtained window"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/dining-living-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -90,6 +95,7 @@ photos:
       en: "A long wooden dining table with chairs around it, and behind it the living corner with a grey sofa and an air conditioner"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/living-armchair-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -97,6 +103,7 @@ photos:
       en: "A green armchair in the foreground, with the living room behind it: a grey sofa, a television and the end of the dining table"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/kitchen-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -104,6 +111,7 @@ photos:
       en: "A white kitchen with a counter, a sink and a refrigerator, and a round glass table with chairs under a hanging row of light bulbs"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/kitchen-table-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -111,6 +119,7 @@ photos:
       en: "A round glass table with four chairs in the kitchen, white cabinets, a hot water urn on the counter and an opening to the living room"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-canal-ensuite-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -118,6 +127,7 @@ photos:
       en: "A bedroom with a double bed and a picture of town houses, and a sliding door open to a bathroom with a dark marble wall, a basin and a mirror"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-zebra-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -125,6 +135,7 @@ photos:
       en: "A bedroom with a double bed, mustard yellow cushions, a zebra picture above the bed, a black armchair, a window and an air conditioner"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-zebra-close-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -132,6 +143,7 @@ photos:
       en: "A bed with white linen, a robe, folded towels and mustard cushions, with the zebra picture above it"
     width: 1280
     height: 851
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-paris-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -139,6 +151,7 @@ photos:
       en: "A bedroom with a double bed, a peach curtain, pictures of Paris, a tall mirror, a black armchair and a green chest of drawers"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-paris-side-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -146,6 +159,7 @@ photos:
       en: "The bedroom with the peach curtain from another angle: the bed, three pictures of Paris and a lamp on a green chest of drawers"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-deer-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -153,6 +167,7 @@ photos:
       en: "A bedroom with a cream bed, orange and checked cushions, a white wardrobe, a rounded mirror, a lamp and gold-toned curtains"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-twin-pillows-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -160,6 +175,7 @@ photos:
       en: "A bed with two mattresses, checked and orange cushions, robes and rolled towels, and curtains on both sides of the window"
     width: 1280
     height: 854
+    ai: true
   - src: /photos/villa-bechaf-hei/bedroom-teal-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -167,6 +183,7 @@ photos:
       en: "A bedroom with a large bed and red cushions, teal curtains, a black armchair, a wardrobe and a sliding door to a bathroom"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/bunk-room-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -174,6 +191,7 @@ photos:
       en: "A room with two bunk beds, white linen, a travel cot and a wardrobe"
     width: 1280
     height: 851
+    ai: true
   - src: /photos/villa-bechaf-hei/bathroom-sink-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -181,6 +199,7 @@ photos:
       en: "A bathroom with a dark marble wall, a white basin on a cabinet, a tall tap, a round mirror and a rolled towel"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/dining-table-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -188,6 +207,7 @@ photos:
       en: "A view along the wooden dining table, with chairs on both sides, a large wall clock and the living corner at the far end"
     width: 1280
     height: 853
+    ai: true
   - src: /photos/villa-bechaf-hei/front-courtyard-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -195,4 +215,5 @@ photos:
       en: "A small shaded yard by the entrance, with white tables, iron and woven chairs, a tall grass plant and an open door into the house"
     width: 1280
     height: 853
+    ai: true
 ---

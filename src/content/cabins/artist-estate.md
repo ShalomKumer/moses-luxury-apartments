@@ -53,74 +53,265 @@ features:
   - he: מיזוג אוויר בחדרי השינה ואינטרנט אלחוטי
     en: Air conditioning in the bedrooms and Wi-Fi
 photos:
-  - src: /photos/artist-estate/terrace-sunset-1280.webp
+  - src: /photos/artist-estate/photo-06-1280.webp
     widths: [640, 960, 1280]
     alt:
-      he: מרפסת עם פינות ישיבה ונוף פנורמי בשעת שקיעה
-      en: A terrace with seating areas and a panoramic view at sunset
+      he: מרפסת הגג עם ספה עגולה, כריות כחולות ושולחן במרכז, ונוף להרים
+      en: The roof terrace with a round sofa, blue cushions and a table in the middle, with a mountain view
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-01-1280.webp
+    widths: [640, 960, 1280, 1920]
+    alt:
+      he: פינת ישיבה ליד חלון רחב, עם שתי כורסאות בגוון שמנת ושולחן צד, ונוף לגגות
+      en: A seating corner by a wide window, with two cream armchairs and a side table, looking out over rooftops
+    width: 1280
+    height: 853
+  - src: /photos/artist-estate/photo-02-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: שתי כורסאות עם כריות צהובות מול קיר כהה, שלושה ציורים כחולים וויטרינת זכוכית
+      en: Two armchairs with yellow cushions against a dark wall, three blue paintings and a glass display cabinet
+    width: 1280
+    height: 1920
+  - src: /photos/artist-estate/photo-03-1280.webp
+    widths: [640, 960, 1280, 1920]
+    alt:
+      he: פינת ישיבה קטנה עם שולחן עגול ושתי כורסאות בגוון שמנת, ומעליהם ציורים צבעוניים
+      en: A small corner with a round table and two cream armchairs under colourful artwork
+    width: 1280
+    height: 1920
+  - src: /photos/artist-estate/photo-04-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם מיטה זוגית, שולחן איפור עם מראה, כורסה בגוון שמנת, וילונות וחלון
+      en: A bedroom with a double bed, a dressing table with a mirror, a cream armchair, curtains and a window
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-05-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר רחצה בדוגמת שיש, עם אמבטיה, ראש מקלחת, כיור לבן ומראה
+      en: A marble-pattern bathroom with a bathtub, a shower head, a white basin and a mirror
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/artist-estate/photo-07-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה מרווח עם מיטה זוגית, שזלונג ירוק, כורסה לבנה, טלוויזיה ושולחן איפור
+      en: A spacious bedroom with a double bed, a green chaise longue, a white armchair, a television and a dressing table
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-08-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: סלון עם ספה ארוכה בגוון שמפניה, שתי כורסאות בגוון סגול, שולחנות שחורים וחלון עם וילונות
+      en: A living room with a long champagne-coloured sofa, two purple armchairs, black coffee tables and a curtained window
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-09-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: סמטת אבן לעת ערב, ליד כניסה לבית עם חלון ויטראז' ופנסים
+      en: A stone alley in the evening, beside a doorway with a stained-glass window and lanterns
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-10-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מסדרון עם ציור גדול של נגן גיטרה, תמונות נוספות ומדרגות בקצה
+      en: A hallway with a large painting of a guitar player, more pictures and stairs at the far end
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-11-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: פינת אוכל ארוכה עם כיסאות בשחור ושמנת, נברשת, ארון יינות ומראות עגולות
+      en: A long dining table with black and cream chairs, a chandelier, a wine cabinet and round mirrors
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-12-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם שתי מיטות צמודות, מגבות מקופלות, ציורים צבעוניים ופתח לחדר הרחצה
+      en: A bedroom with two beds side by side, folded towels, colourful artwork and the doorway to the bathroom
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-13-960.webp
+    widths: [640, 960]
+    alt:
+      he: מבט לאורך הסלון, עם ספות בהירות, שולחנות נמוכים ופינת האוכל בקצה
+      en: A view down the living room, with light sofas, low tables and the dining area at the far end
+    width: 960
+    height: 1280
+    ai: true
+  - src: /photos/artist-estate/photo-14-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה מרווח עם מיטה זוגית, שזלונג ירוק, מראה גבוהה, פינת ישיבה וציורים
+      en: A spacious bedroom with a double bed, a green chaise longue, a tall mirror, a sitting corner and artwork
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-15-960.webp
+    widths: [640, 960]
+    alt:
+      he: מקלחון עם ראש מקלחת גדול, קירות בדוגמת שיש, כיור ומראה
+      en: A walk-in shower with a large rain head, marble-pattern walls, a basin and a mirror
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/artist-estate/photo-16-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם שתי מיטות צמודות, וילונות בז', חלונות וכורסה ליד שולחן עגול
+      en: A bedroom with two beds side by side, beige curtains, windows and an armchair by a round table
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-17-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מבואה עם קירות בגוון מתכת, ציורים צבעוניים ודלת
+      en: A landing with metal-look walls, colourful paintings and a door
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-18-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר רחצה עם אמבטיה עומדת, ראש מקלחת, כיור לבן ומראה
+      en: A bathroom with a freestanding bathtub, a rain head, a white basin and a mirror
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-19-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: סלון ופינת אוכל בחלל אחד, עם ספה בגוון שמפניה, כורסאות סגולות ונברשות
+      en: The living and dining area in one space, with a champagne sofa, purple armchairs and chandeliers
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-20-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חזית הבית לעת ערב, עם חלונות מוארים ומדרגות אבן
+      en: The front of the house in the evening, with lit windows and stone steps
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-21-960.webp
+    widths: [640, 960]
+    alt:
+      he: מטבח עם ארונות בהירים, שולחן עץ עגול ווויטרינת עיטורים, מתחת לתקרת קורות
+      en: A kitchen with light cabinets, a round wooden table and a display cabinet, under a beamed ceiling
+    width: 960
+    height: 960
+    ai: true
+  - src: /photos/artist-estate/photo-22-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה מרווח עם מיטה זוגית, שזלונג ירוק, מראה גבוהה, כורסה וציורים
+      en: A spacious bedroom with a double bed, a green chaise longue, a tall mirror, an armchair and artwork
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-23-960.webp
+    widths: [640, 960]
+    alt:
+      he: מטבח ופינת אוכל, עם שולחן עגול, כיסאות, טלוויזיה ומשטח עבודה בהיר
+      en: The kitchen and dining corner, with a round table, chairs, a television and a light worktop
+    width: 960
+    height: 960
+    ai: true
+  - src: /photos/artist-estate/photo-24-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר רחצה עם כיור לבן על מדף שחור, מראה ואסלה תלויה
+      en: A bathroom with a white basin on a black shelf, a mirror and a wall-hung toilet
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/artist-estate/photo-25-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: שולחן אוכל משיש עם כיסאות, נברשת, ארון יינות ושלושה ציורים כחולים
+      en: A marble dining table with chairs, a chandelier, a wine cabinet and three blue paintings
+    width: 1280
+    height: 851
+    ai: true
+  - src: /photos/artist-estate/photo-26-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם שתי מיטות צמודות מול קיר כהה, חלונות גדולים ומגבות מקופלות
+      en: A bedroom with two beds side by side against a dark wall, large windows and folded towels
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-27-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מרפסת הגג לעת שקיעה, עם ספות, כריות בגוון טורקיז, שולחן ושמשייה
+      en: The roof terrace at sunset, with sofas, turquoise cushions, a table and a parasol
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-28-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מטבח לבן עם כיריים, כיור, ברז ותנור מתחת לחלון
+      en: A white kitchen with a hob, a sink, a tap and an oven under a window
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-29-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מרפסת הגג עם שמשייה, כורסאות לבנות ונוף להרים לעת שקיעה
+      en: The roof terrace with a parasol, white armchairs and a mountain view at sunset
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-30-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם קיר כהה, מיטה זוגית, שזלונג ירוק, כורסאות וחלונות גדולים
+      en: A bedroom with a dark wall, a double bed, a green chaise longue, armchairs and large windows
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-31-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מרפסת הגג מלמעלה, עם ספה עגולה, כריות כחולות, פינות ישיבה ונוף
+      en: The roof terrace from above, with a round sofa, blue cushions, seating corners and the view
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-32-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: הסלון עם ספה בגוון שמפניה, כורסאות סגולות, נברשת ופינת אוכל מאחור
+      en: The living room with a champagne sofa, purple armchairs, a chandelier and the dining area behind
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/artist-estate/photo-33-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: שקיעה מעל ההרים ממרפסת הגג, עם פינת ישיבה ומעקה
+      en: The sunset over the mountains from the roof terrace, with a seating corner and a railing
     width: 1280
     height: 720
-  - src: /photos/artist-estate/living-room-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: הסלון, עם ספה גדולה ושתי כורסאות סגולות
-      en: The living room, with a large sofa and two purple armchairs
-    width: 1280
-    height: 853
-  - src: /photos/artist-estate/dining-room-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: פינת האוכל, עם שולחן גדול וכיסאות סביבו
-      en: The dining area, with a large table and chairs around it
-    width: 1280
-    height: 852
-  - src: /photos/artist-estate/courtyard-seating-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: פינת ישיבה עגולה בחוץ, עם כריות כחולות ונוף
-      en: A round outdoor seating area with blue cushions and a view
-    width: 1280
-    height: 854
-  - src: /photos/artist-estate/bedroom-one-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: חדר שינה עם מיטה זוגית, כורסה ירוקה וציורים על הקיר
-      en: A bedroom with a double bed, a green armchair and paintings on the wall
-    width: 1280
-    height: 853
-  - src: /photos/artist-estate/bedroom-two-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: חדר שינה עם מיטות, ספה ירוקה וחלונות גדולים
-      en: A bedroom with beds, a green sofa and large windows
-    width: 1280
-    height: 853
-  - src: /photos/artist-estate/bedroom-three-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: חדר שינה עם מיטות מוצעות בלבן וחלון עם וילונות
-      en: A bedroom with beds made up in white and a curtained window
-    width: 1280
-    height: 853
-  - src: /photos/artist-estate/window-lounge-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: פינת ישיבה ליד חלון גדול
-      en: A seating corner beside a large window
-    width: 1280
-    height: 853
-  - src: /photos/artist-estate/art-corner-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: פינת ישיבה עם כורסאות, ויטרינה וציורים
-      en: A seating corner with armchairs, a display cabinet and paintings
-    width: 1280
-    height: 853
-  - src: /photos/artist-estate/bathroom-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: חדר רחצה עם משטח שיש וכיור לבן
-      en: A bathroom with a marble finish and a white basin
-    width: 1280
-    height: 853
+    ai: true
 ---

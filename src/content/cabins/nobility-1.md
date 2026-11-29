@@ -43,60 +43,68 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
-  - src: /photos/nobility-1/interior-suite-1280.webp
+  - src: /photos/nobility-1/photo-07-1280.webp
     widths: [640, 960, 1280]
     alt:
-      he: פנים הסוויטה, עם ארון לבן מעוטר, חלון פנורמי עם וילונות שמנת, שולחן עגול קטן עם שני כיסאות ופינת מטבחון
-      en: The suite interior, with an ornate white wardrobe, a panoramic window with cream curtains, a small round table with two chairs and a kitchenette corner
-    width: 1280
-    height: 766
-  - src: /photos/nobility-1/bed-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: מיטה זוגית לבנה עם ראש מיטה מרופד ומעוטר, מצעים לבנים ומגבות מקופלות, מנורות שולחן ושידות לצד המיטה
-      en: A white double bed with an ornate upholstered headboard, white linen and folded towels, with table lamps and bedside chests
+      he: מיטה זוגית לבנה עם ראש מיטה מרופד ומעוטר, ומנורות לצדיה
+      en: A white double bed with an ornate upholstered headboard and a lamp on each side
     width: 1280
     height: 853
-  - src: /photos/nobility-1/balcony-sunset-1280.webp
-    widths: [640, 960, 1280, 1920]
+    ai: true
+  - src: /photos/nobility-1/photo-01-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: המרפסת בשקיעה, עם מעקה זכוכית, שולחן קטן וכיסא, ונוף להרי הגליל ולמירון
-      en: The balcony at sunset, with a glass railing, a small table and a chair, and a view of the Galilee mountains and Meron
+      he: חדר רחצה בדוגמת שיש, עם מקלחון זכוכית, מראה עגולה מעוטרת וכיור
+      en: A marble-pattern bathroom with a glass shower, an ornate round mirror and a basin
+    width: 1280
+    height: 854
+    ai: true
+  - src: /photos/nobility-1/photo-02-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: המרפסת בשקיעה, עם מעקה זכוכית, שולחן עם שתייה ופתח אל הסוויטה
+      en: The balcony at sunset, with a glass railing, a table with drinks and the door into the suite
     width: 1280
     height: 853
-  - src: /photos/nobility-1/dining-view-1280.webp
-    widths: [640, 960, 1280, 1920]
+    ai: true
+  - src: /photos/nobility-1/photo-03-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: שולחן עגול עם משטח זכוכית, ערוך לשניים עם כוסות וצלחות, וכיסאות מרופדים מול חלון עם נוף פנורמי
-      en: A round glass-topped table laid for two with cups and plates, and upholstered chairs facing a window with a panoramic view
+      he: כיור, מראה אובלית מעוטרת, מייבש שיער ודלת לבנה
+      en: A basin, an ornate oval mirror, a hair dryer and a white door
     width: 1280
     height: 853
-  - src: /photos/nobility-1/balcony-day-1280.webp
-    widths: [640, 960, 1280, 1920]
+    ai: true
+  - src: /photos/nobility-1/photo-04-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: המרפסת באור אחר הצהריים, עם שולחן עגול, כיסאות ברזל לבנים, צמח ירוק, מעקה זכוכית ונוף אל גגות צפת והעמק
-      en: The balcony in late-afternoon light, with a round table, white iron chairs, a green plant, a glass railing and a view of the rooftops of Tzfat and the valley
+      he: פנים הסוויטה, עם שתי כורסאות בגוון שמנת, מנורת קיר, חלון פנורמי עם וילונות, שולחן קטן ומטבחון
+      en: The suite interior, with two cream armchairs, a wall lamp, a curtained panoramic window, a small table and a kitchenette
+    width: 1280
+    height: 765
+    ai: true
+  - src: /photos/nobility-1/photo-05-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: נוף ערב על גגות העיר וההרים, אחרי השקיעה
+      en: An evening view over the town's rooftops and the mountains after sunset
+    width: 1280
+    height: 854
+    ai: true
+  - src: /photos/nobility-1/photo-06-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: המרפסת באור שקיעה, עם מעקה זכוכית, שולחן וכיסא, ונוף
+      en: The balcony in sunset light, with a glass railing, a table, a chair and a view
     width: 1280
     height: 853
-  - src: /photos/nobility-1/night-view-1280.webp
-    widths: [640, 960, 1280, 1920]
+    ai: true
+  - src: /photos/nobility-1/photo-08-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: נוף בשעת בין הערביים אל סמטאות צפת העתיקה המוארות, עם הרים באופק ושמיים כחולים עם פס כתום
-      en: A twilight view over the lit alleys of Old Tzfat, with mountains on the horizon and a blue sky with an orange band
+      he: שולחן עגול ערוך לשניים עם פרחים, מול החלון והנוף
+      en: A round table laid for two with flowers, facing the window and the view
     width: 1280
     height: 853
-  - src: /photos/nobility-1/shower-1280.webp
-    alt:
-      he: מקלחת עם דלת זכוכית וראש גשם, קירות שיש לבן, מראה עגולה מעוטרת וכיור קערה
-      en: A shower with a glass door and a rain head, white marble walls, an ornate round mirror and a bowl basin
-    widths: [640, 960, 1280, 1920]
-    width: 1280
-    height: 853
-  - src: /photos/nobility-1/bathroom-sink-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: כיור קערה לבן על ארונית, מראה עגולה מעוטרת עם מייבש שיער, קירות שיש ודלת לבנה מעוטרת
-      en: A white bowl basin on a small cabinet, an ornate round mirror with a hairdryer, marble walls and an ornate white door
-    width: 1280
-    height: 853
+    ai: true
 ---

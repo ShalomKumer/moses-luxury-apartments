@@ -12,6 +12,7 @@ import { toPagePhoto } from '@components/cabin/cabin-photo';
 import HomeHero from '@components/home/HomeHero.astro';
 import HomePoints from '@components/home/HomePoints.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
+import AiNote from '@components/ui/AiNote.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
 import { splitList } from '@domain/apartments/split-list';
 import { getMessages } from '@i18n/get-messages';
@@ -28,6 +29,8 @@ const { locale } = Astro.props;
 const t = getMessages(locale);
 const cabins = (await getCollection('cabins')).sort((a, b) => a.data.order - b.data.order);
 const { shown, rest } = splitList(cabins, ROWS_SHOWN);
+/** The home page shows each apartment's first photo: one made or edited with AI among them brings the line about it. */
+const showsAi = cabins.some((cabin) => cabin.data.photos[0].ai);
 ---
 
 <BaseLayout locale={locale} path="/" title={t.brand.name}>
@@ -48,4 +51,9 @@ const { shown, rest } = splitList(cabins, ROWS_SHOWN);
 
   <HomePoints locale={locale} />
   <ContactDetails locale={locale} />
+  {showsAi && (
+    <div class="container">
+      <AiNote locale={locale} />
+    </div>
+  )}
 </BaseLayout>

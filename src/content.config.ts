@@ -15,6 +15,8 @@ const photo = z.strictObject({
   alt: text,
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+  /** Made or edited with AI: a page that shows such a photo carries the one line about it (`AiNote`; C3, H1). */
+  ai: z.literal(true).optional(),
   /** The widths the photo script made (name-640.webp ...); `src` is one of them. Absent for a single-file photo (an SVG). */
   widths: z.array(z.number().int().positive()).min(1).optional(),
 });

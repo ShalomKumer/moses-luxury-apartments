@@ -45,74 +45,251 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
-  - src: /photos/panorami-yerushalayim-97/bedroom-chandelier-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: חדר שינה עם תקרת קשת, נברשת, שתי מיטות צמודות עם ראשי מיטה מרופדים, רצפת עץ וקיר אפור
-      en: A bedroom with an arched ceiling, a chandelier, two beds side by side with upholstered headboards, a wooden floor and a grey wall
-    width: 1280
-    height: 960
-  - src: /photos/panorami-yerushalayim-97/living-dining-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: סלון וחדר אוכל רחבים עם שולחן זכוכית ארוך וכיסאות בגוון תכלת, עמוד אבן, קירות אבן, מנורות תלויות ופינות ישיבה
-      en: A wide living and dining room with a long glass table and light blue chairs, a stone pillar, stone walls, hanging lamps and seating corners
-    width: 1280
-    height: 960
-  - src: /photos/panorami-yerushalayim-97/bedroom-vaulted-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: חדר שינה עם תקרת קשת מאבן, נברשת, שתי מיטות צמודות, כורסה ושעון קיר גדול, ופתח לחדר רחצה
-      en: A bedroom with an arched stone ceiling, a chandelier, two beds side by side, an armchair and a large wall clock, with a doorway to a bathroom
-    width: 1280
-    height: 960
-  - src: /photos/panorami-yerushalayim-97/kitchen-1280.webp
+  - src: /photos/panorami-yerushalayim-97/photo-29-1280.webp
     widths: [640, 960, 1280]
     alt:
-      he: מטבח עם ארונות בגוון אפור בהיר, חלקם עם חזית זכוכית, מקרר נירוסטה, תנור בנוי, קיר אבן ושעון קיר
-      en: A kitchen with light grey cabinets, some with glass fronts, a stainless steel refrigerator, a built-in oven, a stone wall and a wall clock
+      he: חדר שינה מרווח עם שתי מיטות יחיד מרופדות, נברשת ומזגן
+      en: A spacious bedroom with two upholstered single beds, a chandelier and an air conditioner
     width: 1280
     height: 960
-  - src: /photos/panorami-yerushalayim-97/balcony-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: מרפסת עם מעקה לבן, שולחן וכיסאות מתכת, ריצוף מצויר ונוף של עצים ובתים ישנים
-      en: A balcony with a white railing, a metal table and chairs, a patterned floor and a view of trees and old houses
-    width: 1280
-    height: 960
-  - src: /photos/panorami-yerushalayim-97/dining-lounge-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: שולחן אוכל ארוך עם כיסאות בגוון תכלת, ספות ופינת ישיבה, קירות אבן ומנורות תלויות
-      en: A long dining table with light blue chairs, sofas and a seating area, stone walls and hanging lamps
-    width: 1280
-    height: 960
-  - src: /photos/panorami-yerushalayim-97/living-sofa-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: ספה מעוטרת בגוון בהיר ליד עמוד אבן, שטיח מצויר, מראה גדולה על הקיר ומנורות תלויות
-      en: An ornate light-coloured sofa beside a stone pillar, a patterned rug, a large mirror on the wall and hanging lamps
-    width: 1280
-    height: 960
-  - src: /photos/panorami-yerushalayim-97/bedroom-double-1280.webp
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-01-1280.webp
     widths: [640, 960, 1280, 1920]
     alt:
-      he: חדר שינה עם מיטה זוגית עם מצעים לבנים, נברשת, מזגן על הקיר, ארון עם כיור וקיר אבן
-      en: A bedroom with a double bed in white linen, a chandelier, a wall air conditioner, a cabinet with a sink and a stone wall
+      he: חדר שינה עם שתי מיטות יחיד, נברשת, ארון לבן ופתח אל מעבר
+      en: A bedroom with two single beds, a chandelier, a white wardrobe and a doorway to a passage
     width: 1280
     height: 960
-  - src: /photos/panorami-yerushalayim-97/bedroom-twin-1280.webp
-    widths: [640, 960, 1280, 1920]
-    alt:
-      he: חדר שינה עם שתי מיטות יחיד עם ראשי מיטה מרופדים, נברשת, מזגן ורצפת עץ
-      en: A bedroom with two single beds with upholstered headboards, a chandelier, an air conditioner and a wooden floor
-    width: 1280
-    height: 960
-  - src: /photos/panorami-yerushalayim-97/shower-tiles-1280.webp
+  - src: /photos/panorami-yerushalayim-97/photo-02-1280.webp
     widths: [640, 960, 1280]
     alt:
-      he: מקלחת עם אריחים מצוירים בשחור ולבן, כיור קטן ומראה עגולה
-      en: A shower with black and white patterned tiles, a small sink and a round mirror
+      he: מרפסת עם מעקה לבן וריצוף מעוטר, מול עצים ובית אבן
+      en: A balcony with a white balustrade and patterned tiles, facing trees and a stone house
     width: 1280
     height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-03-960.webp
+    widths: [640, 960]
+    alt:
+      he: מסדרון ארוך עם שטיח אריחים מעוטר ופנסי קיר
+      en: A long hallway with a strip of patterned tiles and wall lanterns
+    width: 960
+    height: 1280
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-04-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: אולם עם שולחן אוכל ארוך, עמוד אבן, מנורות תלויות ופינת ישיבה
+      en: A hall with a long dining table, a stone pillar, hanging lamps and a sitting area
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-05-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם שתי מיטות, כיור קטן, ציור צבעוני ושתי דלתות
+      en: A bedroom with two beds, a small basin, a colourful painting and two doors
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-06-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: פינת ישיבה עם ספה מעוטרת ומראה מוזהבת, ליד עמודי אבן
+      en: A sitting corner with an ornate sofa and a gilt mirror, beside stone pillars
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-07-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר רחצה עם אריחים מעוטרים, מראה עגולה, כיור ואסלה
+      en: A bathroom with patterned tiles, a round mirror, a basin and a toilet
+    width: 960
+    height: 720
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-08-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מטבח עם ארונות אפורים, מקרר, תנור, שעון קיר וקיר אבן
+      en: A kitchen with grey cabinets, a fridge, an oven, a wall clock and a stone wall
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-09-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר רחצה עם אריחים מעוטרים בשחור ולבן, מקלחת, מראה עגולה וכיור
+      en: A bathroom with black and white patterned tiles, a shower, a round mirror and a basin
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-10-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: דלת פתוחה אל מרפסת עם מעקה לבן וכיסא עץ
+      en: A door open onto a balcony with a white balustrade and a wooden chair
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-11-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: המטבח מזווית נוספת, עם מקרר, ארונות אפורים, מקרר ויטרינה ושעון קיר
+      en: The kitchen from another angle, with a fridge, grey cabinets, a glass-door fridge and a wall clock
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-12-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: אולם האירוח, עם שולחן ארוך, עמוד אבן, וילון זהוב ומנורות תלויות
+      en: The main hall, with a long table, a stone pillar, a golden curtain and hanging lamps
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-13-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מקרר ויטרינה ושידה לבנה ליד פינת ישיבה, בין קירות אבן
+      en: A glass-door fridge and a white chest beside a sitting corner, between stone walls
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-14-960.webp
+    widths: [640, 960]
+    alt:
+      he: גרם מדרגות מואר בין קירות אבן
+      en: A lit staircase between stone walls
+    width: 960
+    height: 1280
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-15-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם תקרה מקומרת, שתי מיטות צמודות, נברשת, כיור ומראה
+      en: A bedroom with a vaulted ceiling, two beds side by side, a chandelier, a basin and a mirror
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-16-960.webp
+    widths: [640, 960]
+    alt:
+      he: מסדרון מואר עם שטיח אריחים ודלת זכוכית בקצה
+      en: A bright hallway with a strip of patterned tiles and a glass door at the end
+    width: 960
+    height: 1280
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-17-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מרפסת עם שולחן וכיסאות תכלת, מעקה לבן וריצוף מעוטר
+      en: A balcony with a light blue table and chairs, a white balustrade and patterned tiles
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-18-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: אולם עם ספות, שולחן אוכל ארוך, עמוד אבן ווילון
+      en: A hall with sofas, a long dining table, a stone pillar and a curtain
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-19-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חלון ודלת זכוכית אל מרפסת עם כיסאות עץ
+      en: A glass door onto a balcony with wooden chairs
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-20-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם שתי מיטות יחיד, חדר רחצה צמוד, כיור ומראה מוזהבת
+      en: A bedroom with two single beds, an en-suite door, a basin and a gilt mirror
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-21-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם שתי מיטות, נברשת, וילונות ודלת אל המרפסת
+      en: A bedroom with two beds, a chandelier, curtains and a balcony door
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-22-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מרפסת ארוכה עם מעקה לבן, ריצוף מעוטר, כיסא תכלת ונוף לעצים
+      en: A long balcony with a white balustrade, patterned tiles, a light blue chair and a view of trees
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-23-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם שתי מיטות צמודות, קיר אפור, נברשת ודלת אל המרפסת
+      en: A bedroom with two beds side by side, a grey wall, a chandelier and a balcony door
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-24-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: "הנוף מהדירה: רחוב, עצים, בתים ושמיים עם עננים"
+      en: "The view from the apartment: a street, trees, houses and a cloudy blue sky"
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-25-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם מיטה זוגית, נברשת, מנורת קיר וכיור
+      en: A bedroom with a double bed, a chandelier, a wall lamp and a basin
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-26-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר רחצה עם אמבטיה פינתית, מחיצת זכוכית, אסלה ומראה
+      en: A bathroom with a corner bathtub, a glass screen, a toilet and a mirror
+    width: 960
+    height: 1280
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-27-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: פינת ישיבה עם ספה כהה, שתי מראות על קיר אבן ושולחן עם כיסאות
+      en: A sitting corner with a dark sofa, two mirrors on a stone wall and a table with chairs
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-28-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: שולחן אוכל ארוך עם כיסאות בגוון תכלת, ספות וקירות אבן
+      en: A long dining table with pale blue chairs, sofas and stone walls
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-30-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם תקרה מקומרת, מיטה זוגית, נברשת וציור צבעוני
+      en: A bedroom with a vaulted ceiling, a double bed, a chandelier and a colourful painting
+    width: 1280
+    height: 960
+    ai: true
+  - src: /photos/panorami-yerushalayim-97/photo-31-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: המטבח, עם ארונות לבנים וויטרינות, שני ברזים, מקרר ותנור
+      en: The kitchen, with pale cabinets and glass doors, two taps, a fridge and an oven
+    width: 1280
+    height: 960
+    ai: true
 ---

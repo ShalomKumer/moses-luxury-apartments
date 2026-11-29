@@ -47,74 +47,115 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
-  - src: /photos/nobility-2/bedroom-suite-1280.webp
-    widths: [640, 960, 1280, 1920]
+  - src: /photos/nobility-2/photo-05-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: חדר שינה עם מיטה זוגית לבנה וראש מיטה מרופד ומעוטר בזהב, שידת איפור עם מראה, נברשת ושידת לילה
-      en: A bedroom with a white double bed and an upholstered headboard with gold ornament, a dressing table with a mirror, a chandelier and a bedside chest
+      he: חדר שינה מרווח עם מיטה זוגית, ראש מיטה מוזהב, שידת איפור, נברשת וחלון
+      en: A spacious bedroom with a double bed, a gilt headboard, a dressing table, a chandelier and a window
     width: 1280
     height: 853
-  - src: /photos/nobility-2/bedroom-jacuzzi-1280.webp
+    ai: true
+  - src: /photos/nobility-2/photo-01-1280.webp
     widths: [640, 960, 1280, 1920]
     alt:
-      he: חדר השינה עם מיטה גדולה עם מצעים לבנים ומגבות מקופלות, ומאחוריה אמבט ג׳קוזי פינתי בקיר שיש, וילון שמנת ושידת איפור
-      en: The bedroom with a large bed in white linen and folded towels, and behind it a corner jacuzzi bath against a marble wall, a cream curtain and a dressing table
+      he: נוף פתוח להרים ולעמק, עם ברושים בקדמה
+      en: An open view over mountains and a valley, with cypresses in front
     width: 1280
     height: 853
-  - src: /photos/nobility-2/living-sofa-1280.webp
-    widths: [640, 960, 1280, 1920]
+  - src: /photos/nobility-2/photo-02-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: חלל מגורים עם ספה קטיפה בגוון זהב, פינת אוכל קטנה ומטבחון עם מקרר לבן, ודלת מרפסת עם נוף
-      en: A living area with a gold velvet sofa, a small dining table and a kitchenette with a white refrigerator, and a balcony door with a view
+      he: מטבחון לבן עם כיור, ברז מוזהב, כיריים ומיקרוגל, ליד הדלת אל המרפסת
+      en: A white kitchenette with a basin, a gold tap, a hob and a microwave, next to the balcony door
     width: 1280
     height: 853
-  - src: /photos/nobility-2/balcony-view-1280.webp
-    widths: [640, 960, 1280, 1920]
+    ai: true
+  - src: /photos/nobility-2/photo-03-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: מרפסת עם שולחן עגול קטן, קערת פירות, יין וכוסות, שני כיסאות נצרים ומעקה זכוכית, עם נוף להרים ולעמק
-      en: A balcony with a small round table with a bowl of fruit, wine and glasses, two wicker chairs and a glass railing, overlooking the mountains and the valley
+      he: חדר השינה עם מיטה מעוטרת, שידת איפור, נברשת וקצה אמבטיית הג'קוזי
+      en: The bedroom with an ornate bed, a dressing table, a chandelier and the edge of the jacuzzi bath
     width: 1280
     height: 853
-  - src: /photos/nobility-2/jacuzzi-bed-1280.webp
-    widths: [640, 960, 1280, 1920]
+    ai: true
+  - src: /photos/nobility-2/photo-04-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: אמבט ג׳קוזי פינתי מלא מים לצד המיטה, עם שידת איפור מעוטרת ומראה על הקיר
-      en: A corner jacuzzi bath full of water beside the bed, with an ornate dressing table and a mirror on the wall
+      he: מרפסת סגורה עם חלון רחב, שולחן עם פירות ויין, שני כיסאות ונוף
+      en: An enclosed balcony with a wide window, a table with fruit and wine, two chairs and a view
     width: 1280
-    height: 853
-  - src: /photos/nobility-2/kitchen-white-1280.webp
-    widths: [640, 960, 1280, 1920]
+    height: 854
+    ai: true
+  - src: /photos/nobility-2/photo-06-960.webp
+    widths: [640, 960]
     alt:
-      he: מטבחון לבן עם כיריים וארונות עם ידיות זהב, מקרר לבן, מיקרוגל ונברשת, וחלל מגורים עם עציץ
-      en: A white kitchenette with a hob and cabinets with gold handles, a white refrigerator, a microwave and a chandelier, with a potted plant in the living area
-    width: 1280
-    height: 853
-  - src: /photos/nobility-2/bedroom-wardrobe-1280.webp
-    widths: [640, 960, 1280, 1920]
+      he: ראש המיטה המעוטר והכריות ליד החלון, עם צמח בעציץ
+      en: The ornate headboard and pillows by the window, with a potted plant
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/nobility-2/photo-07-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: חדר השינה מהצד, עם ארון לבן מעוטר בזהב, מיטה עם מצעים לבנים, חלון עם וילון ושידת לילה
-      en: The bedroom from the side, with an ornate white wardrobe with gold trim, a bed in white linen, a window with a curtain and a bedside chest
+      he: חדר השינה ובצדו אמבטיית ג'קוזי מאחורי וילון
+      en: The bedroom, with the jacuzzi bath behind a curtain at its side
     width: 1280
-    height: 853
-  - src: /photos/nobility-2/kitchen-window-1280.webp
-    widths: [640, 960, 1280, 1920]
+    height: 854
+    ai: true
+  - src: /photos/nobility-2/photo-08-960.webp
+    widths: [640, 960]
     alt:
-      he: המטבחון ליד חלון גדול ודלת עם נוף, עם כיור, כיריים, קנקן ומכונת קפה על הדלפק
-      en: The kitchenette beside a large window and a door with a view, with a sink, a hob, a kettle and a coffee machine on the counter
-    width: 1280
-    height: 853
-  - src: /photos/nobility-2/headboard-detail-1280.webp
-    widths: [640, 960, 1280, 1920]
+      he: מקלחת עם מראה עגולה וכיור על ארון לבן
+      en: A shower with a round mirror and a basin on a white unit
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/nobility-2/photo-09-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: ראש מיטה מרופד בגוון שמנת עם עיטורי זהב, כריות לבנות, עציץ ירוק וחלון עם נוף
-      en: A cream upholstered headboard with gold carving, white pillows, a green potted plant and a window with a view
+      he: פינת ישיבה עם ספה בגוון זהב, מטבחון, מקרר, נברשת ודלת אל המרפסת
+      en: A sitting area with a gold sofa, the kitchenette, a fridge, a chandelier and the balcony door
     width: 1280
     height: 853
-  - src: /photos/nobility-2/mountain-view-1280.webp
-    widths: [640, 960, 1280, 1920]
+    ai: true
+  - src: /photos/nobility-2/photo-10-1280.webp
+    widths: [640, 960, 1280]
     alt:
-      he: נוף אל רכסי הגליל, עם עצי ברוש בקדמת התמונה, עמקים והרים תחת שמיים בהירים
-      en: A view of the ridges of the Galilee, with cypress trees in the foreground, valleys and mountains under a pale sky
+      he: חדר השינה עם וילון לבן ארוך, נברשת ומיטה זוגית
+      en: The bedroom with a long white curtain, a chandelier and a double bed
+    width: 1280
+    height: 854
+    ai: true
+  - src: /photos/nobility-2/photo-11-960.webp
+    widths: [640, 960]
+    alt:
+      he: חדר שירותים עם אסלה תלויה, כיור, מראה עגולה ומנורת קיר
+      en: A toilet room with a wall-hung toilet, a basin, a round mirror and a wall lamp
+    width: 960
+    height: 1440
+    ai: true
+  - src: /photos/nobility-2/photo-12-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: המרפסת ביום שטוף שמש, עם שולחן, כיסאות ונוף להרים
+      en: The balcony on a sunny day, with a table, chairs and a mountain view
     width: 1280
     height: 853
+    ai: true
+  - src: /photos/nobility-2/photo-13-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חדר שינה עם מיטה זוגית, ארון לבן מעוטר, שידות ונברשת
+      en: A bedroom with a double bed, an ornate white wardrobe, bedside chests and a chandelier
+    width: 1280
+    height: 853
+    ai: true
+  - src: /photos/nobility-2/photo-14-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: מטבחון לבן, מקרר, נברשת ושולחן עגול קטן
+      en: The white kitchenette, a fridge, a chandelier and a small round table
+    width: 1280
+    height: 853
+    ai: true
 ---
