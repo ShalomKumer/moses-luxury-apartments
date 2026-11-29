@@ -239,22 +239,22 @@ photos:
   - src: /photos/ahuzat-hamaayan/photo-01-414.webp
     widths: [414]
     alt:
-      he: חדר השינה עם המיטה הזוגית, החלונות המקושתים והג'קוזי, תמונה קטנה
-      en: The bedroom with the double bed, the arched windows and the jacuzzi, a small picture
+      he: המיטה הזוגית בין חלונות מקושתים, עם שידה לבנה, מראה וקצה הג'קוזי
+      en: The double bed between arched windows, with a white chest, a mirror and the edge of the jacuzzi
     width: 414
     height: 276
   - src: /photos/ahuzat-hamaayan/photo-02-414.webp
     widths: [414]
     alt:
-      he: המיטה הזוגית ליד החלונות המקושתים והווילונות, תמונה קטנה
-      en: The double bed by the arched windows and curtains, a small picture
+      he: מיטה זוגית מוצעת, וילונות לבנים ארוכים ושידת צד עם פרחים
+      en: A made-up double bed, long white curtains and a bedside table with flowers
     width: 414
     height: 275
   - src: /photos/ahuzat-hamaayan/photo-03-414.webp
     widths: [414]
     alt:
-      he: הג'קוזי הפינתי ליד המיטה, מול קיר אבן, תמונה קטנה
-      en: The corner jacuzzi next to the bed, against a stone wall, a small picture
+      he: ג'קוזי פינתי עם מקלחת ופרחים אדומים, ליד המיטה ומראה
+      en: A corner jacuzzi with a shower and red flowers, next to the bed and a mirror
     width: 414
     height: 275
   - src: /photos/ahuzat-hamaayan/photo-04-414.webp

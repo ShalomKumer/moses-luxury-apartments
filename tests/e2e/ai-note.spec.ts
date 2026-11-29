@@ -68,9 +68,11 @@ for (const { label, base, home, note } of PAGES) {
       await expect(line).toHaveCount(1);
       await expect(line).toHaveText(note);
       await expect(line).toBeVisible();
-      expect(await line.evaluate((element) => element.closest('main') !== null && !element.nextElementSibling)).toBe(
-        true,
-      );
+      const endsThePage = await line.evaluate((element) => {
+        const main = element.closest('main');
+        return !element.nextElementSibling && main?.lastElementChild?.contains(element) === true;
+      });
+      expect(endsThePage).toBe(true);
     });
 
     for (const id of ['maayan-a', 'maayan-b']) {
