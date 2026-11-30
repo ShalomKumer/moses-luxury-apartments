@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 39">
+  <!-- drawn for this project: two blue stripes and the Star of David -->
+  <path fill="#fff" d="M0 0h57v39H0z"/>
+  <path fill="#0038b8" d="M0 4h57v5H0zm0 26h57v5H0z"/>
+  <path fill="none" stroke="#0038b8" stroke-width="1.8" d="M28.5 11.5l6.9 12H21.6zm0 16l-6.9-12h13.8z"/>
+</svg>
