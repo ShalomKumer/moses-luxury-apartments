@@ -205,3 +205,10 @@ The page follows the decision above. Where the build differs or decides somethin
 - Children and infants as a separate guests field: not assumed (as on the home page).
 
 Iron rules touched: H1, H2, C3, C5, C6, A1, A3, A4, L5, L7, L10, H4.
+
+## Price and address (the user, 2026-11-30)
+
+- **Price:** first thing under "Apartment details": the figure for a night in bold, and under it what it leaves out, with a link to the terms' section on prices. Shekels in Hebrew, US dollars in English.
+- **Address:** its own small heading right after "What the apartment has". No map and no navigation link (that is `feature/directions`).
+- The date picker shows no price, and the search data carries none.
+- **Fixed on the way:** with the keyboard on the phone's "go to the booking request" button, the language offer could cover it where it stood in the page's flow; the bar now rises above it while it has focus (2.4.11).

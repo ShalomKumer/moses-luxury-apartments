@@ -128,3 +128,7 @@ was not placed again after the number of months changed; a screen reader was not
 still spoke of the table of contents. The security review found nothing.
 
 Iron rules touched: A1, A2, A3, A4, A5, A7, H1, H7, L6, L7, E1, E2, E3, E4, E6, S10, C2, C3, C6.
+
+## The language switch (the user, 2026-11-30)
+
+A flag alone: the US flag on Hebrew pages, the Israeli flag on English ones (our drawings). The language's own name stays for screen readers. On a narrow screen it now also sits in the bar beside the menu button (the drawer keeps its own); at 320 px the bar stays one row. A flag stands for a country, not a language: the user chose it, and the hidden name carries the meaning.

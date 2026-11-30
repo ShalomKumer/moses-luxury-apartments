@@ -159,3 +159,10 @@ The code follows the decision above. Where it differs from the drawing, or the d
 - The name and the words: "דירת מוזס / דירות" or "אחוזות מוזס / צימרים" (`brand.md`).
 
 Iron rules touched: H1, H2, C3, C5, C6, A1, A3, A4, L5, L7, L10, H4.
+
+## Changes of 2026-11-30 (the user)
+
+- **Order:** the Villa B'Chaf-Hei follows Avira D'Rashbi, and Atzulat HaKikar A comes before B.
+- **Rows:** the apartment's name is a link to its page (as the button is); under the badges, the price of a night and what it leaves out. One note with a link to the terms closes the list.
+- **Main photos:** nine apartments got the photo the user picked by its number in the viewer.
+- **Third point:** "צפת, רוח, אוויר, אווירה, נוף." with our drawing of a sun over two hills; a title with no text under it.
