@@ -31,6 +31,12 @@ description:
     Prime location: in the heart of Tzfat's historic Old City, surrounded by picturesque ancient alleyways, art galleries, and the unique spiritual atmosphere that makes Tzfat so special.
 
     Ahuzat HaMaayan – where art, breathtaking views, relaxation and the soul of Tzfat come together for an unforgettable vacation.
+address:
+  he: רחוב ט"ו 27, צפת
+  en: 27 Tet-Vav Street, Tzfat
+pricePerNight:
+  ils: 2500
+  usd: 750
 maxGuests: 9
 bedrooms: 2
 bathrooms: 2
@@ -62,6 +68,14 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
+  - src: /photos/ahuzat-hamaayan/photo-24-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: כיסאות עץ ושולחן נמוך במרפסת, מול עץ גדול וגינה
+      en: Wooden chairs and a low table on the porch, facing a large tree and the garden
+    width: 1280
+    height: 960
+    ai: true
   - src: /photos/ahuzat-hamaayan/photo-05-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -195,14 +209,6 @@ photos:
       en: A covered porch with carved wooden chairs, a low table and an iron railing
     width: 960
     height: 1280
-    ai: true
-  - src: /photos/ahuzat-hamaayan/photo-24-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: כיסאות עץ ושולחן נמוך במרפסת, מול עץ גדול וגינה
-      en: Wooden chairs and a low table on the porch, facing a large tree and the garden
-    width: 1280
-    height: 960
     ai: true
   - src: /photos/ahuzat-hamaayan/photo-25-960.webp
     widths: [640, 960]

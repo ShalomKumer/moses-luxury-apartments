@@ -176,3 +176,16 @@ ul[role='list'] {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+
+/* a photo with a photographer's watermark near an edge: a frame that cuts it to its own shape keeps that side (C3) */
+img[data-keep='bottom'] {
+  object-position: 50% 100%;
+}
+
+img[data-keep='bottom-left'] {
+  object-position: 0% 100%;
+}
+
+img[data-keep='left'] {
+  object-position: 0% 50%;
+}

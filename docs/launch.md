@@ -186,6 +186,15 @@ the bare domain answers 301 to `www` and keeps the path and the query string (`/
 - By hand: all 819 photo files of the build answered 200, and 10 sampled removed photos answered 404. In a browser (the Artist's Estate, Ma'ayan A, the home page and the villa in English) the line about AI was in place, with no request or script from another host, no cookie and no console error.
 - No dashboard setting changed.
 
+**2026-11-29, the fifth release** (release PR #69, `dev` into `main`, a merge commit; `main` at `dca8f22`; it carries PR #68: the new menu, the about, Safed and property management pages, the returning bar, the floating WhatsApp button and the date picker's panel):
+
+- `npm run verify` on `main`: every step passed, run in parts because of a tool's time limit (553 unit tests; 1,538 browser tests, 44 skipped, in one run; 45 pages built).
+- `npx astro build` and `npx wrangler deploy`: 57 files uploaded, 838 already there. Worker version **`105df99c-e191-47e3-a7df-93d5c1c3273b`**; the version before was `caa263f6-debe-4a18-92ff-66e8886d2788`, so `npx wrangler rollback caa263f6-debe-4a18-92ff-66e8886d2788 --name ahuzot-moses --message "<why>"` goes back.
+- `npm run launch:live`: 13 checks passed; `preview-noindex` timed out twice (the local resolver, as on the second release) and was checked by hand with `curl --resolve` against an address from `nslookup <host> 1.1.1.1`: 200 and `x-robots-tag: noindex`.
+- By script: the 44 index pages were identical to the build, 850 other files answered 200 (821 of them photos), `wrangler.json` answered 404 as `.assetsignore` intends, no page set a cookie, the six new pages are in the sitemap and a missing page answers 404.
+- In a browser (the home page at 375 px with its menu and date sheet; the English Safed page and Atzulat HaKikar A at 1280 px): no console error, no other host, no cookie, no sideways scroll.
+- No dashboard setting changed.
+
 **Not done yet:** the screen-reader pass (A5). The `wrangler rollback` trial (S18) and the decision on whose Cloudflare account this is were both made on 2026-11-18 (above).
 
 ## What this guide could not test

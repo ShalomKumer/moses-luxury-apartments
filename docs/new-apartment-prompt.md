@@ -22,6 +22,11 @@ the feature lifecycle in `CLAUDE.md` (plan on Opus, "מאשר", build on Sonnet,
 תמונות משניות, 4 (שמות הקבצים, לפי הסדר):
 שאר התמונות (שמות הקבצים, לפי הסדר, או "כל השאר" - ואז אבחר אני):
 
+כתובת בעברית (רחוב ומספר):
+כתובת באנגלית:                (אם ריק: אתעתק ואשאל)
+מחיר ללילה בשקלים:
+מחיר ללילה בדולרים:          (שני המחירים חובה; לא ממירים ביניהם)
+
 מספר אורחים מקסימלי:        (אם ריק: לפי מספר המיטות, ואשאל)
 חדרי שינה:                   (אם ריק: מהטקסט)
 מקום ברשימה:                 (אם ריק: אחרי הדירות הקיימות)
@@ -42,6 +47,8 @@ Every real apartment lists **Wi-Fi** in its features (he: "אינטרנט אלח
   say (H1): a word that only one language has ("private") is left out of both unless the owner confirms it.
 - **Main photo.** The first photo of the apartment; it is the large one in the grid. On the home page the hero is the first apartment's
   first photo only.
+- **A watermark near an edge.** A photo with a photographer's mark that stands in a row or in the grid says `keep:` (`bottom`,
+  `bottom-left` or `left`) in its entry, so no frame cuts the mark; add it to `tests/e2e/watermark-frames.spec.ts`.
 - **Secondary photos.** The grid always shows the first five photos: the main one large and four small, so give four (the first
   five of the order you send). A grid of one large and three small happens only for an apartment with exactly four photos; a
   different arrangement for a longer set is a code change (`src/domain/gallery/gallery-shape.ts`), so ask for it in the plan.
@@ -69,9 +76,9 @@ Every real apartment lists **Wi-Fi** in its features (he: "אינטרנט אלח
    the iron rules touched (C3, A2, H1).
 2. Photos: every one through `npm run photos:add -- <file> <id> <name>` (WebP in widths 640, 960, 1280, 1920, no EXIF or GPS, at most 250 KB
    a file); a portrait photo is left out unless asked for, because its 1920 file is very tall.
-3. Content: `src/content/cabins/<id>.md` (name, order, summary, description, `maxGuests`, `bedrooms`, `bathrooms`, `highlights` (the badges), features, photos with alt in both
+3. Content: `src/content/cabins/<id>.md` (name, order, summary, description, `address`, `pricePerNight` (both currencies; the owner's figures, never converted), `maxGuests`, `bedrooms`, `bathrooms`, `highlights` (the badges), features, photos with alt in both
    languages). Every badge needs its line in the features, in both languages (the build fails otherwise), and Wi-Fi and the Shabbos kitchen are always badges. Its `order` follows the last apartment.
-4. Tests: one entry in the `APARTMENTS` table of `tests/e2e/real-apartments.spec.ts`; the "other apartments" count in
+4. Tests: one line in `OWNER_LIST` of `tests/policy/cabin-details.test.ts` (place, address, both prices); one entry in the `APARTMENTS` table of `tests/e2e/real-apartments.spec.ts`; the "other apartments" count in
    `tests/e2e/apartment.spec.ts`; `npm run verify`.
 5. Docs: one row per photo in `src/content/photos.md` (source and rights), the iron-rule rows C3 and H1, and `docs/roadmap.md`.
 6. Review and `/ship` as in `CLAUDE.md`.

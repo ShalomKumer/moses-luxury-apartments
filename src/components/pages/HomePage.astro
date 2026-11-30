@@ -8,6 +8,7 @@ import ContactDetails from '@components/contact/ContactDetails.astro';
 import BookingRequest from '@components/booking/BookingRequest.astro';
 import ApartmentRows from '@components/cabin/ApartmentRows.astro';
 import MoreApartments from '@components/cabin/MoreApartments.astro';
+import PriceNote from '@components/cabin/PriceNote.astro';
 import { toPagePhoto } from '@components/cabin/cabin-photo';
 import HomeAbout from '@components/home/HomeAbout.astro';
 import HomeHero from '@components/home/HomeHero.astro';
@@ -49,6 +50,7 @@ const showsAi = cabins.some((cabin) => cabin.data.photos[0].ai);
       <HeartRule />
       <ApartmentRows cabins={shown} locale={locale} />
       <MoreApartments cabins={rest} locale={locale} start={shown.length} />
+      <PriceNote locale={locale} />
     </div>
   </section>
 

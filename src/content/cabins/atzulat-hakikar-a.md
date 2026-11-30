@@ -2,7 +2,7 @@
 name:
   he: אצולת הכיכר א׳
   en: Atzulat HaKikar A
-order: 2
+order: 1
 summary:
   he: 'בית נופש משופץ בלב העיר העתיקה בצפת: 4 חדרי שינה, 11 מיטות, 2 ג׳קוזי וחצר פרטית.'
   en: A renovated holiday home in the heart of Old City Tzfat - 4 bedrooms, 11 beds, 2 jacuzzis and a private courtyard.
@@ -19,6 +19,12 @@ description:
     Right in the heart of Tzfat's historic Old City, surrounded by charming ancient alleyways and its unique, magical atmosphere.
 
     Atzulat HaKikar A – where luxury, privacy, relaxation and the soul of Tzfat come together.
+address:
+  he: רחוב חתם סופר 45, צפת
+  en: 45 Hatam Sofer Street, Tzfat
+pricePerNight:
+  ils: 4000
+  usd: 1200
 maxGuests: 11
 bedrooms: 4
 bathrooms: 4
@@ -52,6 +58,14 @@ features:
   - he: אינטרנט אלחוטי
     en: Wi-Fi
 photos:
+  - src: /photos/atzulat-hakikar-a/photo-30-1280.webp
+    keep: bottom
+    widths: [640, 960, 1280]
+    alt:
+      he: בריכת ספא ארוכה עם זרמי מים ותאורה, בין קירות רפפות לבנים ומתחת לקירוי
+      en: A long spa pool with water jets and lights, between white slatted walls under a roof
+    width: 1280
+    height: 960
   - src: /photos/atzulat-hakikar-a/photo-18-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -68,6 +82,7 @@ photos:
     width: 1280
     height: 854
   - src: /photos/atzulat-hakikar-a/photo-02-1280.webp
+    keep: bottom-left
     widths: [640, 960, 1280, 1920]
     alt:
       he: מרפסת עם ספות קלועות, שולחן עם כלי פירות, שולחן אוכל וגדר לבנה
@@ -75,6 +90,7 @@ photos:
     width: 1280
     height: 960
   - src: /photos/atzulat-hakikar-a/photo-03-1280.webp
+    keep: bottom-left
     widths: [640, 960, 1280]
     alt:
       he: פינת ישיבה במרפסת, עם ספה וכורסאות קלועות, מנגל, עץ דקל ושמיים פתוחים
@@ -277,13 +293,6 @@ photos:
     width: 1280
     height: 853
     ai: true
-  - src: /photos/atzulat-hakikar-a/photo-30-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: בריכת ספא ארוכה עם זרמי מים ותאורה, בין קירות רפפות לבנים ומתחת לקירוי
-      en: A long spa pool with water jets and lights, between white slatted walls under a roof
-    width: 1280
-    height: 960
   - src: /photos/atzulat-hakikar-a/photo-31-1280.webp
     widths: [640, 960, 1280, 1920]
     alt:

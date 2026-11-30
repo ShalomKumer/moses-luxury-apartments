@@ -196,6 +196,6 @@ test.describe('the offer without JavaScript', () => {
   test('stays hidden, and the language switch is still in the header', async ({ page }) => {
     await page.goto('/', { referer: OUTSIDE });
     await expect(offer(page)).toBeHidden();
-    await expect(page.locator('header [data-lang-switch]')).toBeVisible();
+    await expect(page.locator('header .site-header__nav [data-lang-switch]')).toBeVisible();
   });
 });

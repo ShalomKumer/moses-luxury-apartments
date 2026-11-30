@@ -50,7 +50,7 @@ for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
       await expect(row.nth(1)).toBeVisible();
       await expect(row.nth(1)).toHaveAttribute('aria-current', 'page');
       await expect(page.locator('header .site-header__nav [aria-current]')).toHaveCount(1);
-      await expect(page.locator('header [data-lang-switch]')).toBeVisible();
+      await expect(page.locator('header .site-header__nav [data-lang-switch]')).toBeVisible();
       await expect(trigger(page)).toBeHidden();
       await expect(drawer(page)).toBeHidden();
     });
@@ -61,7 +61,7 @@ for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
       const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
       const logo = await box('header .site-header__logo');
       const first = await box('header .site-header__nav a:not([data-lang-switch])');
-      const language = await box('header [data-lang-switch]');
+      const language = await box('header .site-header__nav [data-lang-switch]');
       const inner = await box('header .site-header__inner');
       const rtl = side === 'right';
       const fromLogo = rtl ? logo.x - (first.x + first.width) : first.x - (logo.x + logo.width);
@@ -241,7 +241,7 @@ for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
       const row = page.locator('header .site-header__nav a:not([data-lang-switch])');
       await expect(row).toHaveText(links);
       for (const link of await row.all()) await expect(link).toBeVisible();
-      await expect(page.locator('header [data-lang-switch]')).toBeVisible();
+      await expect(page.locator('header .site-header__nav [data-lang-switch]')).toBeVisible();
       await expect(trigger(page)).toBeHidden();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 39">
+  <!-- drawn for this project: thirteen stripes and the blue field; the fifty stars are dots, too small to tell apart -->
+  <path fill="#fff" d="M0 0h57v39H0z"/>
+  <path fill="#b22234" d="M0 0h57v3H0zm0 6h57v3H0zm0 6h57v3H0zm0 6h57v3H0zm0 6h57v3H0zm0 6h57v3H0zm0 6h57v3H0z"/>
+  <path fill="#3c3b6e" d="M0 0h25v21H0z"/>
+  <path stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 4.2" d="M4 4h18M6.1 7.2h14M4 10.4h18M6.1 13.6h14M4 16.8h18"/>
+</svg>

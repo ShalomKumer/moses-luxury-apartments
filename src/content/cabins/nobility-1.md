@@ -2,7 +2,7 @@
 name:
   he: נוביליטי 1
   en: Nobility 1
-order: 9
+order: 10
 summary:
   he: סוויטה זוגית רומנטית בצפת, עם מרפסת פרטית ונוף פנורמי מרהיב.
   en: A romantic couple's suite in Tzfat, with a private balcony and breathtaking panoramic views.
@@ -19,6 +19,12 @@ description:
     Designed for a peaceful and intimate getaway, the suite invites you to escape the everyday routine, breathe in the fresh mountain air of Tzfat, and enjoy unforgettable moments surrounded by beautiful scenery.
 
     Nobility 1 – wake up to breathtaking views, embrace the tranquility, and fall in love with Tzfat all over again.
+address:
+  he: רחוב ירושלים 60, צפת
+  en: 60 Jerusalem Street, Tzfat
+pricePerNight:
+  ils: 750
+  usd: 225
 maxGuests: 2
 bedrooms: 1
 bathrooms: 1
@@ -43,6 +49,14 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
+  - src: /photos/nobility-1/photo-04-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: פנים הסוויטה, עם שתי כורסאות בגוון שמנת, מנורת קיר, חלון פנורמי עם וילונות, שולחן קטן ומטבחון
+      en: The suite interior, with two cream armchairs, a wall lamp, a curtained panoramic window, a small table and a kitchenette
+    width: 1280
+    height: 765
+    ai: true
   - src: /photos/nobility-1/photo-07-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -74,14 +88,6 @@ photos:
       en: A basin, an ornate oval mirror, a hair dryer and a white door
     width: 1280
     height: 853
-    ai: true
-  - src: /photos/nobility-1/photo-04-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: פנים הסוויטה, עם שתי כורסאות בגוון שמנת, מנורת קיר, חלון פנורמי עם וילונות, שולחן קטן ומטבחון
-      en: The suite interior, with two cream armchairs, a wall lamp, a curtained panoramic window, a small table and a kitchenette
-    width: 1280
-    height: 765
     ai: true
   - src: /photos/nobility-1/photo-05-1280.webp
     widths: [640, 960, 1280]

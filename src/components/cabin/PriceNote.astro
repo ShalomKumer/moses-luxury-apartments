@@ -1,0 +1,28 @@
+---
+/**
+ * What the prices do not cover (the user, 2026-11-30), with a link to the terms' section on prices. It sits beside the
+ * prices, so a figure is never read without it (H1).
+ */
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+import { localizedPath } from '@i18n/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale).price;
+---
+
+<p class="price-note">
+  {t.note} <a href={`${localizedPath('/terms', locale)}#${t.termsAnchor}`}>{t.terms}</a>
+</p>
+
+<style>
+  .price-note {
+    margin-block: var(--space-2) 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

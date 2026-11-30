@@ -1,9 +1,9 @@
 ---
 /**
  * The logo and the main menu (docs/design/menu.md). A wide screen shows the links beside the logo and the language switch
- * at the far end; a narrow one shows a "menu" button that opens the side drawer. Without JavaScript the row stays at every
- * width, because a button that cannot open anything would take the links away. With it, the bar leaves on the way down and
- * comes back on the way up (header-reveal.ts).
+ * at the far end; a narrow one shows the language switch and a "menu" button that opens the side drawer. Without
+ * JavaScript the row stays at every width, because a button that cannot open anything would take the links away. With it,
+ * the bar leaves on the way down and comes back on the way up (header-reveal.ts).
  */
 import Icon from '@components/ui/Icon.astro';
 import { SITE } from '@config/site';
@@ -43,17 +43,22 @@ const home = localizedPath('/', locale);
         </li>
       </ul>
     </nav>
-    <button
-      type="button"
-      class="site-header__menu"
-      aria-haspopup="dialog"
-      aria-controls="site-menu"
-      aria-expanded="false"
-      data-menu-open
-    >
-      <Icon name="menu" />
-      <span class="visually-hidden">{t.nav.menu}</span>
-    </button>
+    <div class="site-header__quick">
+      <div class="site-header__language">
+        <LanguageSwitch locale={locale} path={path} />
+      </div>
+      <button
+        type="button"
+        class="site-header__menu"
+        aria-haspopup="dialog"
+        aria-controls="site-menu"
+        aria-expanded="false"
+        data-menu-open
+      >
+        <Icon name="menu" />
+        <span class="visually-hidden">{t.nav.menu}</span>
+      </button>
+    </div>
   </div>
 </header>
 <MenuDrawer locale={locale} path={path} />
@@ -125,9 +130,16 @@ const home = localizedPath('/', locale);
     box-shadow: inset 0 -3px 0 var(--color-accent);
   }
 
-  .site-header__menu {
+  /* the narrow screen's two controls, at the far end */
+  .site-header__quick {
     display: none;
+    align-items: center;
+    gap: var(--space-2);
     margin-inline-start: auto;
+  }
+
+  .site-header__menu {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     min-block-size: var(--target-size);
@@ -183,8 +195,12 @@ const home = localizedPath('/', locale);
       display: none;
     }
 
-    .site-header__menu {
-      display: inline-flex;
+    .site-header__inner {
+      column-gap: var(--space-3);
+    }
+
+    .site-header__quick {
+      display: flex;
     }
 
     .site-header__logo img {
