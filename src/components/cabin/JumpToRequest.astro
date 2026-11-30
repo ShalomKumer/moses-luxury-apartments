@@ -38,6 +38,11 @@ const t = getMessages(locale);
     width: 100%;
   }
 
+  /* with the keyboard on it, it is above the language offer and the floating button, wherever it stands (2.4.11) */
+  .jump:focus-within {
+    z-index: 7;
+  }
+
   @media (min-width: 62rem) {
     .jump {
       display: none;
