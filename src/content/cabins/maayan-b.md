@@ -2,7 +2,7 @@
 name:
   he: מעיין ב׳
   en: Ma'ayan B
-order: 8
+order: 9
 summary:
   he: סוויטת אבן רומנטית בבית ערבי עתיק ומשוחזר בצפת העתיקה, עם חצר פרטית וג׳קוזי גדול.
   en: A romantic stone suite in a restored historic house in Old Tzfat, with a private courtyard and a large jacuzzi.
@@ -23,6 +23,12 @@ description:
     The highlight of this charming retreat is a beautiful private inner courtyard offering complete privacy, featuring a large, luxurious jacuzzi – an intimate and tranquil space to unwind, relax, and enjoy special moments together.
 
     Ma'ayan B – where the timeless magic of Old Tzfat meets romance, tranquility, and the luxury of complete privacy.
+address:
+  he: רחוב ט"ו 27, צפת
+  en: 27 Tet-Vav Street, Tzfat
+pricePerNight:
+  ils: 750
+  usd: 225
 maxGuests: 2
 bedrooms: 1
 bathrooms: 1
@@ -51,6 +57,13 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
+  - src: /photos/maayan-a/living-chairs-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חלל המגורים מבט מהכניסה, עם מדרגות עץ ללופט, ציור קיר על הקשת, כורסאות חומות ושטיח פרווה, ובקצה לופט עם מיטה
+      en: The living area seen from the entrance, with wooden stairs to the loft, a mural on the arch, brown armchairs and a fur rug, and a loft with a bed at the far end
+    width: 1280
+    height: 848
   - src: /photos/maayan-a/living-loft-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -84,13 +97,6 @@ photos:
     alt:
       he: מדרגות עץ ללופט, מטבחון עם ארונות כהים ומקרר לבן, ציור קיר של עיר עתיקה על הקשת ושטיח פרווה חום
       en: Wooden stairs to the loft, a kitchenette with dark cabinets and a white refrigerator, a mural of an old city on the arch and a brown fur rug
-    width: 1280
-    height: 848
-  - src: /photos/maayan-a/living-chairs-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: חלל המגורים מבט מהכניסה, עם מדרגות עץ ללופט, ציור קיר על הקשת, כורסאות חומות ושטיח פרווה, ובקצה לופט עם מיטה
-      en: The living area seen from the entrance, with wooden stairs to the loft, a mural on the arch, brown armchairs and a fur rug, and a loft with a bed at the far end
     width: 1280
     height: 848
   - src: /photos/maayan-a/loft-bed-1280.webp

@@ -2,7 +2,7 @@
 name:
   he: נוביליטי 3
   en: Nobility 3
-order: 11
+order: 12
 summary:
   he: סוויטה זוגית רומנטית בצפת, עם חדר שינה נפרד, ג׳קוזי זוגי ומרפסת פרטית עם נוף פנורמי.
   en: A romantic couple's suite in Tzfat, with a separate bedroom, a couples' jacuzzi and a private balcony with panoramic views.
@@ -19,6 +19,12 @@ description:
     Enjoy the fresh mountain air of Tzfat, spectacular scenery, and a luxurious couples’ jacuzzi – all designed to create a relaxing and romantic vacation experience.
 
     Nobility 3 – where the breathtaking beauty of Tzfat, romance, and luxurious comfort come together for an unforgettable getaway.
+address:
+  he: רחוב ירושלים 60, צפת
+  en: 60 Jerusalem Street, Tzfat
+pricePerNight:
+  ils: 1200
+  usd: 350
 maxGuests: 2
 bedrooms: 1
 bathrooms: 1
@@ -47,6 +53,14 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
+  - src: /photos/nobility-3/photo-15-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: המרפסת, עם שולחן קטן, כיסאות ונוף להרים
+      en: The balcony, with a small table, chairs and a mountain view
+    width: 1280
+    height: 853
+    ai: true
   - src: /photos/nobility-3/photo-07-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -154,14 +168,6 @@ photos:
     alt:
       he: מיטה זוגית עם ראש מיטה מעוטר, נברשת, וילון ואמבטיית ג'קוזי
       en: A double bed with an ornate headboard, a chandelier, a curtain and the jacuzzi bath
-    width: 1280
-    height: 853
-    ai: true
-  - src: /photos/nobility-3/photo-15-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: המרפסת, עם שולחן קטן, כיסאות ונוף להרים
-      en: The balcony, with a small table, chairs and a mountain view
     width: 1280
     height: 853
     ai: true

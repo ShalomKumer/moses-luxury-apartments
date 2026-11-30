@@ -2,7 +2,7 @@
 name:
   he: אצולת הכיכר ב׳
   en: Atzulat HaKikar B
-order: 1
+order: 2
 summary:
   he: 'בית נופש משופץ בלב העיר העתיקה בצפת: 4 חדרי שינה, 11 מיטות, ג׳קוזי ספא וחצר.'
   en: A renovated holiday home in the heart of Old City Tzfat - 4 bedrooms, 11 beds, a spa jacuzzi and a courtyard.
@@ -19,6 +19,12 @@ description:
     Right in the heart of Tzfat's historic Old City, surrounded by charming ancient alleyways and its unique, magical atmosphere.
 
     Atzulat HaKikar B – where luxury, comfort and the soul of Tzfat come together.
+address:
+  he: רחוב תרפ"ט 12, צפת
+  en: 12 Tarpat Street, Tzfat
+pricePerNight:
+  ils: 3000
+  usd: 900
 maxGuests: 11
 bedrooms: 4
 bathrooms: 3
@@ -54,6 +60,7 @@ photos:
     height: 853
     ai: true
   - src: /photos/atzulat-hakikar-b/photo-01-1280.webp
+    keep: left
     widths: [640, 960, 1280]
     alt:
       he: סלון ופינת אוכל, עם ספה שחורה, שולחן עץ אליפטי, שלושה חלונות וקיר אבן

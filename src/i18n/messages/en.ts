@@ -109,10 +109,17 @@ export const en: Messages = {
         body: 'Send a request by WhatsApp or email. The booking is made once we confirm it.',
       },
       third: {
-        title: '[TO FILL: third point]',
-        body: 'The owner will give something true and special about the apartments. Until then it stays empty.',
+        title: 'Tzfat, spirit, air, atmosphere, views.',
       },
     },
+  },
+  price: {
+    label: 'Price',
+    perNight: '{price} per night',
+    short: 'Excludes July–August and special dates',
+    note: 'The prices do not apply in July and August or on certain other special dates; the price for those dates is given when you ask.',
+    terms: 'More about prices in the terms of use',
+    termsAnchor: 'prices',
   },
   cabin: {
     guestsUpTo: 'Up to {count} guests',
@@ -132,6 +139,7 @@ export const en: Messages = {
     checkOut: 'Check-out',
     until: 'Until {time}',
     featuresHeading: 'What the apartment has',
+    addressHeading: 'Address',
     highlightsLabel: 'Apartment highlights',
     highlights: {
       plain: {

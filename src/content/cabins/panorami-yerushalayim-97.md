@@ -19,6 +19,12 @@ description:
     Ideal for large families and groups, the villa provides plenty of room to relax, gather, and enjoy quality time together.
 
     Villa Panorami – where breathtaking views, spacious luxury, and the magical atmosphere of Tzfat come together for an unforgettable stay.
+address:
+  he: רחוב ירושלים 97, צפת
+  en: 97 Jerusalem Street, Tzfat
+pricePerNight:
+  ils: 3500
+  usd: 1100
 maxGuests: 18
 bedrooms: 6
 bathrooms: 6
@@ -45,6 +51,14 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
+  - src: /photos/panorami-yerushalayim-97/photo-18-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: אולם עם ספות, שולחן אוכל ארוך, עמוד אבן ווילון
+      en: A hall with sofas, a long dining table, a stone pillar and a curtain
+    width: 1280
+    height: 960
+    ai: true
   - src: /photos/panorami-yerushalayim-97/photo-29-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -185,14 +199,6 @@ photos:
     alt:
       he: מרפסת עם שולחן וכיסאות תכלת, מעקה לבן וריצוף מעוטר
       en: A balcony with a light blue table and chairs, a white balustrade and patterned tiles
-    width: 1280
-    height: 960
-    ai: true
-  - src: /photos/panorami-yerushalayim-97/photo-18-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: אולם עם ספות, שולחן אוכל ארוך, עמוד אבן ווילון
-      en: A hall with sofas, a long dining table, a stone pillar and a curtain
     width: 1280
     height: 960
     ai: true

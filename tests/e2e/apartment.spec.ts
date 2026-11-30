@@ -174,15 +174,15 @@ for (const { base, label, position, home, all, hide } of PAGES) {
       await expect(page.locator('.cabin__more .row:visible')).toHaveCount(3);
       await expect(page.locator('.cabin__more a[href*="/cabins/artist-estate"]')).toHaveCount(0);
       const links = page.locator('.cabin__more .row a.button');
-      for (const [index, id] of ['atzulat-hakikar-b', 'atzulat-hakikar-a', 'tarpat-18'].entries()) {
+      for (const [index, id] of ['atzulat-hakikar-a', 'atzulat-hakikar-b', 'tarpat-18'].entries()) {
         await expect(links.nth(index)).toHaveAttribute('href', new RegExp(`${base}/${id}/?$`));
       }
     });
 
     test('the list wraps to the start, so the last apartment is not left without others', async ({ page }) => {
-      await page.goto(`${base}/villa-bechaf-hei/`);
+      await page.goto(`${base}/tet-zayin-8/`);
       await expect(page.locator('.cabin__more .row:visible')).toHaveCount(3);
-      await expect(page.locator('.cabin__more a[href*="/cabins/villa-bechaf-hei"]')).toHaveCount(0);
+      await expect(page.locator('.cabin__more a[href*="/cabins/tet-zayin-8"]')).toHaveCount(0);
       await expect(page.locator('.cabin__more .row a.button').first()).toHaveAttribute(
         'href',
         new RegExp(`${base}/artist-estate/?$`),

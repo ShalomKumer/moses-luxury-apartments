@@ -55,6 +55,7 @@ const shape = galleryShape(photos.length);
               srcset={photo.srcset}
               sizes={index === 0 ? '(min-width: 48rem) 66vw, 100vw' : '(min-width: 48rem) 33vw, 34vw'}
               alt=""
+              data-keep={photo.keep}
               width={photo.width}
               height={photo.height}
               loading={index === 0 ? 'eager' : 'lazy'}

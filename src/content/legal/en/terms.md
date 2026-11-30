@@ -1,7 +1,7 @@
 ---
 title: Terms of use
 description: What the information on the site means, how a booking is made, and the minimum age.
-updated: '2026-10-31'
+updated: '2026-11-30'
 order: 2
 draft: "An English version of the Hebrew text. The final wording, and which language prevails, are set with a lawyer before launch."
 ---
@@ -13,6 +13,10 @@ The site shows the apartments of [TO FILL: registered business name], with their
 ## How a booking is made
 
 Pressing the booking button opens a message to us and is not a booking. A booking is made only when we confirm it in writing, with the dates, the price and the terms of payment and cancellation. Payment is not made on the site.
+
+## Prices
+
+The price shown by each apartment is for one night: in shekels on the Hebrew site and in US dollars on the English site. The prices do not apply in July and August or on certain other special dates; the price for those dates is given when you ask. The price that binds is the one we confirm in writing with the booking.
 
 ## Minimum age
 

@@ -105,11 +105,20 @@ export const he = {
         title: 'הזמנה ישירה',
         body: 'שולחים בקשה בוואטסאפ או במייל, וההזמנה נקבעת לאחר אישור שלנו.',
       },
+      // the user's own words (2026-11-30), without the "third point" label they asked to drop; a title with no text under it
       third: {
-        title: '[למילוי: נקודה שלישית]',
-        body: 'הבעלים ימסור משהו נכון ומיוחד בדירות. עד אז נשארת ריקה.',
+        title: 'צפת, רוח, אוויר, אווירה, נוף.',
       },
     },
+  },
+  price: {
+    label: 'מחיר',
+    perNight: '{price} ללילה',
+    short: 'לא כולל יולי–אוגוסט ותאריכים מיוחדים',
+    note: 'המחירים אינם חלים ביולי–אוגוסט ובתאריכים מיוחדים נוספים; המחיר לתאריכים אלה נמסר בפנייה.',
+    terms: 'עוד על המחירים בתנאי השימוש',
+    /** The id of the terms page's section on prices, made from its heading. */
+    termsAnchor: 'מחירים',
   },
   cabin: {
     guestsUpTo: 'עד {count} אורחים',
@@ -129,6 +138,7 @@ export const he = {
     checkOut: 'יציאה',
     until: 'עד השעה {time}',
     featuresHeading: 'מה יש בדירה',
+    addressHeading: 'כתובת',
     highlightsLabel: 'מה מיוחד בדירה',
     highlights: {
       plain: {

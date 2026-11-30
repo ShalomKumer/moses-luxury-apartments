@@ -10,6 +10,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BookingRequest from '@components/booking/BookingRequest.astro';
 import ApartmentRows from '@components/cabin/ApartmentRows.astro';
 import MoreApartments from '@components/cabin/MoreApartments.astro';
+import PriceNote from '@components/cabin/PriceNote.astro';
 import CabinFacts from '@components/cabin/CabinFacts.astro';
 import CabinGallery from '@components/cabin/CabinGallery.astro';
 import JumpToRequest from '@components/cabin/JumpToRequest.astro';
@@ -71,6 +72,8 @@ const onlyOthersShowAi = !photos.some((photo) => photo.ai) && ordered.some((othe
         </section>
         <CabinFacts
           locale={locale}
+          price={cabin.data.pricePerNight}
+          address={pick(cabin.data.address, locale)}
           maxGuests={maxGuests}
           bedrooms={bedrooms}
           bathrooms={bathrooms}
@@ -92,6 +95,7 @@ const onlyOthersShowAi = !photos.some((photo) => photo.ai) && ordered.some((othe
         <HeartRule />
         <ApartmentRows cabins={others} locale={locale} />
         <MoreApartments cabins={folded} locale={locale} start={others.length} label={t.nav.allCabins} />
+        <PriceNote locale={locale} />
         {onlyOthersShowAi && <AiNote locale={locale} />}
       </div>
     </section>

@@ -1,7 +1,8 @@
 ---
 /**
- * One apartment as a large row (the home page and the apartment pages): its photo (3:2) beside its name, summary, capacity and a button to its
- * page. The rows alternate sides by the start and end of the line, so they swap by themselves in right-to-left text.
+ * One apartment as a large row (the home page and the apartment pages): its photo (3:2) beside its name (a link to its
+ * page, as the button under it is), summary, capacity, price of a night and what the price leaves out. The rows alternate
+ * sides by the start and end of the line, so they swap by themselves in right-to-left text.
  * On a phone the photo is the smallest file of the photo (a row is a pointer to another page, not the place to see it);
  * a wider screen picks from the whole `srcset`. The page-weight check reads this phone source (`scripts/budget`).
  */
@@ -9,6 +10,7 @@ import type { CollectionEntry } from 'astro:content';
 import CabinHighlights from '@components/cabin/CabinHighlights.astro';
 import { toPagePhoto } from '@components/cabin/cabin-photo';
 import { specialHighlights } from '@domain/apartments/highlights';
+import { formatNightPrice } from '@domain/apartments/price';
 import { fillTemplate } from '@domain/text/fill-template';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
@@ -29,6 +31,7 @@ const { cabin, locale, flip = false } = Astro.props;
 const t = getMessages(locale);
 const { maxGuests, photos } = cabin.data;
 const name = pick(cabin.data.name, locale);
+const href = localizedPath(`/cabins/${cabin.id}`, locale);
 const cover = toPagePhoto(photos[0], locale);
 /** What sets this apartment apart, at most three (every apartment has Wi-Fi and a Shabbos kitchen, so those stay off a row). */
 const special = specialHighlights(cabin.data.highlights, 3);
@@ -43,6 +46,7 @@ const special = specialHighlights(cabin.data.highlights, 3);
       srcset={cover.srcset}
       sizes="(min-width: 48rem) 40vw, 100vw"
       alt={cover.alt}
+      data-keep={cover.keep}
       width={cover.width}
       height={cover.height}
       loading="lazy"
@@ -50,11 +54,19 @@ const special = specialHighlights(cabin.data.highlights, 3);
     />
   </picture>
   <div class="row__body">
-    <h3>{name}</h3>
+    <h3>
+      <a class="row__name" href={href}>
+        {name}
+      </a>
+    </h3>
     <p>{pick(cabin.data.summary, locale)}</p>
     <p class="row__meta">{fillTemplate(t.cabin.guestsUpTo, { count: maxGuests })}</p>
     <CabinHighlights locale={locale} items={special} />
-    <a class="button button--secondary" href={localizedPath(`/cabins/${cabin.id}`, locale)}>
+    <p class="row__price">
+      <strong>{fillTemplate(t.price.perNight, { price: formatNightPrice(cabin.data.pricePerNight, locale) })}</strong>
+      <small>{t.price.short}</small>
+    </p>
+    <a class="button button--secondary" href={href}>
       {t.cabin.details}
       <span class="visually-hidden"> - {name}</span>
     </a>
@@ -97,6 +109,27 @@ const special = specialHighlights(cabin.data.highlights, 3);
 
   .row__meta {
     color: var(--color-text-muted);
+  }
+
+  /* the name opens the apartment's page; it reads as a heading, and is underlined when pointed at or reached by key */
+  .row__name {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .row__name:hover,
+  .row__name:focus-visible {
+    text-decoration: underline;
+  }
+
+  .row__price strong,
+  .row__price small {
+    display: block;
+  }
+
+  .row__price small {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
   }
 
   @media (min-width: 48rem) {
