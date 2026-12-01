@@ -3,6 +3,8 @@
  * A round button in the corner (the end of the line: the left in Hebrew, the right in English) that takes the visitor
  * back to the top of a long page. It is a plain link to the top anchor, so it works without JavaScript; the script shows
  * it only after scrolling (back-to-top.ts). On a phone it rises above the request bar of an apartment page (`--bottom-bar`).
+ * A thick gold arrow on an ink disc (the user, 2026-12-01): it reads as "up" at a glance, and is not taken for the gold
+ * WhatsApp button in the other corner.
  */
 import Icon from '@components/ui/Icon.astro';
 import { getMessages } from '@i18n/get-messages';
@@ -38,14 +40,24 @@ const { locale } = Astro.props;
     place-items: center;
     width: var(--target-size);
     height: var(--target-size);
-    background: var(--color-surface);
-    border: 2px solid var(--color-text);
+    background: var(--color-text);
+    border: 2px solid var(--color-accent);
     border-radius: 50%;
-    color: var(--color-text);
+    color: var(--color-accent);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-scrim) 30%, transparent);
+  }
+
+  /* pointed at, the two colours change places */
+  /* its own soft shadow must not take away the focus ring's white halo, which carries the ring on the blue footer */
+  .back-to-top:focus-visible {
+    box-shadow:
+      0 0 0 6px var(--color-surface),
+      0 4px 12px color-mix(in srgb, var(--color-scrim) 30%, transparent);
   }
 
   .back-to-top:hover {
-    background: var(--color-bg);
+    background: var(--color-accent);
+    border-color: var(--color-text);
     color: var(--color-text);
   }
 
@@ -56,8 +68,9 @@ const { locale } = Astro.props;
 
   /* the icon is the whole button here: no space beside it */
   .back-to-top :global(.icon) {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    stroke-width: 3px;
     margin-inline-end: 0;
   }
 </style>

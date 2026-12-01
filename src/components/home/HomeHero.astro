@@ -1,6 +1,7 @@
 ---
 /**
- * The top of the home page: a photo across the full width, the logo's two lines over it on a dark plate, and the
+ * The top of the home page: a photo across the full width, the headline over it on a dark plate (the logo's slogan under it
+ * was removed by the user, 2026-12-01), and the
  * booking-request bar (the slot) at its bottom. Text over the photo always sits on the plate (A1). On a phone the photo
  * has its own area (about 60% of the screen), the two lines sit on its bottom edge and the request card starts under it,
  * rising over the photo's edge by a thin strip only, so nearly all of the main photo can be seen.
@@ -35,7 +36,6 @@ const t = getMessages(locale);
   <div class="hero__inner">
     <div class="container hero__text">
       <h1 id="hero-title">{t.brand.tagline}</h1>
-      <p class="hero__slogan">{t.brand.slogan}</p>
     </div>
     <div class="container hero__request">
       <slot />
@@ -81,18 +81,12 @@ const t = getMessages(locale);
   }
 
   .hero h1 {
+    /* over the photo it stays light: the headings' blue is for the page's own grounds */
+    color: var(--color-on-scrim);
     max-width: 18ch;
     margin: 0;
     font-size: clamp(1.75rem, 1rem + 3vw, 2.5rem);
     text-wrap: balance;
-  }
-
-  .hero__slogan {
-    margin: 0 0 var(--space-3);
-    max-width: 52ch;
-    font-family: var(--font-script);
-    font-size: 1.5rem;
-    line-height: 1.3;
   }
 
   /*
@@ -104,10 +98,6 @@ const t = getMessages(locale);
       max-width: none;
       font-size: 1.5rem;
     }
-
-    :global(html:lang(en)) .hero__slogan {
-      font-size: 1.25rem;
-    }
   }
 
   @media (min-width: 48rem) {
@@ -118,7 +108,7 @@ const t = getMessages(locale);
 
   /*
    * A phone: the photo is a block of its own, 60% of the screen high (never under 20rem, never over 34rem), the plate with the
-   * two lines is laid over its bottom edge, and the request card follows under it and rises 1.5rem over the edge. The plate is
+   * headline is laid over its bottom edge, and the request card follows under it and rises 1.5rem over the edge. The plate is
    * the same colour and strength as before, so the text on it keeps its contrast (A1).
    */
   @media (max-width: 47.99rem) {

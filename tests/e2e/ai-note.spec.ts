@@ -1,21 +1,11 @@
-// Photos made or edited with AI (the user, 2026-11-29): nothing is drawn on a photo and its words do not mention AI; one
-// short line says that some photos were made or edited with AI and may differ from reality. It is under the gallery of an
-// apartment that has such a photo, and once at the bottom of the home page.
+// Photos made or edited with AI (the user, 2026-11-29): nothing is drawn on a photo and its words do not mention AI. The
+// line that said some photos were made or edited with AI was removed in both languages (the user, 2026-12-01, told what
+// that leaves unsaid; docs/compliance.md, C3 and H1). Which photos are such stays recorded (`ai: true`, photos.md).
 import { expect, test, type Page } from '@playwright/test';
 
 const PAGES = [
-  {
-    label: 'Hebrew',
-    base: '/cabins',
-    home: '/',
-    note: 'חלק מהתמונות נוצרו או נערכו בבינה מלאכותית, וייתכנו הבדלים מהמציאות.',
-  },
-  {
-    label: 'English',
-    base: '/en/cabins',
-    home: '/en/',
-    note: 'Some photos were created or edited with artificial intelligence and may differ from reality.',
-  },
+  { label: 'Hebrew', base: '/cabins', home: '/' },
+  { label: 'English', base: '/en/cabins', home: '/en/' },
 ];
 
 /** The elements of the page that draw "AI" over themselves with a pseudo-element. */
@@ -37,18 +27,14 @@ const wordsAboutAi = (page: Page) =>
     ].filter((text) => /\bAI\b|בינה מלאכותית/.test(text)),
   );
 
-for (const { label, base, home, note } of PAGES) {
+for (const { label, base, home } of PAGES) {
   test.describe(`photos made with AI, ${label}`, () => {
-    for (const id of ['artist-estate', 'tarpat-18', 'villa-bechaf-hei']) {
-      test(`${id}: nothing is drawn on a photo, and one line under the gallery says it`, async ({ page }) => {
-        await page.goto(`${base}/${id}/`);
+    for (const path of ['artist-estate', 'tarpat-18', 'maayan-a']) {
+      test(`${path}: no line about them, nothing drawn on a photo and no word in a description`, async ({ page }) => {
+        await page.goto(`${base}/${path}/`);
         expect(await drawnMarks(page)).toEqual([]);
         expect(await wordsAboutAi(page)).toEqual([]);
-        const line = page.locator('.ai-note');
-        await expect(line).toHaveCount(1);
-        await expect(line).toHaveText(note);
-        await expect(line).toBeVisible();
-        expect(await page.locator('.gallery + .ai-note').count()).toBe(1);
+        await expect(page.locator('main')).not.toContainText(/בינה מלאכותית|artificial intelligence/i);
       });
     }
 
@@ -60,31 +46,11 @@ for (const { label, base, home, note } of PAGES) {
       await expect(page.locator('[data-gallery-caption]')).not.toContainText('AI');
     });
 
-    test('the home page says it once, after everything else, and marks no photo', async ({ page }) => {
+    test('the home page carries no line about them', async ({ page }) => {
       await page.goto(home);
       expect(await drawnMarks(page)).toEqual([]);
       expect(await wordsAboutAi(page)).toEqual([]);
-      const line = page.locator('.ai-note');
-      await expect(line).toHaveCount(1);
-      await expect(line).toHaveText(note);
-      await expect(line).toBeVisible();
-      const endsThePage = await line.evaluate((element) => {
-        const main = element.closest('main');
-        return !element.nextElementSibling && main?.lastElementChild?.contains(element) === true;
-      });
-      expect(endsThePage).toBe(true);
+      await expect(page.locator('main')).not.toContainText(/בינה מלאכותית|artificial intelligence/i);
     });
-
-    for (const id of ['maayan-a', 'maayan-b']) {
-      test(`${id}: with no AI photo of its own, the line is under the other apartments' photos`, async ({ page }) => {
-        await page.goto(`${base}/${id}/`);
-        const line = page.locator('.ai-note');
-        await expect(line).toHaveCount(1);
-        await expect(line).toHaveText(note);
-        await expect(line).toBeVisible();
-        await expect(page.locator('.cabin__more .ai-note')).toHaveCount(1);
-        await expect(page.locator('.gallery + .ai-note')).toHaveCount(0);
-      });
-    }
   });
 }

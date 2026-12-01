@@ -1,103 +1,69 @@
 ---
-/** Business details and the legal links, on every page (L1-L3, H4, A6, L11), in the page's language. */
-import { getCollection } from 'astro:content';
-import Icon from '@components/ui/Icon.astro';
-import { SITE } from '@config/site';
-import { telLink } from '@domain/booking/tel-link';
-import { getMessages } from '@i18n/get-messages';
+/**
+ * The footer of every page, the same everywhere (the user, 2026-12-01), in three columns (the arrangement follows an
+ * example, only the arrangement, C6): the ways to reach the business, the links, and a short WhatsApp form. It is where
+ * "contact" in the menu leads. The logo in it was removed by the user.
+ */
+import LeadForm from '@components/contact/LeadForm.astro';
 import type { Locale } from '@i18n/locales';
-import { localizedPath } from '@i18n/paths';
+import FooterLinks from './FooterLinks.astro';
+import FooterWays from './FooterWays.astro';
+import SiteCredit from './SiteCredit.astro';
 
 interface Props {
   locale: Locale;
-  /** The page's own address without a language; the policy that matches it is marked as the current one. */
+  /** The page's own address without a language. */
   path: string;
 }
 
 const { locale, path } = Astro.props;
-const t = getMessages(locale);
-const legalPages = (await getCollection('legal'))
-  .filter((page) => page.id.startsWith(`${locale}/`))
-  .sort((a, b) => a.data.order - b.data.order);
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="contact">
   <div class="container site-footer__inner">
-    <section aria-labelledby="footer-business">
-      <h2 id="footer-business" class="site-footer__title">
-        {t.brand.name}
-      </h2>
-      <p>
-        {t.business.legalName}, {t.business.businessNumber}
-        <br />
-        {t.business.address}
-      </p>
-      <p>
-        {SITE.phones.map((phone) => (
-          <>
-            <Icon name="phone" />
-            <span class="visually-hidden">{t.common.phone}: </span>
-            <a href={telLink(phone.display) ?? undefined}>
-              <bdi>{phone.display}</bdi>
-            </a>
-            <br />
-          </>
-        ))}
-        <Icon name="mail" />
-        <span class="visually-hidden">{t.common.email}: </span>
-        <a href={`mailto:${SITE.email}`}>
-          <bdi dir="ltr">{SITE.email}</bdi>
-        </a>
-      </p>
-    </section>
-    <nav aria-labelledby="footer-legal">
-      <h2 id="footer-legal" class="site-footer__title">
-        {t.footer.legalHeading}
-      </h2>
-      <ul role="list">
-        {legalPages.map((page) => (
-          <li>
-            <a
-              href={localizedPath(`/${page.id.split('/')[1]}`, locale)}
-              aria-current={path === `/${page.id.split('/')[1]}` ? 'page' : undefined}
-            >
-              {page.data.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <FooterWays locale={locale} />
+    <FooterLinks locale={locale} path={path} />
+    <LeadForm locale={locale} variant="footer" />
   </div>
+  <SiteCredit locale={locale} />
 </footer>
 
 <style>
   .site-footer {
     margin-top: var(--space-12);
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border);
+    background: var(--color-blue);
+    color: var(--color-on-blue);
+    border-top: 4px solid var(--color-accent);
     font-size: var(--text-sm);
+  }
+
+  /* on the blue: white words, light gold links and icons, and the form's mistakes in a colour that reads there (A1) */
+  .site-footer :global(:is(h2, .field > label, .lead__notice, .lead__status)) {
+    color: var(--color-on-blue);
+  }
+
+  .site-footer__inner :global(:is(a:not(.button), .site-footer__ways .icon)) {
+    color: var(--color-on-blue-link);
+  }
+
+  .site-footer :global(.lead__error) {
+    color: var(--color-on-blue-error);
+  }
+
+  .site-footer :global(.lead__field > input[aria-invalid='true']) {
+    border-color: var(--color-on-blue-error);
   }
 
   .site-footer__inner {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     gap: var(--space-8);
-    /* room under the last line for the back-to-top button, so it never covers a link (2.4.11) */
-    padding-block: var(--space-8) calc(var(--space-8) + 3.5rem);
+    padding-block: var(--space-8);
   }
 
-  .site-footer__title {
-    font-size: var(--text-base);
-  }
-
-  .site-footer li a {
-    display: inline-block;
-    padding-block: var(--space-2);
-  }
-
-  /* the current policy: bold with a gold bar, so it is not told apart by colour alone */
-  .site-footer li a[aria-current='page'] {
-    font-weight: 700;
-    border-block-end: 3px solid var(--color-accent);
+  @media (min-width: 64rem) {
+    .site-footer__inner {
+      grid-template-columns: 1fr 1.3fr 1.2fr;
+      align-items: start;
+    }
   }
 </style>

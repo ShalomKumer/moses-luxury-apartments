@@ -2,7 +2,6 @@
 title: "אודות"
 description: "ברוכים הבאים לדירות מוזס – חוויית אירוח יוקרתית בלב צפת העתיקה."
 order: 1
-contact: true
 ---
 
 דירות מוזס | Moses Luxury Apartments

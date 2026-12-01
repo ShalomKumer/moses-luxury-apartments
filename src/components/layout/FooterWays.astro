@@ -1,0 +1,74 @@
+---
+/** The footer's first column: the ways to reach the business: the phone, WhatsApp and the email. */
+import Icon from '@components/ui/Icon.astro';
+import { SITE, WHATSAPP_PHONE } from '@config/site';
+import { toInternationalDigits } from '@domain/booking/phone-number';
+import { telLink } from '@domain/booking/tel-link';
+import { whatsappLink } from '@domain/booking/whatsapp-link';
+import { fillTemplate } from '@domain/text/fill-template';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+const phoneDigits = toInternationalDigits(WHATSAPP_PHONE);
+---
+
+<section class="footer-ways" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="site-footer__title">
+    {t.contact.heading}
+  </h2>
+  <ul role="list" class="site-footer__ways">
+    {SITE.phones.map((phone) => (
+      <li>
+        <Icon name="phone" />
+        <span class="visually-hidden">{t.common.phone}: </span>
+        <a href={telLink(phone.display) ?? undefined}>
+          <bdi>{phone.display}</bdi>
+        </a>
+      </li>
+    ))}
+    {phoneDigits && (
+      <li>
+        <Icon name="whatsapp" />
+        <a
+          href={whatsappLink(phoneDigits, fillTemplate(t.contact.whatsappMessage, { name: t.brand.name }))}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.contact.whatsapp}
+          <span class="visually-hidden"> {t.contact.newTabHint}</span>
+        </a>
+      </li>
+    )}
+    <li>
+      <Icon name="mail" />
+      <span class="visually-hidden">{t.common.email}: </span>
+      <a href={`mailto:${SITE.email}`}>
+        <bdi dir="ltr">{SITE.email}</bdi>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .site-footer__title {
+    font-size: var(--text-base);
+    margin-block-end: var(--space-2);
+  }
+
+  .site-footer__ways li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .site-footer__ways a {
+    display: inline-block;
+    padding-block: var(--space-2);
+  }
+</style>

@@ -10,15 +10,8 @@ export const he = {
     name: 'דירת מוזס',
     /** The logo's own line (the owner's words). */
     tagline: 'דירות יוקרה בלב העיר העתיקה צפת',
-    /** The logo's own line (the owner's words). */
-    slogan: 'חוויה של יוקרה, שלווה ונוף עוצר נשימה',
     description: 'דירת מוזס: דירות יוקרה בלב העיר העתיקה צפת. תמונות ופרטים, והזמנה ישירה בוואטסאפ או במייל.',
     logoAlt: 'דירת מוזס, Moses Luxury Apartments',
-  },
-  business: {
-    legalName: '[למילוי: השם הרשום של העסק]',
-    businessNumber: '[למילוי: מספר עוסק או ח.פ.]',
-    address: '[למילוי: כתובת המתחם]',
   },
   common: {
     skipToMain: 'דילוג לתוכן הראשי',
@@ -67,6 +60,12 @@ export const he = {
         clear: 'הסרת התאריכים',
         done: 'סגירה',
       },
+      stayPrice: {
+        line: '{nights} – {total}',
+        inPanel: '{total} · מחיר משוער',
+        estimate: '* מחיר משוער',
+        chooseUnit: 'בחרו דירה כדי לראות מחיר',
+      },
       couples: 'זוגות',
       couplesLess: 'פחות זוגות',
       couplesMore: 'עוד זוג',
@@ -90,7 +89,7 @@ export const he = {
       goal: 'המטרה שלנו פשוטה: שתגיעו כאורחים, תרגישו בבית, ותעזבו עם זיכרונות יפים ורצון לחזור שוב.',
       more: 'עוד עלינו',
     },
-    cabinsHeading: 'הדירות',
+    cabinsHeading: ' הדירות שלנו',
     moreApartments: {
       one: 'הצגת דירה נוספת',
       many: 'הצגת עוד {count} דירות',
@@ -99,13 +98,10 @@ export const he = {
     points: {
       place: {
         title: 'בלב העיר העתיקה צפת',
-        body: 'הדירות נמצאות בעיר העתיקה של צפת, כפי שכתוב בלוגו של הבעלים.',
       },
       direct: {
         title: 'הזמנה ישירה',
-        body: 'שולחים בקשה בוואטסאפ או במייל, וההזמנה נקבעת לאחר אישור שלנו.',
       },
-      // the user's own words (2026-11-30), without the "third point" label they asked to drop; a title with no text under it
       third: {
         title: 'צפת, רוח, אוויר, אווירה, נוף.',
       },
@@ -114,14 +110,12 @@ export const he = {
   price: {
     label: 'מחיר',
     perNight: '{price} ללילה',
-    short: 'לא כולל יולי–אוגוסט ותאריכים מיוחדים',
-    note: 'המחירים אינם חלים ביולי–אוגוסט ובתאריכים מיוחדים נוספים; המחיר לתאריכים אלה נמסר בפנייה.',
+    note: 'המחירים אינם חלים ביולי–אוגוסט ובתאריכים מיוחדים נוספים. המחיר לתאריכים אלה נמסר בפנייה.',
     terms: 'עוד על המחירים בתנאי השימוש',
     /** The id of the terms page's section on prices, made from its heading. */
     termsAnchor: 'מחירים',
   },
   cabin: {
-    guestsUpTo: 'עד {count} אורחים',
     details: 'לפרטים והזמנה',
     about: 'על הדירה',
     more: 'דירות נוספות',
@@ -129,16 +123,17 @@ export const he = {
   },
   facts: {
     heading: 'פרטי הדירה',
-    guests: 'אורחים',
-    upTo: 'עד {count}',
-    bedrooms: 'חדרי שינה',
-    bathrooms: 'חדרי רחצה',
-    checkIn: 'כניסה',
-    from: 'מהשעה {time}',
-    checkOut: 'יציאה',
-    until: 'עד השעה {time}',
+    capacityLabel: 'אורחים וחדרים',
+    capacity: {
+      guests: { one: 'עד אורח אחד', many: 'עד {count} אורחים' },
+      bedrooms: { one: 'חדר שינה אחד', many: '{count} חדרי שינה' },
+      bathrooms: { one: 'חדר רחצה אחד', many: '{count} חדרי רחצה' },
+    },
+    checkIn: 'כניסה מהשעה {time}',
+    checkOut: 'יציאה עד השעה {time}',
     featuresHeading: 'מה יש בדירה',
     addressHeading: 'כתובת',
+    navigateWith: 'ניווט עם',
     highlightsLabel: 'מה מיוחד בדירה',
     highlights: {
       plain: {
@@ -170,7 +165,6 @@ export const he = {
     close: 'סגירה',
     all: 'כל התמונות',
     position: '{n} מתוך {total}',
-    aiNote: 'חלק מהתמונות נוצרו או נערכו בבינה מלאכותית, וייתכנו הבדלים מהמציאות.',
   },
   booking: {
     whatsapp: 'שליחת בקשה בוואטסאפ',
@@ -202,7 +196,38 @@ export const he = {
     whatsappFloat: 'שליחת הודעה בוואטסאפ',
     whatsappMessage: 'שלום, יש לי שאלה על {name}.',
   },
+  leadForm: {
+    footerHeading: 'כתבו לנו',
+    ownersHeading: 'השאירו פרטים',
+    fields: {
+      name: 'שם',
+      firstName: 'שם פרטי',
+      lastName: 'שם משפחה',
+      phone: 'טלפון',
+      email: 'מייל',
+    },
+    optional: '(לא חובה)',
+    send: 'שליחה בוואטסאפ',
+    ownersSend: 'שלח הודעה',
+    notice: 'בלחיצה על הכפתור הפרטים עוברים לוואטסאפ, ואלינו הם מגיעים רק אחרי שלוחצים שם על שליחה. האתר לא שומר אותם.',
+    privacy: 'מדיניות הפרטיות',
+    opened: 'וואטסאפ אמור להיפתח עם ההודעה. לחצו שם על שליחה.',
+    retry: 'וואטסאפ לא נפתח? לחצו כאן',
+    errors: {
+      required: 'צריך למלא את השדה "{field}".',
+      email: 'כתובת המייל לא נכתבה נכון.',
+    },
+    fallback: 'שליחת הודעה בוואטסאפ',
+    footerOpening: 'שלום, פנייה מהאתר:',
+    ownersOpening: 'שלום, אשמח להערכת פוטנציאל לנכס שלי (ניהול נכסים):',
+  },
+  credit: {
+    label: 'עיצוב ובנייה:',
+    name: 'שלום קומער',
+  },
   footer: {
+    pagesHeading: 'באתר',
+    navLabel: 'קישורי האתר',
     legalHeading: 'מידע ומדיניות',
   },
   legal: {

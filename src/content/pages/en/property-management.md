@@ -1,34 +1,20 @@
 ---
-title: "Property Management"
-description: "Your Property. Our Expertise. Shared Success."
+title: "Vacation Rental Management in Safed, to a Different Standard"
+description: "Do you have an apartment, a suite or a villa in Safed (Tzfat)? Let us manage it, and enjoy the income without the headache."
 order: 3
-contact: true
+ownersForm: true
+closing: "Moses Luxury Apartments | More than property management. A partnership for success."
 ---
 
-## Professional Vacation Rental Management in Safed – A Higher Standard
+At Moses Luxury Apartments we have nearly 13 years of experience in luxury hospitality in Safed. We know the local tourism market, and we know how to bring it guests from Israel and abroad.
 
-A great property is an opportunity. Professional management is what turns that opportunity into success.
+We take care of the whole operation:
 
-Do you own an apartment, luxury suite, or vacation villa in Safed (Tzfat)?
+- Professional branding and marketing that reach the right audiences
+- Smart pricing and booking management
+- High-standard hosting and guest welcome
+- Cleaning and ongoing maintenance that protect the value of the property
 
-Let your property work for you, while we take care of everything else.
+We treat every property as a business of its own, with its own strategy and pricing. The goal is to increase the income from the property and keep it in good condition over the years, not just to fill nights.
 
-At Moses Luxury Apartments, we bring nearly 13 years of experience in luxury hospitality, extensive knowledge of the local vacation rental market, an established network of guests from Israel and around the world, and proven expertise in managing vacation properties.
-
-We provide a complete, hands-on property management service – from professional branding and marketing, targeted exposure, strategic pricing, and reservation management to exceptional guest hospitality, customer service, housekeeping, and ongoing property maintenance.
-
-Our approach combines smart business strategy with genuine personal responsibility.
-
-We treat every property as a business of its own, with unique potential that deserves a tailored strategy, careful management, and consistent attention to detail.
-
-Our goal is not simply to fill nights, but to maximize your property's earning potential, protect its long-term value, and build sustainable success.
-
-And you? You enjoy the benefits of rental income without the stress and responsibilities of day-to-day management.
-
-Moses Luxury Apartments
-
-More Than Property Management. A Partnership for Success.
-
-Own a property in Safed?
-
-Let's connect, explore its potential, and discover how we can make your investment work harder for you.
+## Want to know how much your property could earn?

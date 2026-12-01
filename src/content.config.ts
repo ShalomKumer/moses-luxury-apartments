@@ -15,7 +15,7 @@ const photo = z.strictObject({
   alt: text,
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  /** Made or edited with AI: a page that shows such a photo carries the one line about it (`AiNote`; C3, H1). */
+  /** Made or edited with AI: kept as a record (C3, H1; photos.md). No page says so since 2026-12-01 (the user). */
   ai: z.literal(true).optional(),
   /**
    * Where a photographer's watermark sits, when it is near an edge: a frame that cuts the photo to its own shape keeps that
@@ -87,7 +87,7 @@ const legal = defineCollection({
     order: z.number().int(),
     /** While present the page is a draft: the words of the notice shown at its top (removed when the text is final). */
     draft: z.string().min(1).optional(),
-    /** True on the accessibility statement: the coordinator's card is shown at its end (A6). */
+    /** Shows the coordinator's card at the page's end (A6). No page sets it until the coordinator's details arrive. */
     coordinator: z.boolean().optional(),
   }),
 });
@@ -102,8 +102,10 @@ const pages = defineCollection({
     title: z.string().min(1),
     description: z.string().min(1).max(200),
     order: z.number().int(),
-    /** True on a page that offers something: the ways to reach the owner are shown at its end. */
-    contact: z.boolean().optional(),
+    /** True on the page for property owners: their block of details ends it. */
+    ownersForm: z.boolean().optional(),
+    /** The page's closing line, written after everything else on it (after the owners' block). */
+    closing: z.string().min(1).optional(),
   }),
 });
 

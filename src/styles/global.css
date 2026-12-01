@@ -36,6 +36,7 @@ a:hover {
 h1,
 h2,
 h3 {
+  color: var(--color-blue);
   font-family: var(--font-heading);
   line-height: 1.25;
   margin-block: 0 var(--space-4);
@@ -143,16 +144,37 @@ ul[role='list'] {
   font: inherit;
 }
 
+/* an apartment's facts as words with icons: what it holds, and its badges (one look for both; the user, 2026-12-01) */
+.fact-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.fact-line li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+/* the icon is decoration beside the word: no button's spacing, and the site's bronze */
+.fact-line li .icon {
+  flex: none;
+  margin-inline-end: 0;
+  color: var(--color-link);
+}
+
 .button--secondary {
   background: var(--color-surface);
-  color: var(--color-text);
-  border-color: var(--color-text);
+  color: var(--color-blue);
+  border-color: var(--color-blue);
 }
 
 .button--secondary:hover {
   background: var(--color-bg);
-  color: var(--color-text);
-  border-color: var(--color-text);
+  color: var(--color-blue);
+  border-color: var(--color-blue);
 }
 
 .section {

@@ -1,0 +1,181 @@
+---
+/**
+ * A contact form that only writes a WhatsApp message: the footer's short one, or the property owners' block. Nothing is
+ * sent to the site and nothing is kept (L3, L5; the user approved this exception to "no form", 2026-12-01).
+ *
+ * The form is shown only once its script runs, and `method="dialog"` outside a dialog sends nothing: so no typed detail
+ * can ever reach the site's address. Without the script there is a plain WhatsApp link in its place.
+ */
+import LeadField from '@components/contact/LeadField.astro';
+import { WHATSAPP_PHONE } from '@config/site';
+import { toInternationalDigits } from '@domain/booking/phone-number';
+import { whatsappLink } from '@domain/booking/whatsapp-link';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+import { localizedPath } from '@i18n/paths';
+
+interface Props {
+  locale: Locale;
+  variant: 'footer' | 'owners';
+}
+
+const { locale, variant } = Astro.props;
+const messages = getMessages(locale);
+const t = messages.leadForm;
+const idPrefix = `lead-${variant}`;
+const owners = variant === 'owners';
+const fields = owners
+  ? ([
+      { name: 'firstName', type: 'text', required: true, autocomplete: 'given-name' },
+      { name: 'lastName', type: 'text', required: true, autocomplete: 'family-name' },
+      { name: 'phone', type: 'tel', required: true, autocomplete: 'tel' },
+      { name: 'email', type: 'email', required: false, autocomplete: 'email' },
+    ] as const)
+  : ([
+      { name: 'name', type: 'text', required: true, autocomplete: 'name' },
+      { name: 'phone', type: 'tel', required: true, autocomplete: 'tel' },
+    ] as const);
+const opening = owners ? t.ownersOpening : t.footerOpening;
+const digits = toInternationalDigits(WHATSAPP_PHONE) ?? '';
+---
+
+<div
+  class:list={['lead', `lead--${variant}`]}
+  data-lead-form
+  data-phone-digits={digits}
+  data-opening={opening}
+  data-errors={JSON.stringify(t.errors)}
+  data-opened={t.opened}
+>
+  <h2 class="lead__title" id={`${idPrefix}-title`}>
+    {owners ? t.ownersHeading : t.footerHeading}
+  </h2>
+  <a class="button lead__plain" href={whatsappLink(digits, opening)} target="_blank" rel="noopener noreferrer">
+    {t.fallback}
+    <span class="visually-hidden"> {messages.contact.newTabHint}</span>
+  </a>
+  <form method="dialog" novalidate aria-labelledby={`${idPrefix}-title`}>
+    <div class="lead__fields">
+      {fields.map((field) => (
+        <LeadField
+          idPrefix={idPrefix}
+          name={field.name}
+          type={field.type}
+          required={field.required}
+          autocomplete={field.autocomplete}
+          label={t.fields[field.name]}
+          optional={t.optional}
+        />
+      ))}
+      <button type="submit" class="button lead__send">
+        {owners ? t.ownersSend : t.send}
+        <span class="visually-hidden"> {messages.contact.newTabHint}</span>
+      </button>
+    </div>
+    <p class="lead__notice">
+      {t.notice} <a href={localizedPath('/privacy', locale)}>{t.privacy}</a>
+    </p>
+    <p class="lead__status" role="status">
+      <span data-lead-status></span>{' '}
+      <a href={whatsappLink(digits, opening)} data-lead-retry target="_blank" rel="noopener noreferrer" hidden>
+        {t.retry}
+      </a>
+    </p>
+  </form>
+</div>
+
+<script>
+  import { initLeadForm } from './lead-form';
+
+  document.querySelectorAll<HTMLElement>('[data-lead-form]').forEach(initLeadForm);
+</script>
+
+<style>
+  .lead {
+    container-type: inline-size;
+  }
+
+  .lead:not([data-enhanced]) form,
+  .lead[data-enhanced] .lead__plain {
+    display: none;
+  }
+
+  .lead__fields {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .lead__send {
+    justify-self: start;
+  }
+
+  .lead__notice,
+  .lead__status {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+  }
+
+  .lead__notice {
+    color: var(--color-text-muted);
+  }
+
+  .lead__status:has([data-lead-status]:empty) {
+    margin: 0;
+  }
+
+  .lead--footer .lead__title {
+    font-size: var(--text-base);
+  }
+
+  /* the footer's short form (the user, 2026-12-01): the name and the phone in one row, on every width */
+  .lead--footer .lead__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .lead--footer .lead__send {
+    grid-column: 1 / -1;
+  }
+
+  /* the owners' block, as a bar: the four fields and the button in one row when there is room */
+  .lead--owners {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-block-start: 4px solid var(--color-accent);
+    border-radius: var(--radius);
+  }
+
+  @container (min-width: 34rem) {
+    .lead--owners .lead__fields {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .lead--owners .lead__send {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (min-width: 56rem) {
+    /* label, field and error are three shared rows, so an error under one field moves no other field and not the button */
+    .lead--owners .lead__fields {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      grid-template-rows: auto auto auto;
+      row-gap: var(--space-1);
+    }
+
+    .lead--owners .lead__fields > :global(.lead__field) {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      align-content: start;
+    }
+
+    /* the last column is named: an item with only its row set is placed first, before the fields */
+    .lead--owners .lead__send {
+      grid-column: 5;
+      grid-row: 2;
+      align-self: stretch;
+    }
+  }
+</style>

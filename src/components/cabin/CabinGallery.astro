@@ -12,7 +12,6 @@
  * (`gallery-controller.ts`). Every label is in the page's language.
  */
 import type { PagePhoto } from '@components/cabin/cabin-photo';
-import AiNote from '@components/ui/AiNote.astro';
 import Icon from '@components/ui/Icon.astro';
 import { galleryShape } from '@domain/gallery/gallery-shape';
 import { fillTemplate } from '@domain/text/fill-template';
@@ -110,7 +109,6 @@ const shape = galleryShape(photos.length);
     </button>
   </dialog>
 </section>
-{photos.some((photo) => photo.ai) && <AiNote locale={locale} />}
 
 <script>
   import { initGallery } from './gallery-controller';
@@ -254,23 +252,24 @@ const shape = galleryShape(photos.length);
   }
 
   /*
-   * The viewer is one frame of a fixed size, so nothing in it moves from photo to photo: a wide window on a desktop, a window
-   * of about 70% of the screen high on a phone, with the page showing round it. It is a grid only while open (a closed dialog stays hidden). Inside, the photo fits a dark stage
-   * (object-fit: contain), so a tall photo and a wide one take the same room; the arrows sit at the sides of the stage, the
-   * close button in the corner, and under the stage is one line with the counter.
+   * The viewer is the whole window and has no body of its own (the user, 2026-12-01): the photo floats in the middle of the
+   * page, which shows through a dimming of 86% (15% darker than the 75% before). Its room is of a fixed size, so nothing
+   * moves from photo to photo: the photo fits inside it (object-fit: contain), a tall one and a wide one alike. On a wide
+   * screen the arrows stand beside that room; the close button is in the corner and the counter under the photo. A grid only
+   * while open (a closed dialog stays hidden).
    */
   .gallery__dialog {
     box-sizing: border-box;
-    width: min(94vw, 64rem);
+    /* 100%, not 100vw: the second counts a scrollbar and would push the viewer off centre */
+    width: 100%;
     max-width: none;
-    height: min(90vh, 46rem);
+    height: 100vh;
     max-height: none;
-    margin: auto;
-    padding: 3.5rem var(--space-4) var(--space-4);
+    margin: 0;
+    padding: 4rem var(--space-2) var(--space-4);
     border: none;
-    border-radius: calc(var(--radius) * 2);
-    background: var(--color-surface);
-    color: var(--color-text);
+    background: transparent;
+    color: var(--color-on-scrim);
     overflow: hidden;
   }
 
@@ -279,27 +278,12 @@ const shape = galleryShape(photos.length);
   }
 
   .gallery__dialog::backdrop {
-    background: rgb(0 0 0 / 0.75);
+    background: rgb(0 0 0 / 0.86);
   }
 
   @supports (height: 100dvh) {
     .gallery__dialog {
-      height: min(90dvh, 46rem);
-    }
-  }
-
-  /* a phone: a window of about 70% of the screen high (not lower than 22 rem where the screen allows), the page dimmed round it */
-  @media (max-width: 47.99rem) {
-    .gallery__dialog {
-      width: 92vw;
-      height: max(70vh, min(22rem, 90vh));
-      padding-inline: var(--space-2);
-    }
-
-    @supports (height: 100dvh) {
-      .gallery__dialog {
-        height: max(70dvh, min(22rem, 90dvh));
-      }
+      height: 100dvh;
     }
   }
 
@@ -314,9 +298,7 @@ const shape = galleryShape(photos.length);
   .gallery__stage {
     position: relative;
     min-height: 0;
-    overflow: hidden;
-    background: var(--color-scrim);
-    border-radius: var(--radius);
+    /* a see-through room: the arrows may stand outside it, beside the photo */
     /* a finger's sideways movement is a swipe; the page behind is inert while the viewer is open */
     touch-action: pan-y;
   }
@@ -338,6 +320,8 @@ const shape = galleryShape(photos.length);
 
   .gallery__counter {
     padding: var(--space-1) var(--space-4);
+    /* solid: it stands on a see-through window, and its words must not depend on what is behind (A1) */
+    background: var(--color-scrim);
     border: 1px solid var(--color-border);
     border-radius: 999px;
     font-size: var(--text-sm);
@@ -353,22 +337,31 @@ const shape = galleryShape(photos.length);
     width: var(--target-size);
     height: var(--target-size);
     padding: 0;
-    background: var(--color-surface);
-    border: 2px solid var(--color-text);
+    background: transparent;
+    /* no frame to the eyes (the user, 2026-12-01); a forced-colours mode still paints a transparent edge */
+    border: 2px solid transparent;
     border-radius: 50%;
-    color: var(--color-text);
+    color: var(--color-on-scrim);
     cursor: pointer;
   }
 
-  .gallery__arrow:hover,
-  .gallery__close:hover {
-    background: var(--color-bg);
-  }
-
+  /* No disc behind the arrows or the cross (the user, 2026-12-01). They stand on the dimmed page or, on a phone, on the
+     photo, so each is light and a dark halo holds it apart from a light photo (1.4.11); the focus ring brings its own two
+     colours. */
   .gallery__arrow {
     position: absolute;
     inset-block-start: 50%;
     transform: translateY(-50%);
+  }
+
+  .gallery__arrow:hover,
+  .gallery__close:hover {
+    background: color-mix(in srgb, var(--color-scrim) 55%, transparent);
+  }
+
+  .gallery__arrow :global(.icon),
+  .gallery__close :global(.icon) {
+    filter: drop-shadow(0 0 2px var(--color-scrim)) drop-shadow(0 0 3px var(--color-scrim));
   }
 
   /* the previous arrow is at the start of the line, the next one at its end, whichever way the page reads */
@@ -391,6 +384,21 @@ const shape = galleryShape(photos.length);
     width: 1.5rem;
     height: 1.5rem;
     margin-inline-end: 0;
+  }
+
+  /* a wide screen: the photo's room leaves a column at each side, where the arrows stand */
+  @media (min-width: 48rem) {
+    .gallery__figure {
+      margin-inline: 4.5rem;
+    }
+
+    .gallery__arrow--previous {
+      inset-inline-start: -3.75rem;
+    }
+
+    .gallery__arrow--next {
+      inset-inline-end: -3.75rem;
+    }
   }
 
   /* in a right-to-left page the arrows point the other way: previous goes towards the right */

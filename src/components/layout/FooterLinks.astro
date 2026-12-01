@@ -1,0 +1,77 @@
+---
+/**
+ * The footer's second column: the site's pages and the legal pages (L1-L3, H4, A6). The page shown is marked as the
+ * current one.
+ */
+import { getCollection } from 'astro:content';
+import { NAV_ITEMS } from '@config/nav';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+import { localizedPath } from '@i18n/paths';
+
+interface Props {
+  locale: Locale;
+  /** The page's own address without a language; the link that matches it is marked as the current one. */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const t = getMessages(locale);
+// the menu's own links in its order, without "contact": that one leads to this footer
+const sitePages = NAV_ITEMS.filter((item) => item.key !== 'contact').map((item) => ({
+  path: item.path as string,
+  title: t.nav[item.key],
+}));
+const legalPages = (await getCollection('legal'))
+  .filter((page) => page.id.startsWith(`${locale}/`))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((page) => ({ path: `/${page.id.split('/')[1]}`, title: page.data.title }));
+const lists = [
+  { id: 'footer-pages', heading: t.footer.pagesHeading, pages: sitePages },
+  { id: 'footer-legal', heading: t.footer.legalHeading, pages: legalPages },
+];
+---
+
+<nav class="footer-links" aria-label={t.footer.navLabel}>
+  {lists.map((list) => (
+    <div>
+      <h2 id={list.id} class="site-footer__title">
+        {list.heading}
+      </h2>
+      <ul role="list" aria-labelledby={list.id}>
+        {list.pages.map((page) => (
+          <li>
+            <a href={localizedPath(page.path, locale)} aria-current={path === page.path ? 'page' : undefined}>
+              {page.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>
+
+<style>
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .site-footer__title {
+    font-size: var(--text-base);
+    margin-block-end: var(--space-2);
+  }
+
+  .footer-links li a {
+    display: inline-block;
+    padding-block: var(--space-2);
+  }
+
+  /* the current page: bold with a gold bar, so it is not told apart by colour alone */
+  .footer-links li a[aria-current='page'] {
+    font-weight: 700;
+    border-block-end: 3px solid var(--color-accent);
+  }
+</style>

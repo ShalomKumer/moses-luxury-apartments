@@ -203,7 +203,7 @@ for (const { base, label, position, home, all, hide } of PAGES) {
       const box = await band.boundingBox();
       const view = page.viewportSize();
       expect(box?.width).toBe(view?.width);
-      // the details and the request come first, then the band, then the contact section
+      // the details and the request come first, then the band, then the footer
       const order = await page.evaluate(() => {
         const y = (selector: string) => document.querySelector(selector)?.getBoundingClientRect().top ?? -1;
         return [y('.cabin__columns'), y('.cabin__more'), y('#contact')];
