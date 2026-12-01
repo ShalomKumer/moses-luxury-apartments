@@ -10,10 +10,12 @@ export interface PagePhoto {
   small: string;
   full: string;
   alt: string;
-  /** Made or edited with AI: the page that shows it carries the line about it (`AiNote`). */
+  /** Made or edited with AI: a record only; no page says so since 2026-12-01 (the user). */
   ai: boolean;
   width: number;
   height: number;
+  /** The side a cropping frame must keep, for a photo with a watermark there (global.css reads `data-keep`). */
+  keep?: 'bottom' | 'bottom-left' | 'left';
 }
 
 /** Turns a photo of the cabin content into what a page needs, in one language. */
@@ -24,5 +26,6 @@ export function toPagePhoto(photo: CollectionEntry<'cabins'>['data']['photos'][n
     ai: photo.ai === true,
     width: photo.width,
     height: photo.height,
+    keep: photo.keep,
   };
 }

@@ -19,6 +19,12 @@ description:
     Perfect for families and groups of up to 14 guests, this exceptional property offers everything you need for a memorable Shabbos, family gathering, or relaxing vacation.
 
     Avira D'Rashbi – where the magical atmosphere of Tzfat, the breathtaking beauty of Mount Meron, and luxurious comfort come together for an unforgettable stay.
+address:
+  he: רחוב ירושלים 38, צפת
+  en: 38 Jerusalem Street, Tzfat
+pricePerNight:
+  ils: 2500
+  usd: 800
 maxGuests: 14
 bedrooms: 6
 bathrooms: 4
@@ -49,6 +55,13 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
+  - src: /photos/avira-drashbi/photo-03-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: "הנוף: גגות, חורש והרים תחת שמיים כחולים"
+      en: "The view: rooftops, woodland and mountains under a blue sky"
+    width: 1280
+    height: 853
   - src: /photos/avira-drashbi/photo-20-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -69,13 +82,6 @@ photos:
     alt:
       he: מנגל גז במרפסת
       en: A gas grill on the balcony
-    width: 1280
-    height: 853
-  - src: /photos/avira-drashbi/photo-03-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: "הנוף: גגות, חורש והרים תחת שמיים כחולים"
-      en: "The view: rooftops, woodland and mountains under a blue sky"
     width: 1280
     height: 853
   - src: /photos/avira-drashbi/photo-04-1280.webp

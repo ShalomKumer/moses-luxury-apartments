@@ -1,0 +1,56 @@
+---
+/** The line under the footer: who designed and built the site, as a link to their WhatsApp (their request, 2026-12-01). */
+import Icon from '@components/ui/Icon.astro';
+import { SITE } from '@config/site';
+import { toInternationalDigits } from '@domain/booking/phone-number';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+const digits = toInternationalDigits(SITE.creditPhone);
+---
+
+<p class="site-credit">
+  <span>{t.credit.label}</span>
+  {digits && (
+    <a href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer">
+      <Icon name="whatsapp" />
+      {t.credit.name}
+      <span class="visually-hidden">
+        {' '}
+        {t.contact.whatsapp} {t.contact.newTabHint}
+      </span>
+    </a>
+  )}
+</p>
+
+<style>
+  /* a light strip under the blue footer; its height is also the room the floating buttons need at the page's end */
+  .site-credit {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    column-gap: var(--space-2);
+    min-block-size: 5.5rem;
+    margin: 0;
+    padding: var(--space-2) 4.75rem;
+    background: var(--color-bg);
+    color: var(--color-blue);
+    text-align: center;
+  }
+
+  .site-credit a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-block-size: 2.75rem;
+    font-weight: 700;
+  }
+</style>

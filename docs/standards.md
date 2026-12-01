@@ -225,7 +225,8 @@ technology without a reason.
 messages, focus), inputs, cards, tables (readable, sortable and filterable where there is a list), navigation (the current
 page marked), dialogs only when justified, notifications, status badges (the same colour always means the same thing),
 loading, empty and error states (what is missing and what to do next). Every interactive element has hover, focus, active
-and disabled states. Today the site has no form, table, badge or loading state; the booking panel has its message preview
+and disabled states. Today the site's only forms are the two that write a WhatsApp message (visible labels, an error under
+its field); it has no table, badge or loading state; the booking panel has its message preview
 and its notice, and its WhatsApp and email actions are the only primary actions.
 
 **8.5 Responsive.** Mobile first; clear and consistent breakpoints; never a fixed width that breaks the layout; no

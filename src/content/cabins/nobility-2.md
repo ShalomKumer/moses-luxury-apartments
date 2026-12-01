@@ -2,7 +2,7 @@
 name:
   he: נוביליטי 2
   en: Nobility 2
-order: 10
+order: 11
 summary:
   he: סוויטה זוגית רומנטית בצפת, עם חדר שינה נפרד, ג׳קוזי זוגי ומרפסת פרטית עם נוף פנורמי.
   en: A romantic couple's suite in Tzfat, with a separate bedroom, a couples' jacuzzi and a private balcony with panoramic views.
@@ -19,6 +19,12 @@ description:
     Enjoy the fresh mountain air of Tzfat, spectacular scenery, and a luxurious couples’ jacuzzi – all designed to create a relaxing and romantic vacation experience.
 
     Nobility 2 – where the breathtaking beauty of Tzfat, romance, and luxurious comfort come together for an unforgettable getaway.
+address:
+  he: רחוב ירושלים 60, צפת
+  en: 60 Jerusalem Street, Tzfat
+pricePerNight:
+  ils: 900
+  usd: 275
 maxGuests: 2
 bedrooms: 1
 bathrooms: 1

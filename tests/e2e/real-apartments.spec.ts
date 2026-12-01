@@ -10,8 +10,8 @@ const FULL_SRC = [1280, 1280, 1280, 1280, 1280];
 const APARTMENTS = [
   {
     id: 'artist-estate',
-    second: 'photo-01',
-    secondWidth: 1920,
+    second: 'photo-06',
+    secondWidth: 1280,
     photos: 33,
     maxGuests: 14,
     bathrooms: 7,
@@ -19,6 +19,18 @@ const APARTMENTS = [
     gridSrc: FULL_SRC,
     nameHe: 'אחוזת האמן',
     nameEn: "The Artist's Estate",
+  },
+  {
+    id: 'atzulat-hakikar-a',
+    second: 'photo-18',
+    secondWidth: 1280,
+    photos: 35,
+    maxGuests: 11,
+    bathrooms: 4,
+    kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'pool', 'balcony', 'courtyard'],
+    gridSrc: FULL_SRC,
+    nameHe: 'אצולת הכיכר א׳',
+    nameEn: 'Atzulat HaKikar A',
   },
   {
     id: 'atzulat-hakikar-b',
@@ -33,32 +45,20 @@ const APARTMENTS = [
     nameEn: 'Atzulat HaKikar B',
   },
   {
-    id: 'atzulat-hakikar-a',
-    second: 'photo-01',
-    secondWidth: 1280,
-    photos: 35,
-    maxGuests: 11,
-    bathrooms: 4,
-    kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'pool', 'balcony', 'courtyard'],
-    gridSrc: FULL_SRC,
-    nameHe: 'אצולת הכיכר א׳',
-    nameEn: 'Atzulat HaKikar A',
-  },
-  {
     id: 'tarpat-18',
-    second: 'photo-01',
+    second: 'photo-06',
     secondWidth: 1920,
     photos: 19,
     maxGuests: 9,
     bathrooms: 2,
     kinds: ['wifi', 'shabbos-kitchen', 'view', 'courtyard'],
     gridSrc: FULL_SRC,
-    nameHe: 'תרפ"ט 18',
-    nameEn: 'Tarpat 18',
+    nameHe: 'ווילה בתרפ"ט 18',
+    nameEn: 'Villa Tarpat 18',
   },
   {
     id: 'ahuzat-hamaayan',
-    second: 'photo-06',
+    second: 'photo-05',
     secondWidth: 1280,
     photos: 28,
     maxGuests: 9,
@@ -70,19 +70,19 @@ const APARTMENTS = [
   },
   {
     id: 'panorami-yerushalayim-97',
-    second: 'photo-01',
-    secondWidth: 1920,
+    second: 'photo-29',
+    secondWidth: 1280,
     photos: 31,
     maxGuests: 18,
     bathrooms: 6,
     kinds: ['wifi', 'shabbos-kitchen', 'view', 'stone'],
-    gridSrc: [1280, 1280, 1280, 960, 1280],
+    gridSrc: [1280, 1280, 1280, 1280, 960],
     nameHe: 'פנורמי ירושלים 97',
     nameEn: 'Panorami',
   },
   {
     id: 'avira-drashbi',
-    second: 'photo-01',
+    second: 'photo-20',
     secondWidth: 1280,
     photos: 33,
     maxGuests: 14,
@@ -93,9 +93,22 @@ const APARTMENTS = [
     nameEn: "Avira D'Rashbi",
   },
   {
+    // twenty-one photos from 1536 px sources, so the largest file of each is the 1280 one
+    id: 'villa-bechaf-hei',
+    second: 'dining-hall',
+    secondWidth: 1280,
+    photos: 21,
+    maxGuests: 14,
+    bathrooms: 3,
+    kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'view', 'courtyard'],
+    gridSrc: FULL_SRC,
+    nameHe: 'הווילה בכ"ה',
+    nameEn: "Villa B'Chaf-Hei",
+  },
+  {
     // eight photos; most were cut to 1600 px for weight, so the second one's largest file is the 1280 one
     id: 'maayan-a',
-    second: 'courtyard-jacuzzi',
+    second: 'bedroom-vault',
     secondWidth: 1280,
     photos: 8,
     maxGuests: 2,
@@ -109,7 +122,7 @@ const APARTMENTS = [
     // the same eight photo files as Ma'ayan A (another unit; the user's decision, 2026-11-08), led by another photo (2026-11-09)
     id: 'maayan-b',
     photoFolder: 'maayan-a',
-    second: 'bedroom-vault',
+    second: 'living-loft',
     secondWidth: 1280,
     photos: 8,
     maxGuests: 2,
@@ -121,7 +134,7 @@ const APARTMENTS = [
   },
   {
     id: 'nobility-1',
-    second: 'photo-01',
+    second: 'photo-07',
     secondWidth: 1280,
     photos: 8,
     maxGuests: 2,
@@ -145,8 +158,8 @@ const APARTMENTS = [
   },
   {
     id: 'nobility-3',
-    second: 'photo-01',
-    secondWidth: 1920,
+    second: 'photo-07',
+    secondWidth: 1280,
     photos: 16,
     maxGuests: 2,
     bathrooms: 1,
@@ -166,19 +179,6 @@ const APARTMENTS = [
     gridSrc: [1280, 1280, 960, 960, 960],
     nameHe: 'צימר ט״ז 8',
     nameEn: 'Tet-Zayin 8',
-  },
-  {
-    // twenty-one photos from 1536 px sources, so the largest file of each is the 1280 one
-    id: 'villa-bechaf-hei',
-    second: 'dining-hall',
-    secondWidth: 1280,
-    photos: 21,
-    maxGuests: 14,
-    bathrooms: 3,
-    kinds: ['wifi', 'shabbos-kitchen', 'jacuzzi', 'view', 'courtyard'],
-    gridSrc: FULL_SRC,
-    nameHe: 'הווילה בכ"ה',
-    nameEn: "Villa B'Chaf-Hei",
   },
 ];
 
@@ -264,9 +264,13 @@ for (const {
       }) => {
         await page.goto(path);
         const facts = page.locator('.cabin-facts');
-        await expect(facts.locator('.cabin-facts__list div').filter({ hasText: bathroomsLabel })).toContainText(
-          String(bathrooms),
-        );
+        const bathroomLine = facts.locator('.capacity [data-capacity="bathrooms"]');
+        // one bathroom has its own words; more are the number before the plural
+        if (bathrooms === 1) await expect(bathroomLine).toHaveText(/^(חדר רחצה אחד|1 bathroom)$/);
+        else {
+          await expect(bathroomLine).toContainText(bathroomsLabel, { ignoreCase: true });
+          await expect(bathroomLine).toContainText(String(bathrooms));
+        }
         const shown = await facts
           .locator('.tags__item')
           .evaluateAll((items) => items.map((item) => (item as HTMLElement).dataset.highlight));
@@ -292,11 +296,13 @@ for (const { label, home, nameKey } of [
   { label: 'English', home: '/en/', nameKey: 'nameEn' as const },
 ]) {
   test.describe(`the home page, ${label}`, () => {
-    test('opens with the Artist’s Estate roof terrace photo, described in words', async ({ page }) => {
+    test('opens with the Artist’s Estate terrace at sunset (the user, 2026-12-01), described in words', async ({
+      page,
+    }) => {
       await page.goto(home);
       const hero = page.locator('.hero__photo');
-      await expect(hero).toHaveAttribute('src', /\/photos\/artist-estate\/photo-06-1280\.webp$/);
-      await expect(hero).toHaveAttribute('srcset', /photo-06-640\.webp 640w, .*photo-06-1280\.webp 1280w/);
+      await expect(hero).toHaveAttribute('src', /\/photos\/artist-estate\/photo-33-1280\.webp$/);
+      await expect(hero).toHaveAttribute('srcset', /photo-33-640\.webp 640w, .*photo-33-1280\.webp 1280w/);
       expect(await hero.getAttribute('alt')).not.toBe('');
       expect(await hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     });
@@ -306,22 +312,6 @@ for (const { label, home, nameKey } of [
       const rows = page.locator('.row');
       for (const [index, apartment] of APARTMENTS.entries()) {
         await expect(rows.nth(index)).toContainText(apartment[nameKey]);
-      }
-    });
-
-    test('each row shows up to three badges that set the apartment apart, never Wi-Fi or the Shabbos kitchen', async ({
-      page,
-    }) => {
-      await page.goto(home);
-      const rows = page.locator('.row');
-      for (const [index, apartment] of APARTMENTS.entries()) {
-        const shown = await rows
-          .nth(index)
-          .locator('.tags__item')
-          .evaluateAll((items) => items.map((item) => (item as HTMLElement).dataset.highlight));
-        expect(shown, apartment.id).toEqual(
-          apartment.kinds.filter((kind) => kind !== 'wifi' && kind !== 'shabbos-kitchen').slice(0, 3),
-        );
       }
     });
   });

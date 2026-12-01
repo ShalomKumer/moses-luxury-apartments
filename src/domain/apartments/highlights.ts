@@ -28,9 +28,6 @@ export interface Highlight {
   count?: number;
 }
 
-/** The kinds every apartment has: they are shown on its page but are not what sets it apart, so a list row skips them. */
-const EVERYWHERE: readonly HighlightKind[] = ['wifi', 'shabbos-kitchen'];
-
 /** The kinds a count may go with. */
 export const COUNTED_KINDS: readonly HighlightKind[] = ['jacuzzi', 'loft'];
 
@@ -55,13 +52,6 @@ export function orderHighlights(list: readonly Highlight[]): Highlight[] {
   const seen = new Set<HighlightKind>();
   const unique = list.filter((item) => (seen.has(item.kind) ? false : (seen.add(item.kind), true)));
   return unique.sort((a, b) => HIGHLIGHT_KINDS.indexOf(a.kind) - HIGHLIGHT_KINDS.indexOf(b.kind));
-}
-
-/** The badges that set an apartment apart (not Wi-Fi, not the Shabbos kitchen), in order, at most `max`. */
-export function specialHighlights(list: readonly Highlight[], max: number): Highlight[] {
-  return orderHighlights(list)
-    .filter((item) => !EVERYWHERE.includes(item.kind))
-    .slice(0, Math.max(0, max));
 }
 
 /** The words of one language: a plain label for every kind and, for the countable ones, a template with {count}. */

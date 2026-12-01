@@ -1,6 +1,8 @@
 ---
 /**
- * A link to the same page in the other language, written in that language and marked with its `lang` and `hreflang`.
+ * A link to the same page in the other language, shown as that language's flag alone (the user, 2026-11-30). The flag's
+ * alt is empty: the link is named by the language's own name, hidden from the eyes and marked with its `lang`, because a
+ * flag stands for a country and not for a language, and a screen reader needs the word (A4). Our own drawings (C2).
  * It is a plain link: no cookie, no stored choice and no redirect by the browser's language (L3, L4).
  */
 import { getMessages } from '@i18n/get-messages';
@@ -16,6 +18,8 @@ interface Props {
 const { locale, path } = Astro.props;
 const target = otherLocale(locale);
 const { language } = getMessages(target);
+/** The flag of the language the link leads to. */
+const FLAGS: Record<Locale, string> = { en: '/brand/flag-us.svg', he: '/brand/flag-il.svg' };
 ---
 
 <a
@@ -25,16 +29,20 @@ const { language } = getMessages(target);
   hreflang={language.code}
   data-lang-switch
 >
-  {language.name}
+  <img class="language-switch__flag" src={FLAGS[target]} alt="" width="28" height="19" />
+  <span class="visually-hidden">{language.name}</span>
 </a>
 
 <style>
   .language-switch {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: var(--target-size);
-    padding-inline: var(--space-4);
-    border: 2px solid var(--color-text);
+    min-width: var(--target-size);
+    padding-inline: var(--space-2);
+    /* no frame to the eyes (the user, 2026-12-01); a forced-colours mode still paints a transparent edge */
+    border: 2px solid transparent;
     border-radius: var(--radius);
     color: var(--color-text);
     font-weight: 600;

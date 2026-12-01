@@ -1,0 +1,32 @@
+---
+/**
+ * What an apartment holds, in one line: guests, bedrooms and bathrooms, each with an outline icon in the site's bronze
+ * (the user, 2026-12-01, after a picture of another site: the arrangement only, C6). The icon is decoration; the words
+ * say it all (A2, A4).
+ */
+import Icon from '@components/ui/Icon.astro';
+import { describeCapacity, type CapacityKind } from '@domain/apartments/capacity';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+  maxGuests: number;
+  bedrooms: number;
+  bathrooms: number;
+}
+
+const { locale, maxGuests, bedrooms, bathrooms } = Astro.props;
+const t = getMessages(locale).facts;
+const items = describeCapacity({ guests: maxGuests, bedrooms, bathrooms }, t.capacity);
+const icons = { guests: 'users', bedrooms: 'bed', bathrooms: 'bath' } as const satisfies Record<CapacityKind, string>;
+---
+
+<ul class="capacity fact-line" role="list" aria-label={t.capacityLabel}>
+  {items.map((item) => (
+    <li data-capacity={item.kind}>
+      <Icon name={icons[item.kind]} />
+      <span>{item.label}</span>
+    </li>
+  ))}
+</ul>

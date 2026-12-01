@@ -31,6 +31,12 @@ description:
     The Artist's Estate is where family, luxury, tradition and the atmosphere of Tzfat meet: the perfect setting for an unforgettable family Shabbos, a Yom Tov getaway, or a relaxing vacation in the spiritual beauty of Tzfat.
 
     The Artist's Estate – more than a place to stay. A place to create unforgettable memories.
+address:
+  he: רחוב יז 8, צפת
+  en: 8 Yud-Zayin Street, Tzfat
+pricePerNight:
+  ils: 5000
+  usd: 1500
 maxGuests: 14
 bedrooms: 6
 bathrooms: 7
@@ -53,6 +59,14 @@ features:
   - he: מיזוג אוויר בחדרי השינה ואינטרנט אלחוטי
     en: Air conditioning in the bedrooms and Wi-Fi
 photos:
+  - src: /photos/artist-estate/photo-33-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: שקיעה מעל ההרים ממרפסת הגג, עם פינת ישיבה ומעקה
+      en: The sunset over the mountains from the roof terrace, with a seating corner and a railing
+    width: 1280
+    height: 720
+    ai: true
   - src: /photos/artist-estate/photo-06-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -305,13 +319,5 @@ photos:
       en: The living room with a champagne sofa, purple armchairs, a chandelier and the dining area behind
     width: 1280
     height: 853
-    ai: true
-  - src: /photos/artist-estate/photo-33-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: שקיעה מעל ההרים ממרפסת הגג, עם פינת ישיבה ומעקה
-      en: The sunset over the mountains from the roof terrace, with a seating corner and a railing
-    width: 1280
-    height: 720
     ai: true
 ---

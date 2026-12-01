@@ -2,7 +2,7 @@
 name:
   he: צימר ט״ז 8
   en: Tet-Zayin 8
-order: 12
+order: 13
 summary:
   he: סוויטת אבן רומנטית בבית ערבי עתיק ומשוחזר בצפת העתיקה, עם ג׳קוזי זוגי גדול.
   en: A romantic stone suite in a restored historic Arab house in Old Tzfat, with a large couples' jacuzzi.
@@ -19,6 +19,12 @@ description:
     Combining the beauty and character of centuries-old architecture with modern comforts and luxurious touches, this charming retreat offers couples an unforgettable escape filled with romance, relaxation, and tranquility.
 
     Tet-Zayin 8 – where the timeless magic of Old Tzfat meets romance, tranquility, and luxurious comfort.
+address:
+  he: רחוב ט"ז 8, צפת
+  en: 8 Tet-Zayin Street, Tzfat
+pricePerNight:
+  ils: 750
+  usd: 225
 maxGuests: 2
 bedrooms: 1
 bathrooms: 1

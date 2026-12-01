@@ -1,14 +1,24 @@
 ---
-/** A cabin's capacity, rooms, times, badges and features, in the page's language. */
+/** A cabin's price, capacity, rooms, times, badges, features and address with the way there, in the page's language. */
+import Icon from '@components/ui/Icon.astro';
 import { SITE } from '@config/site';
 import { orderHighlights, type Highlight } from '@domain/apartments/highlights';
+import { formatNightPrice, type NightPrice } from '@domain/apartments/price';
 import { fillTemplate } from '@domain/text/fill-template';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
+import CabinCapacity from './CabinCapacity.astro';
 import CabinHighlights from './CabinHighlights.astro';
+import MapLinks from './MapLinks.astro';
+import PriceNote from './PriceNote.astro';
 
 interface Props {
   locale: Locale;
+  price: NightPrice;
+  /** The street address, already in the page's language. */
+  address: string;
+  /** The address the navigation links search for: the Hebrew one on every language. */
+  mapQuery: string;
   maxGuests: number;
   bedrooms: number;
   bathrooms: number;
@@ -18,44 +28,38 @@ interface Props {
   features: string[];
 }
 
-const { locale, maxGuests, bedrooms, bathrooms, highlights, features } = Astro.props;
-const t = getMessages(locale).facts;
+const { locale, price, address, mapQuery, maxGuests, bedrooms, bathrooms, highlights, features } = Astro.props;
+const messages = getMessages(locale);
+const t = messages.facts;
+// a time that is not known is not shown, never guessed (H1)
+const stayTimes = [
+  { time: SITE.checkInTime, text: t.checkIn },
+  { time: SITE.checkOutTime, text: t.checkOut },
+].flatMap(({ time, text }) => (time ? [fillTemplate(text, { time })] : []));
 ---
 
 <section class="cabin-facts" aria-labelledby="facts-title">
   <h2 id="facts-title">{t.heading}</h2>
-  <dl class="cabin-facts__list">
-    <div>
-      <dt>{t.guests}</dt>
-      <dd>{fillTemplate(t.upTo, { count: maxGuests })}</dd>
-    </div>
-    <div>
-      <dt>{t.bedrooms}</dt>
-      <dd>{bedrooms}</dd>
-    </div>
-    <div>
-      <dt>{t.bathrooms}</dt>
-      <dd>{bathrooms}</dd>
-    </div>
-    {SITE.checkInTime && (
-      <div>
-        <dt>{t.checkIn}</dt>
-        <dd>
-          {fillTemplate(t.from, { time: '' })}
-          <bdi>{SITE.checkInTime}</bdi>
-        </dd>
-      </div>
-    )}
-    {SITE.checkOutTime && (
-      <div>
-        <dt>{t.checkOut}</dt>
-        <dd>
-          {fillTemplate(t.until, { time: '' })}
-          <bdi>{SITE.checkOutTime}</bdi>
-        </dd>
-      </div>
-    )}
-  </dl>
+  <div class="cabin-facts__price">
+    <p>
+      <span class="visually-hidden">{messages.price.label}: </span>
+      {fillTemplate(messages.price.perNight, { price: formatNightPrice(price, locale) })}
+    </p>
+    <PriceNote locale={locale} />
+  </div>
+  <div class="cabin-facts__capacity">
+    <CabinCapacity locale={locale} maxGuests={maxGuests} bedrooms={bedrooms} bathrooms={bathrooms} />
+  </div>
+  {stayTimes.length > 0 && (
+    <ul class="cabin-facts__capacity fact-line stay-times" role="list">
+      {stayTimes.map((time) => (
+        <li>
+          <Icon name="clock" />
+          <span>{time}</span>
+        </li>
+      ))}
+    </ul>
+  )}
   <div class="cabin-facts__highlights">
     <CabinHighlights locale={locale} items={orderHighlights(highlights)} />
   </div>
@@ -65,31 +69,31 @@ const t = getMessages(locale).facts;
       <li>{feature}</li>
     ))}
   </ul>
+  <div class="cabin-facts__address">
+    <h3>{t.addressHeading}</h3>
+    <p>{address}</p>
+    <MapLinks locale={locale} query={mapQuery} />
+  </div>
+  <PriceNote locale={locale} />
 </section>
 
 <style>
-  .cabin-facts__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-    gap: var(--space-3);
-    margin: 0 0 var(--space-6);
+  .cabin-facts__price {
+    margin-block-end: var(--space-4);
   }
 
-  .cabin-facts__list div {
-    padding: var(--space-3);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-  }
-
-  .cabin-facts__list dt {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .cabin-facts__list dd {
+  .cabin-facts__price > p:first-child {
     margin: 0;
-    font-weight: 600;
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .cabin-facts__address {
+    margin-block: var(--space-6) var(--space-4);
+  }
+
+  .cabin-facts__capacity {
+    margin-block-end: var(--space-4);
   }
 
   .cabin-facts__highlights {

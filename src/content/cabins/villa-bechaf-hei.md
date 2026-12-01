@@ -2,7 +2,7 @@
 name:
   he: 'הווילה בכ"ה'
   en: "Villa B'Chaf-Hei"
-order: 13
+order: 7
 summary:
   he: 'וילה יוקרתית ומרווחת בלב העיר העתיקה בצפת: 5 חדרי שינה, חדר ספא עם ג׳קוזי וחצר פרטית עם נוף, לעד 14 אורחים.'
   en: "A spacious luxury villa in the heart of Old City Tzfat: 5 bedrooms, a private spa room with a jacuzzi and a courtyard with views, up to 14 guests."
@@ -23,6 +23,12 @@ description:
     An impressive vacation property of about 220 square meters (approx. 2,370 sq. ft.), including the outdoor courtyard areas.
 
     The perfect combination of luxury, space, tranquility and the magical atmosphere of Old City Tzfat.
+address:
+  he: רחוב כ"ה 4, צפת
+  en: 4 Chaf-Hei Street, Tzfat
+pricePerNight:
+  ils: 2800
+  usd: 850
 maxGuests: 14
 bedrooms: 5
 bathrooms: 3

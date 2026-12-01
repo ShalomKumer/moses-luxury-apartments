@@ -15,8 +15,13 @@ const photo = z.strictObject({
   alt: text,
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  /** Made or edited with AI: a page that shows such a photo carries the one line about it (`AiNote`; C3, H1). */
+  /** Made or edited with AI: kept as a record (C3, H1; photos.md). No page says so since 2026-12-01 (the user). */
   ai: z.literal(true).optional(),
+  /**
+   * Where a photographer's watermark sits, when it is near an edge: a frame that cuts the photo to its own shape keeps that
+   * side, so the mark is never cropped out (C3).
+   */
+  keep: z.enum(['bottom', 'bottom-left', 'left']).optional(),
   /** The widths the photo script made (name-640.webp ...); `src` is one of them. Absent for a single-file photo (an SVG). */
   widths: z.array(z.number().int().positive()).min(1).optional(),
 });
@@ -40,6 +45,10 @@ const cabins = defineCollection({
       order: z.number().int(),
       summary,
       description: text,
+      /** The street address, as the owner gave it (the user, 2026-11-30). */
+      address: text,
+      /** The owner's two figures for one night, shekels and US dollars (the user, 2026-11-30); neither is converted. */
+      pricePerNight: z.strictObject({ ils: z.number().int().positive(), usd: z.number().int().positive() }),
       maxGuests: z.number().int().min(1).max(20),
       bedrooms: z.number().int().min(0),
       bathrooms: z.number().int().min(1),
@@ -78,7 +87,7 @@ const legal = defineCollection({
     order: z.number().int(),
     /** While present the page is a draft: the words of the notice shown at its top (removed when the text is final). */
     draft: z.string().min(1).optional(),
-    /** True on the accessibility statement: the coordinator's card is shown at its end (A6). */
+    /** Shows the coordinator's card at the page's end (A6). No page sets it until the coordinator's details arrive. */
     coordinator: z.boolean().optional(),
   }),
 });
@@ -93,8 +102,10 @@ const pages = defineCollection({
     title: z.string().min(1),
     description: z.string().min(1).max(200),
     order: z.number().int(),
-    /** True on a page that offers something: the ways to reach the owner are shown at its end. */
-    contact: z.boolean().optional(),
+    /** True on the page for property owners: their block of details ends it. */
+    ownersForm: z.boolean().optional(),
+    /** The page's closing line, written after everything else on it (after the owners' block). */
+    closing: z.string().min(1).optional(),
   }),
 });
 

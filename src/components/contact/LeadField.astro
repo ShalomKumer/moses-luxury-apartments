@@ -1,0 +1,63 @@
+---
+/**
+ * One field of a contact form: its label above it, and under it the line where an error is written by the form's script
+ * (`lead-form.ts`). The browser is told what the field holds, so it can offer the visitor's own details (WCAG 1.3.5).
+ */
+import { LEAD_LIMITS, type LeadFieldName } from '@domain/contact/lead-message';
+
+interface Props {
+  /** Makes the field's id unique on the page. */
+  idPrefix: string;
+  name: LeadFieldName;
+  type: 'text' | 'tel' | 'email';
+  label: string;
+  /** The words that mark a field the visitor may leave empty. */
+  optional: string;
+  required: boolean;
+  autocomplete?: string;
+}
+
+const { idPrefix, name, type, label, optional, required, autocomplete } = Astro.props;
+const id = `${idPrefix}-${name}`;
+// a phone number and an email address are written left to right in both languages
+const direction = type === 'tel' || type === 'email' ? 'ltr' : undefined;
+---
+
+<div class="field lead__field">
+  <label for={id}>
+    {label}
+    {!required && <span class="lead__optional"> {optional}</span>}
+  </label>
+  <input
+    id={id}
+    name={name}
+    type={type}
+    dir={direction}
+    autocomplete={autocomplete}
+    maxlength={LEAD_LIMITS[name]}
+    required={required}
+    data-label={label}
+  />
+  <p class="lead__error" id={`${id}-error`}></p>
+</div>
+
+<style>
+  .lead__optional {
+    font-weight: 400;
+  }
+
+  .lead__field > input[aria-invalid='true'] {
+    border: 2px solid var(--color-taken-text);
+  }
+
+  .lead__error {
+    margin: 0;
+    color: var(--color-taken-text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .lead__error:empty {
+    display: none;
+  }
+</style>

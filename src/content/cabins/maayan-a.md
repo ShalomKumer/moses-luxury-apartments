@@ -2,7 +2,7 @@
 name:
   he: מעיין א׳
   en: Ma'ayan A
-order: 7
+order: 8
 summary:
   he: סוויטת אבן רומנטית בבית ערבי עתיק ומשוחזר בצפת העתיקה, עם חצר פרטית וג׳קוזי גדול.
   en: A romantic stone suite in a restored historic house in Old Tzfat, with a private courtyard and a large jacuzzi.
@@ -19,6 +19,12 @@ description:
     The suite combines the timeless charm of historic stone architecture with modern comforts and luxurious touches. The highlight of this charming retreat is a beautiful private inner courtyard, offering complete privacy, with a large, luxurious jacuzzi – the perfect setting for a peaceful and romantic escape.
 
     Ma'ayan A – where the timeless magic of Old Tzfat meets romance, tranquility, and the luxury of complete privacy.
+address:
+  he: רחוב ט"ו 27, צפת
+  en: 27 Tet-Vav Street, Tzfat
+pricePerNight:
+  ils: 750
+  usd: 225
 maxGuests: 2
 bedrooms: 1
 bathrooms: 1
@@ -47,6 +53,13 @@ features:
   - he: אינטרנט אלחוטי (Wi-Fi)
     en: Wi-Fi
 photos:
+  - src: /photos/maayan-a/living-loft-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: חלל מגורים עם קירות ותקרת אבן, כורסה חומה גבוהה בצורת קליפה, שטיח פרווה חום, טלוויזיה ולופט עץ מעל
+      en: A living area with stone walls and ceiling, a tall brown shell-shaped armchair, a brown fur rug, a television and a wooden loft above
+    width: 1280
+    height: 848
   - src: /photos/maayan-a/bedroom-vault-1280.webp
     widths: [640, 960, 1280]
     alt:
@@ -61,13 +74,6 @@ photos:
       en: A bubbling jacuzzi with a bowl of fruit on its edge, and behind it a swing seat with a fabric canopy, a lawn and stone walls
     width: 1280
     height: 850
-  - src: /photos/maayan-a/living-loft-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: חלל מגורים עם קירות ותקרת אבן, כורסה חומה גבוהה בצורת קליפה, שטיח פרווה חום, טלוויזיה ולופט עץ מעל
-      en: A living area with stone walls and ceiling, a tall brown shell-shaped armchair, a brown fur rug, a television and a wooden loft above
-    width: 1280
-    height: 848
   - src: /photos/maayan-a/courtyard-dining-1280.webp
     widths: [640, 960, 1280]
     alt:

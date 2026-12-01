@@ -38,11 +38,13 @@ Every exported function carries a one-line comment saying what it does.
 │   │   ├── dates/                  # date-key, date-range, format-date, month, calendar-month (the weeks of a month, what can be chosen), range-selection (first click, second click), day-navigation (the keys)
 │   │   ├── scroll/                 # back-to-top (how far the page must be scrolled before the button shows)
 │   │   ├── language/               # suggest-language (which language to offer from the browser's list), external-entry (did the visitor arrive from outside the site)
-│   │   ├── apartments/             # next-apartments (the next few apartments after one, wrapping to the start), split-list (the home page: shown and folded), highlights (the badges: kinds, order, the words each needs in the text, the label with a count)
-│   │   ├── booking/                # booking-message, phone-number, whatsapp-link, mailto-link, gmail-link, phone-or-tablet (phone or tablet by the browser's operating system: the email button's choice of the mail app or Gmail), tel-link, stay-dates, guests, party (couples, children and the total within the apartment's guests), guest-name (the name made safe for the message)
+│   │   ├── apartments/             # next-apartments (the next few apartments after one, wrapping to the start), split-list (the home page: shown and folded), highlights (the badges: kinds, order, the words each needs in the text, the label with a count), capacity (guests, bedrooms and bathrooms as one line); price (a night in shekels or dollars, as the page shows it)
+│   │   ├── booking/                # booking-message, phone-number, whatsapp-link, mailto-link, gmail-link, phone-or-tablet (phone or tablet by the browser's operating system: the email button's choice of the mail app or Gmail), tel-link, stay-dates, stay-price (the estimate under the dates), guests, party (couples, children and the total within the apartment's guests), guest-name (the name made safe for the message)
 │   │   ├── gallery/                # gallery-shape (how many photos the grid shows), swipe (what a finger's movement across the viewer means)
 │   │   ├── photos/                 # photo-sources (the src, srcset, smallest and largest file of a photo from its widths)
-│   │   ├── text/                   # fill-template, paragraphs, fill-markers (a part still to fill)
+│   │   ├── text/                   # fill-template, paragraphs, fill-markers (a part still to fill), clean-line (typed text as one line)
+│   │   ├── contact/                # lead-message (a contact form's WhatsApp message and its limits), lead-problems (what a field lacks)
+│   │   ├── maps/                   # map-links (Waze and Google Maps from an address)
 │   │   └── availability/           # KEPT, UNWIRED: iCal parsing (dates only), freshness, "unknown, never free"
 │   │
 │   ├── markdown/                   # BUILD TIME: Markdown page plugins for Sätteri (Astro's processor): fill-markers-plugin
@@ -54,18 +56,18 @@ Every exported function carries a one-line comment saying what it does.
 │   │   ├── seo/                    # absolute-url (a page's path + the site address), share-meta (the Open Graph and Twitter tags), sitemap-xml, robots-txt (E2-E4, E6)
 │   ├── components/                 # UI ONLY: markup, styles, DOM events; logic comes from domain/
 │   │   ├── seo/      SeoHead (canonical, hreflang, sharing tags, noindex), language-links.ts (the absolute hreflang list), site-pages.ts (every page's path), seo-documents.ts (sitemap and robots text)
-│   │   ├── layout/   BaseLayout, SkipLink, SiteHeader (logo and the menu's row) + header-reveal.ts (the bar that comes back on the way up; the decision is domain/scroll/header-reveal.ts) + NavLinks (the links, from config/nav.ts) + MenuDrawer + menu-drawer.ts (the phone's side menu), SiteFooter, BackToTop + back-to-top.ts (the corner button that returns to the top), WhatsappFloat (the floating WhatsApp link in the other corner), LanguageOffer + language-offer.ts (the thin "also in English / בעברית" bar)
+│   │   ├── layout/   BaseLayout, SkipLink, SiteHeader (logo and the menu's row) + header-reveal.ts (the bar that comes back on the way up; the decision is domain/scroll/header-reveal.ts) + NavLinks (the links, from config/nav.ts) + MenuDrawer + menu-drawer.ts (the phone's side menu), SiteFooter (three columns: FooterWays, FooterLinks, the form; under them SiteCredit), BackToTop + back-to-top.ts (the corner button that returns to the top), WhatsappFloat (the floating WhatsApp link in the other corner), LanguageOffer + language-offer.ts (the thin "also in English / בעברית" bar)
 │   │   ├── ui/       also close-on-outside-click.ts (the calendar's and the side menu's "a click beside it closes")
 │   │   ├── home/     HomeHero, HomeAbout (the short "about us"), HomePoints   # the home page's own parts
-│   │   ├── cabin/    CabinGallery + gallery-controller.ts (the viewer), cabin-photo.ts (content photo -> page photo), CabinFacts, CabinHighlights + highlight-icons.ts (the badges and their icons), JumpToRequest, ApartmentRow, ApartmentRows, MoreApartments + open-folds.ts (the folded rows of the home page and of an apartment's page; `#all-cabins` opens them)
+│   │   ├── cabin/    CabinGallery + gallery-controller.ts (the viewer), cabin-photo.ts (content photo -> page photo), CabinFacts, CabinCapacity (the line with icons), CabinHighlights + highlight-icons.ts (the badges and their icons), JumpToRequest, MapLinks (the way there: two plain links), ApartmentRow, ApartmentRows, MoreApartments + open-folds.ts (the folded rows of the home page and of an apartment's page; `#all-cabins` opens them)
 │   │   │             #   (the rows are shared by the home page and the apartment pages)
 │   │   ├── legal/    ReadingBody (the text pages' two columns, shared by the legal and the info pages), LegalHead, DraftNotice,
 │   │   │             #   CoordinatorCard (the accessibility coordinator, from config/site.ts)
-│   │   ├── contact/  ContactDetails       # WhatsApp, phones, email (no map embed: L7)
+│   │   ├── contact/  LeadForm + LeadField + lead-form.ts   # the two forms that only write a WhatsApp message (the footer's, the property owners')
 │   │   ├── booking/  BookingRequest + request-controller.ts (the home page's request with an apartment choice, and
 │   │   │             #   the apartment page's with the apartment fixed), BookingLinks + booking-links.ts,
-│   │   │             #   DateRangePicker + calendar-render.ts + picker-controller.ts + picker-position.ts (the panel under the field) + stay-header.ts (the nights and the two dates) (the one date picker: a calendar that only fills the message), BookingGuests + GuestCounter (couples, children, total), BookingName
-│   │   └── ui/       Prose, UpdatedDate, HeartRule, AiNote (the one line about AI photos), Icon (+ icons/: the path data of the three icons and their licences)
+│   │   │             #   DateRangePicker + calendar-render.ts + picker-controller.ts + picker-position.ts (the panel under the field) + stay-header.ts (the nights and the two dates) (the one date picker: a calendar that only fills the message), BookingGuests + GuestCounter (couples, children, total), BookingName, StayPrice + stay-price-view.ts (also the price line where the dates are chosen)
+│   │   └── ui/       Prose, UpdatedDate, HeartRule, BrandMark (other companies' marks in their own colours), Icon (+ icons/: the path data of the three icons and their licences)
 │   │
 │   ├── styles/       tokens.css (the logo's palette), fonts.css (@font-face), global.css
 │   └── pages/        index, cabins/[id], [legal], about, safed, property-management (over components/pages/InfoPage + info-entry.ts; their words are content/pages/<he|en>/), 404, and the same under en/ (404 is one file); sitemap.xml.ts, robots.txt.ts     # ROUTES: thin files over components/pages
@@ -78,7 +80,7 @@ Every exported function carries a one-line comment saying what it does.
 │   ├── check-launch-ready.mjs      # no placeholder or leftover sample text left (L11, C3)
 │   ├── brand/                      # the logo files (C3): ink-bounds (pure: where the drawing is on the page), build-logo (entry:
 │   │                               #   npm run brand:build -- <the owner's logo file>, writes public/brand/); build-share-image (entry:
-│   │                               #   npm run brand:share, the 1200 x 630 sharing card from the logo, public/brand/share.jpg, E2)
+│   │                               #   npm run brand:share, the 1200 x 630 sharing card from the logo, public/brand/share.jpg, E2); build-favicon (entry: npm run brand:favicon, the browser tab's icons from the cut logo)
 │   ├── budget/                     # the performance budget: limits, page-weight + pick-candidate (pure; a srcset counts at what a phone loads), check-budget (entry)
 │   ├── headers/                    # headers-file (pure): reads a `_headers` file and says which headers a request gets, by path and by host; used by the test server and by launch/
 │   ├── launch/                     # the live site (S2, S18, E3, E4): live-checks (pure: the answers in, the findings out), read-arguments (pure: the command line), live-requests (pure: which address each check asks), check-live (entry:

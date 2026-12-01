@@ -1,4 +1,4 @@
-// The photo viewer is one frame of a fixed size (2026-11-10): the frame, the arrows, the close button and the caption box
+// The photo viewer holds one room of a fixed size (2026-11-10): that room, the arrows, the close button and the caption box
 // stay exactly where they are from photo to photo, however tall, wide or small a photo is, and however long its words
 // are. The next and previous photos load before they are asked for, and on a touch screen a swipe moves too.
 // Tarpat 18 mixes wide photos, tall ones and small ones, so it is the apartment that would show a frame that changes.
@@ -94,12 +94,36 @@ for (const { label, path, forward, rtl, position } of PAGES) {
       expect(await page.locator('[data-gallery-image]').evaluate((img) => getComputedStyle(img).objectFit)).toBe(
         'contain',
       );
-      // on a phone the viewer is a window, about 70% of the screen high, with the page showing around it
-      if (view.width < 768) {
-        expect(x).toBeGreaterThanOrEqual(8);
-        expect(x + width).toBeLessThanOrEqual(view.width - 8);
-        expect(height).toBeLessThanOrEqual(view.height * 0.75);
-        expect(height).toBeGreaterThanOrEqual(view.height * 0.6);
+      // the viewer is the whole window, see-through (the user, 2026-12-01): the photo floats on the dimmed page
+      expect([x, y, width, height]).toEqual([0, 0, view.width, view.height]);
+    });
+
+    // the user, 2026-12-01: no white frame and no dark box; the page behind shows through, 15% darker than before
+    test('has no frame of its own: the photo floats on a dimming of 86%', async ({ page }) => {
+      await page.goto(path);
+      await page.locator('[data-gallery-all]').click();
+      await shown(page, 0);
+      const look = await page.evaluate(() => {
+        const paint = (selector: string) => getComputedStyle(document.querySelector(selector)!).backgroundColor;
+        return {
+          dialog: paint('[data-gallery-dialog]'),
+          stage: paint('[data-gallery-stage]'),
+          close: paint('[data-gallery-close]'),
+          dimming: getComputedStyle(document.querySelector('[data-gallery-dialog]')!, '::backdrop').backgroundColor,
+        };
+      });
+      const clear = 'rgba(0, 0, 0, 0)';
+      expect(look).toEqual({ dialog: clear, stage: clear, close: clear, dimming: 'rgba(0, 0, 0, 0.86)' });
+      // on a wide screen the arrows stand beside the photo's room, not on it
+      const boxes = await frame(page);
+      if ((page.viewportSize()?.width ?? 0) >= 768) {
+        const [sx, , sw] = boxes.stage!;
+        const [ix, , iw] = boxes.image!;
+        expect(ix).toBe(sx);
+        expect(iw).toBe(sw);
+        for (const arrow of [boxes.previous!, boxes.next!]) {
+          expect(arrow[0] + arrow[2] <= sx || arrow[0] >= sx + sw).toBe(true);
+        }
       }
     });
 

@@ -131,3 +131,7 @@ All seven parts of the layout and the 404 page are built as drawn, in Hebrew and
   contents and the two plugins; axe, overflow and focus for every page are in `pages.spec.ts`.
 - **Not done here:** the footer's business details are still the dictionary's placeholders (L11, stage 5); the table's
   figures and every legal sentence are the lawyer's (L1, L2, L3, H4, A6, L12).
+
+## Published texts (2026-12-01)
+
+All four legal pages are published: no page carries the draft notice or a part to fill, and the accessibility statement no longer ends with the coordinator card (the user). Both the notice and the card stay in the code, unused. The terms are the user's own; the privacy policy was written at the user's request; the cancellation policy and the accessibility statement are the user's own. Headings are blue (`brand.md`).

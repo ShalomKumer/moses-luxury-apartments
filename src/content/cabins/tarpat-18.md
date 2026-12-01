@@ -1,7 +1,7 @@
 ---
 name:
-  he: תרפ"ט 18
-  en: Tarpat 18
+  he: ווילה בתרפ"ט 18
+  en: Villa Tarpat 18
 order: 3
 summary:
   he: 'וילת נופש משפחתית בלב העיר העתיקה בצפת: 4 חדרי שינה, 9 מיטות וחצר פרטית של כ־100 מ"ר עם נוף פנורמי.'
@@ -27,6 +27,12 @@ description:
     Prime location: 18 Tarpat Street, Old City Tzfat. Perfectly situated in the heart of Tzfat's historic Old City, surrounded by charming ancient alleyways, fresh mountain air, and the unique spiritual atmosphere that makes Tzfat so special.
 
     Villa Tarpat 18 – where family comes together, breathtaking views inspire, and every stay becomes an unforgettable experience.
+address:
+  he: רחוב תרפ"ט 18, צפת
+  en: 18 Tarpat Street, Tzfat
+pricePerNight:
+  ils: 2000
+  usd: 600
 maxGuests: 9
 bedrooms: 4
 bathrooms: 2
@@ -53,6 +59,13 @@ features:
   - he: אינטרנט אלחוטי חינם
     en: Free Wi-Fi
 photos:
+  - src: /photos/tarpat-18/photo-04-1280.webp
+    widths: [640, 960, 1280]
+    alt:
+      he: סלון עם ספה כחולה, טלוויזיה ופינת אוכל, בין קירות וקשתות אבן
+      en: A living room with a blue sofa, a television and the dining table, among stone walls and arches
+    width: 1280
+    height: 852
   - src: /photos/tarpat-18/photo-06-1280.webp
     widths: [640, 960, 1280, 1920]
     alt:
@@ -79,13 +92,6 @@ photos:
     alt:
       he: פינת אוכל מתחת לקשת אבן, עם נברשת, ארונות כהים וספה כחולה
       en: The dining area under a stone arch, with a chandelier, dark cabinets and a blue sofa
-    width: 1280
-    height: 852
-  - src: /photos/tarpat-18/photo-04-1280.webp
-    widths: [640, 960, 1280]
-    alt:
-      he: סלון עם ספה כחולה, טלוויזיה ופינת אוכל, בין קירות וקשתות אבן
-      en: A living room with a blue sofa, a television and the dining table, among stone walls and arches
     width: 1280
     height: 852
   - src: /photos/tarpat-18/photo-05-1280.webp

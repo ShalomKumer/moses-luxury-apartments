@@ -13,15 +13,9 @@ export const en: Messages = {
   brand: {
     name: 'Moses Luxury Apartments',
     tagline: "Luxury apartments in the heart of Safed's Old City",
-    slogan: 'A luxurious experience, tranquility and breathtaking views',
     description:
       "Moses Luxury Apartments: luxury apartments in the heart of Safed's Old City. Photos and details, and direct booking by WhatsApp or email.",
     logoAlt: 'Moses Luxury Apartments',
-  },
-  business: {
-    legalName: '[TO FILL: registered business name]',
-    businessNumber: '[TO FILL: business registration number]',
-    address: '[TO FILL: address of the apartments]',
   },
   common: {
     skipToMain: 'Skip to the main content',
@@ -70,6 +64,12 @@ export const en: Messages = {
         clear: 'Clear dates',
         done: 'Close',
       },
+      stayPrice: {
+        line: '{nights} – {total}',
+        inPanel: '{total} · estimated price',
+        estimate: 'An estimate; the price that binds is the one we confirm in writing.',
+        chooseUnit: 'Choose an apartment to see a price',
+      },
       couples: 'Couples',
       couplesLess: 'Fewer couples',
       couplesMore: 'One more couple',
@@ -102,20 +102,23 @@ export const en: Messages = {
     points: {
       place: {
         title: "In the heart of Safed's Old City",
-        body: "The apartments are in the Old City of Safed, as the owner's logo says.",
       },
       direct: {
         title: 'Direct booking',
-        body: 'Send a request by WhatsApp or email. The booking is made once we confirm it.',
       },
       third: {
-        title: '[TO FILL: third point]',
-        body: 'The owner will give something true and special about the apartments. Until then it stays empty.',
+        title: 'Tzfat, spirit, air, atmosphere, views.',
       },
     },
   },
+  price: {
+    label: 'Price',
+    perNight: '{price} per night',
+    note: 'The prices do not apply in July and August or on certain other special dates; the price for those dates is given when you ask.',
+    terms: 'More about prices in the terms of use',
+    termsAnchor: 'prices',
+  },
   cabin: {
-    guestsUpTo: 'Up to {count} guests',
     details: 'Details and booking',
     about: 'About the apartment',
     more: 'More apartments',
@@ -123,15 +126,17 @@ export const en: Messages = {
   },
   facts: {
     heading: 'Apartment details',
-    guests: 'Guests',
-    upTo: 'Up to {count}',
-    bedrooms: 'Bedrooms',
-    bathrooms: 'Bathrooms',
-    checkIn: 'Check-in',
-    from: 'From {time}',
-    checkOut: 'Check-out',
-    until: 'Until {time}',
+    capacityLabel: 'Guests and rooms',
+    capacity: {
+      guests: { one: 'Up to 1 guest', many: 'Up to {count} guests' },
+      bedrooms: { one: '1 bedroom', many: '{count} bedrooms' },
+      bathrooms: { one: '1 bathroom', many: '{count} bathrooms' },
+    },
+    checkIn: 'Check-in from {time}',
+    checkOut: 'Check-out until {time}',
     featuresHeading: 'What the apartment has',
+    addressHeading: 'Address',
+    navigateWith: 'Directions in',
     highlightsLabel: 'Apartment highlights',
     highlights: {
       plain: {
@@ -163,7 +168,6 @@ export const en: Messages = {
     close: 'Close',
     all: 'All photos',
     position: '{n} of {total}',
-    aiNote: 'Some photos were created or edited with artificial intelligence and may differ from reality.',
   },
   booking: {
     whatsapp: 'Send a request on WhatsApp',
@@ -195,7 +199,39 @@ export const en: Messages = {
     whatsappFloat: 'Send us a WhatsApp message',
     whatsappMessage: 'Hello, I have a question about {name}.',
   },
+  leadForm: {
+    footerHeading: 'Write to us',
+    ownersHeading: 'Leave your details',
+    fields: {
+      name: 'Name',
+      firstName: 'First name',
+      lastName: 'Last name',
+      phone: 'Phone',
+      email: 'Email',
+    },
+    optional: '(optional)',
+    send: 'Send on WhatsApp',
+    ownersSend: 'Send a message',
+    notice:
+      'When you press the button, your details are passed to WhatsApp; they reach us only after you press send there. The site does not keep them.',
+    privacy: 'Privacy policy',
+    opened: 'WhatsApp should now open with your message. Press send there.',
+    retry: 'WhatsApp did not open? Click here',
+    errors: {
+      required: 'Please fill in "{field}".',
+      email: 'The email address is not written correctly.',
+    },
+    fallback: 'Send a message on WhatsApp',
+    footerOpening: 'Hello, a message from the website:',
+    ownersOpening: 'Hello, I would like an estimate of what my property could earn (property management):',
+  },
+  credit: {
+    label: 'Design and development:',
+    name: 'Shalom Kumer',
+  },
   footer: {
+    pagesHeading: 'On this site',
+    navLabel: 'Site links',
     legalHeading: 'Information and policies',
   },
   legal: {

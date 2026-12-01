@@ -14,9 +14,7 @@ import CabinFacts from '@components/cabin/CabinFacts.astro';
 import CabinGallery from '@components/cabin/CabinGallery.astro';
 import JumpToRequest from '@components/cabin/JumpToRequest.astro';
 import { toPagePhoto } from '@components/cabin/cabin-photo';
-import ContactDetails from '@components/contact/ContactDetails.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
-import AiNote from '@components/ui/AiNote.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
 import Prose from '@components/ui/Prose.astro';
 import { nextApartments } from '@domain/apartments/next-apartments';
@@ -47,8 +45,6 @@ const cabins = (await getCollection('cabins')).sort((a, b) => a.data.order - b.d
 const ordered = nextApartments(cabins, cabin.id, cabins.length);
 const others = ordered.slice(0, OTHERS_SHOWN);
 const folded = ordered.slice(OTHERS_SHOWN);
-/** The line about AI photos sits under the gallery when it has one; if only the other apartments' photos do, under their rows. */
-const onlyOthersShowAi = !photos.some((photo) => photo.ai) && ordered.some((other) => other.data.photos[0].ai);
 ---
 
 <BaseLayout locale={locale} path={`/cabins/${cabin.id}`} title={name} description={summary}>
@@ -71,6 +67,9 @@ const onlyOthersShowAi = !photos.some((photo) => photo.ai) && ordered.some((othe
         </section>
         <CabinFacts
           locale={locale}
+          price={cabin.data.pricePerNight}
+          address={pick(cabin.data.address, locale)}
+          mapQuery={cabin.data.address.he}
           maxGuests={maxGuests}
           bedrooms={bedrooms}
           bathrooms={bathrooms}
@@ -92,11 +91,9 @@ const onlyOthersShowAi = !photos.some((photo) => photo.ai) && ordered.some((othe
         <HeartRule />
         <ApartmentRows cabins={others} locale={locale} />
         <MoreApartments cabins={folded} locale={locale} start={others.length} label={t.nav.allCabins} />
-        {onlyOthersShowAi && <AiNote locale={locale} />}
       </div>
     </section>
   )}
-  <ContactDetails locale={locale} />
 </BaseLayout>
 
 <style>

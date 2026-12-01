@@ -1,29 +1,18 @@
 ---
-title: Cancellation and refund policy
-description: How to cancel a booking, which cancellation fees apply, and when a refund is given.
-updated: '2026-10-31'
+title: Cancellation Policy and Cancellation Fees
+description: The cancellation fees according to when the cancellation notice is received.
+updated: '2026-12-01'
 order: 3
-draft: "An English version of the Hebrew text. The final wording is set with a lawyer before launch, under the Consumer Protection Law and its regulations."
 ---
 
-## How to cancel
+In the event of a reservation cancellation initiated by the guest, cancellation fees shall apply according to the date on which the cancellation notice is received, relative to the scheduled commencement of the stay, as follows:
 
-A cancellation is made by a written message, on WhatsApp or by email, to the contact details at the bottom of the page. We will confirm that we received it.
+- 14 days or more prior to the scheduled arrival date: No cancellation fee shall apply.
+- Between 7 and 13 days prior to the scheduled arrival date: A cancellation fee of 50% of the total reservation value shall apply.
+- Within 6 days of the scheduled arrival date: A cancellation fee of 100% of the total reservation value shall apply.
 
-## The right to cancel a distance transaction
+In the event of a no-show or early departure, the guest shall be liable for the full reservation amount.
 
-A booking made by phone, on WhatsApp or by email is a distance transaction under the Consumer Protection Law. [TO FILL: the lawyer will word the right to cancel that applies to accommodation services, including the exception for a booking whose start date is close to the date of cancellation.]
+Cancellation notices must be submitted in writing. The date on which the Company receives the cancellation notice shall determine the applicable cancellation fee.
 
-## Cancellation fees and deposit
-
-[TO FILL: the amount of the deposit, the cancellation fees by date of cancellation, and within how many days a refund is paid.]
-
-| When you cancel | The fee | The refund |
-| --- | --- | --- |
-| [TO FILL: date of cancellation] | [TO FILL: the fee] | [TO FILL: the refund] |
-| [TO FILL: date of cancellation] | [TO FILL: the fee] | [TO FILL: the refund] |
-| [TO FILL: date of cancellation] | [TO FILL: the fee] | [TO FILL: the refund] |
-
-## Cancellation by us
-
-If we have to cancel a booking for a reason that depends on us, we will refund the full amount paid. [TO FILL: to confirm with the owner.]
+This policy is subject to the provisions of the Israeli Consumer Protection Law and all other applicable laws and regulations.

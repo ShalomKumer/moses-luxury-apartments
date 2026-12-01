@@ -61,6 +61,7 @@ const texts = {
           {t.dialog}
         </h2>
         <p class="picker__hint" data-picker-hint></p>
+        <p class="picker__price" data-stay-price-panel></p>
       </div>
       <div class="picker__stay">
         {(
@@ -206,6 +207,16 @@ const texts = {
   .picker__title {
     margin: 0;
     font-size: var(--text-xl);
+  }
+
+  /* the stay's price, written by the request's script; part of the heading that a screen reader is told about */
+  .picker__price {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .picker__price:empty {
+    display: none;
   }
 
   /* its room is kept so the calendar does not jump */

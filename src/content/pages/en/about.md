@@ -2,7 +2,6 @@
 title: "About Us"
 description: "Welcome to Moses Luxury Apartments – Where Luxury Meets the Magic of Old City Safed."
 order: 1
-contact: true
 ---
 
 Moses Luxury Apartments | Old City Safed

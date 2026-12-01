@@ -5,6 +5,7 @@ import { resolveStay, toChosenDates, type StayProblem } from '@domain/booking/st
 import { toDateKey } from '@domain/dates/date-key';
 import { fillTemplate } from '@domain/text/fill-template';
 import { applyMessage, readLinkTarget } from './booking-links';
+import { readStayPrice } from './stay-price-view';
 
 /** The elements of the request the controller drives. The apartment select is missing on an apartment's own page. */
 interface Parts {
@@ -81,6 +82,7 @@ export function initBookingRequest(root: HTMLElement): void {
   const target = readLinkTarget(root);
   const problems = readProblems(root);
   if (!parts || !target || !problems) return;
+  const showPrice = readStayPrice(root, parts.unit);
   const anyMax = Number(root.dataset.maxGuests) || 1;
   const capNote = root.dataset.capNote ?? '';
   // the fields are shown only once this script runs: without it they would do nothing
@@ -125,6 +127,7 @@ export function initBookingRequest(root: HTMLElement): void {
 
     const stay = resolveStay(parts.checkIn.value, parts.checkOut.value, today);
     parts.problem.textContent = stay.problem ? problems[stay.problem] : '';
+    showPrice(stay.nights);
 
     // the split is written only while the total is the worked-out one (or the guest typed the same number)
     const split = total !== null && total === worked ? { couples: party.couples, children: party.children } : undefined;

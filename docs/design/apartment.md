@@ -205,3 +205,27 @@ The page follows the decision above. Where the build differs or decides somethin
 - Children and infants as a separate guests field: not assumed (as on the home page).
 
 Iron rules touched: H1, H2, C3, C5, C6, A1, A3, A4, L5, L7, L10, H4.
+
+## Price and address (the user, 2026-11-30)
+
+- **Price:** first thing under "Apartment details": the figure for a night in bold, and under it what it leaves out, with a link to the terms' section on prices. Shekels in Hebrew, US dollars in English.
+- **Address:** its own small heading right after "What the apartment has". No map and no navigation link (that is `feature/directions`).
+- The date picker shows no price, and the search data carries none.
+- **Fixed on the way:** with the keyboard on the phone's "go to the booking request" button, the language offer could cover it where it stood in the page's flow; the bar now rises above it while it has focus (2.4.11).
+
+## The viewer's controls (the user, 2026-12-01)
+
+The close button and the two arrows have no visible frame. The close button is its icon on the viewer's light surface. The arrows have no disc either (the user, later the same day): a light chevron with a dark halo, on the stage or on the photo; pointed at, it darkens what is behind it. On a very light photo the halo is what holds it apart, so it shows less strongly there than the disc did. The edge is kept as a transparent one for forced-colours mode; the focus ring stays.
+
+**The price note again under the address (the user, 2026-12-01):** the same sentence and link as under the price, the last thing of the details, before the band of other apartments.
+
+## The user's changes of 2026-12-01
+
+- Under the date field: the estimated price of the stay (`home.md`).
+- Under the address: two links, Waze and Google Maps, each with its mark in the text's colour; the price note follows them.
+- The contact block is gone; the footer took its place (`menu.md`, "The footer").
+- The two navigation marks are in their own colours (the user, the same day).
+
+## The viewer floats (the user, 2026-12-01, last)
+
+This replaces the framed window above: the viewer has no white frame and no dark box. It covers the window with nothing of its own, the photo floats in the middle, and the page shows through a dimming of 86% (15% darker than the 75% before). On a wide screen the arrows stand beside the photo; on a phone they lie on its edges. The close button, like the arrows, is a light icon with a dark halo and no disc.

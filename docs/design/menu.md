@@ -128,3 +128,15 @@ was not placed again after the number of months changed; a screen reader was not
 still spoke of the table of contents. The security review found nothing.
 
 Iron rules touched: A1, A2, A3, A4, A5, A7, H1, H7, L6, L7, E1, E2, E3, E4, E6, S10, C2, C3, C6.
+
+## The language switch (the user, 2026-11-30)
+
+A flag alone: the US flag on Hebrew pages, the Israeli flag on English ones (our drawings). The language's own name stays for screen readers. On a narrow screen it now also sits in the bar beside the menu button (the drawer keeps its own); at 320 px the bar stays one row. A flag stands for a country, not a language: the user chose it, and the hidden name carries the meaning.
+
+**Frame removed (the user, 2026-12-01):** the language switch has no visible frame, and the flag no outline. The edge is kept as a transparent one for forced-colours mode; the focus ring stays.
+
+## The footer (the user, 2026-12-01)
+
+Three columns on every page, after a picture of another site's footer (the arrangement only, C6): the logo with the phone, WhatsApp and email; the menu's links without "contact", "our apartments" first, and the legal pages (the "all apartments" button was removed by the user the same day); and a short form that opens WhatsApp: a name and a phone, both required, in one row (the user's second round of the same day removed the email and the message box). On a narrow screen the columns stack. The contact block that stood above the footer on the home, apartment, about and property pages is gone, with its handwritten slogan, and "contact" in the menu leads to the footer. The footer is the same on every page: the property management page, which has a form of its own too, shows both (the user, the same day, replacing "one form on that page").
+**Later the same day** the user removed the logo from the footer: its first column holds the phone, WhatsApp and the email under "contact".
+The footer is blue (`brand.md`), and under it a light strip names who designed and built the site, as a link to their WhatsApp.

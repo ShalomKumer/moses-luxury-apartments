@@ -19,6 +19,7 @@
     "fonts:build": "node scripts/fonts/subset-fonts.mjs",
     "brand:build": "node scripts/brand/build-logo.mjs",
     "brand:share": "node scripts/brand/build-share-image.mjs",
+    "brand:favicon": "node scripts/brand/build-favicon.mjs",
     "photos:check": "node scripts/photos/check-photos.mjs",
     "budget:check": "node scripts/budget/check-budget.mjs",
     "licenses:check": "node scripts/check-licenses.mjs",
