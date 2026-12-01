@@ -15,7 +15,12 @@ function grouped(amount: number): string {
   return String(amount).replace(/\B(?=(\d{3})+$)/g, ',');
 }
 
-/** The figure with its currency sign: "5,000 ₪" in Hebrew, "$1,500" in English. */
+/** A figure with its language's currency sign: "5,000 ₪" in Hebrew, "$1,500" in English. */
+export function formatAmount(amount: number, language: 'he' | 'en'): string {
+  return language === 'he' ? `${grouped(amount)} ₪` : `$${grouped(amount)}`;
+}
+
+/** The price of a night in the language's own currency, from its own figure. */
 export function formatNightPrice(price: NightPrice, language: 'he' | 'en'): string {
-  return language === 'he' ? `${grouped(price.ils)} ₪` : `$${grouped(price.usd)}`;
+  return formatAmount(language === 'he' ? price.ils : price.usd, language);
 }

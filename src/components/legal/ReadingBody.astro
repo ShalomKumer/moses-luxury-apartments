@@ -84,6 +84,14 @@ const { centered } = Astro.props;
     text-align: center;
   }
 
+  /* a centred page keeps a list's markers beside its lines: the list is centred as one block */
+  .legal[data-centered] .legal__text :global(ul) {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    text-align: start;
+  }
+
   .legal[data-centered] .legal__text :global(h2)::after {
     margin-inline: auto;
   }

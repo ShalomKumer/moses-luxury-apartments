@@ -13,8 +13,13 @@
   --color-accent: #c9972c;
   --color-accent-hover: #d9ae4c;
   --color-on-accent: #201f20;
-  --color-link: #86601f;
-  --color-link-hover: #5f4312;
+  /* the blue of Safed (the user, 2026-12-01: RAL 5000 as Nirlat shows it): headings, links and the footer */
+  --color-blue: #17336b;
+  --color-on-blue: #ffffff;
+  --color-on-blue-link: #f0cf7e;
+  --color-on-blue-error: #ffd6cc;
+  --color-link: #17336b;
+  --color-link-hover: #0e2149;
   --color-focus: #201f20;
   /* The tinted band under an apartment's details that holds the other apartments (docs/design/apartment.md). */
   --color-band: #f1ead9;
@@ -29,6 +34,15 @@
   --color-unknown-text: #45443e;
   --color-selected-bg: #201f20;
   --color-selected-text: #ffffff;
+  /* other companies' marks, in their own colours: only for `BrandMark.astro`, never for the site's design */
+  --brand-google-navy: #1a73e8;
+  --brand-google-red: #ea4335;
+  --brand-google-blue: #4285f4;
+  --brand-google-yellow: #fbbc04;
+  --brand-google-green: #34a853;
+  --brand-waze-blue: #33ccff;
+  --brand-waze-white: #ffffff;
+  --brand-waze-black: #000000;
   /* Text over a photo sits on a plate of this colour, at this strength or more (A1, tests/policy/contrast.test.ts). */
   --color-scrim: #12100e;
   --color-on-scrim: #ffffff;

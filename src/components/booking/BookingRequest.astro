@@ -1,6 +1,7 @@
 ---
 /**
- * The booking request: which apartment (on the home page; an apartment's own page has it fixed), the dates (one picker), the
+ * The booking request: which apartment (on the home page; an apartment's own page has it fixed), the dates (one picker)
+ * with the estimated price of the stay under them, the
  * couples, the children and the total of guests, a name, and the WhatsApp and email buttons. It is a group of
  * controls, not a form: nothing is submitted to the site, and no availability is looked up (L5, L10, H4). Without
  * JavaScript the buttons still open a plain message.
@@ -10,6 +11,7 @@ import DateRangePicker from '@components/booking/DateRangePicker.astro';
 import BookingGuests from '@components/booking/BookingGuests.astro';
 import BookingLinks from '@components/booking/BookingLinks.astro';
 import BookingName from '@components/booking/BookingName.astro';
+import StayPrice from '@components/booking/StayPrice.astro';
 import { SITE, WHATSAPP_PHONE } from '@config/site';
 import { buildBookingMessage } from '@domain/booking/booking-message';
 import { maxGuestsOf } from '@domain/booking/guests';
@@ -30,7 +32,19 @@ interface Props {
 const { locale, cabins, fixed = false, id } = Astro.props;
 const t = getMessages(locale);
 const request = t.home.request;
-const units = cabins.map((cabin) => ({ id: cabin.id, name: pick(cabin.data.name, locale), max: cabin.data.maxGuests }));
+const units = cabins.map((cabin) => ({
+  id: cabin.id,
+  name: pick(cabin.data.name, locale),
+  max: cabin.data.maxGuests,
+  // the page's own currency only: the figure of the other language is not sent
+  price: locale === 'he' ? cabin.data.pricePerNight.ils : cabin.data.pricePerNight.usd,
+}));
+// the sentences of the price line, with the picker's own words for the number of nights
+const priceTexts = {
+  ...request.stayPrice,
+  nightsOne: request.picker.nightsOne,
+  nights: request.picker.nights,
+};
 const maxGuests = maxGuestsOf(units.map((unit) => unit.max));
 const fixedName = fixed ? (units[0]?.name ?? null) : null;
 // without the script the message still has its name line, for the guest to fill in the app
@@ -51,6 +65,9 @@ const message = buildBookingMessage(t.booking.message, fixedName, null, undefine
   data-cap-note={request.capNote}
   data-max-guests={maxGuests}
   data-unit-name={fixedName ?? undefined}
+  data-unit-price={fixed ? units[0]?.price : undefined}
+  data-price-language={locale}
+  data-price-texts={JSON.stringify(priceTexts)}
 >
   <div class="request__fields">
     {!fixed && (
@@ -59,7 +76,7 @@ const message = buildBookingMessage(t.booking.message, fixedName, null, undefine
         <select id="request-unit" data-request-unit>
           <option value="">{request.unitAny}</option>
           {units.map((unit) => (
-            <option value={unit.id} data-max={unit.max}>
+            <option value={unit.id} data-max={unit.max} data-price={unit.price}>
               {unit.name}
             </option>
           ))}
@@ -67,6 +84,7 @@ const message = buildBookingMessage(t.booking.message, fixedName, null, undefine
       </div>
     )}
     <DateRangePicker locale={locale} idPrefix="request" />
+    <StayPrice />
     <BookingGuests locale={locale} idPrefix="request" />
     <BookingName locale={locale} idPrefix="request" />
     <p class="request__cap-note" data-guests-note role="status"></p>
@@ -109,6 +127,7 @@ const message = buildBookingMessage(t.booking.message, fixedName, null, undefine
   .request__fields :global(.request__dates),
   .request__fields :global(.request__total),
   .request__fields :global(.request__name),
+  .request__fields :global(.request__price),
   .request__cap-note {
     grid-column: 1 / -1;
   }

@@ -30,22 +30,6 @@ for (const { label, path, alt } of PAGES) {
       expect(sizes.reserved).toEqual(sizes.natural);
     });
 
-    test('the contact logo is the whole lockup, loads once it is near, and reserves its own size', async ({ page }) => {
-      await page.goto(path);
-      const logo = page.locator('.contact__logo');
-      await logo.scrollIntoViewIfNeeded();
-      await expect(logo).toHaveAttribute('src', '/brand/logo-full.webp');
-      await expect(logo).toHaveAttribute('alt', alt);
-      await expect
-        .poll(() => logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
-        .toBe(true);
-      const sizes = await logo.evaluate((img: HTMLImageElement) => ({
-        natural: [img.naturalWidth, img.naturalHeight],
-        reserved: [Number(img.getAttribute('width')), Number(img.getAttribute('height'))],
-      }));
-      expect(sizes.reserved).toEqual(sizes.natural);
-    });
-
     test('the page does not scroll sideways', async ({ page }) => {
       await page.goto(path);
       const overflow = await page.evaluate(

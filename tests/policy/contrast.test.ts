@@ -53,6 +53,9 @@ const EDGE_PAIRS: [string, string][] = [
   ['border', 'surface'],
   ['focus', 'bg'],
   ['focus', 'surface'],
+  // on the blue footer: the ink ring is carried by its white halo, and the gold button stands out by its own fill
+  ['surface', 'blue'],
+  ['accent', 'blue'],
   // the other apartments' rows on their band: the edge of a chip or a button and the focus ring
   ['border', 'band'],
   ['focus', 'band'],
@@ -60,8 +63,20 @@ const EDGE_PAIRS: [string, string][] = [
   ['selected-bg', 'surface'],
   // the date picker's focus ring on a shaded day
   ['focus', 'notice-bg'],
-  // the photo viewer's arrows and close button: a white face on the dark stage
+  // the white part of the focus ring on the viewer's dark stage
   ['surface', 'scrim'],
+  // the viewer's arrows: a light chevron on the dark stage, with no disc behind it
+  ['on-scrim', 'scrim'],
+  // the blue of Safed: headings and links on the site's grounds, and the footer's words, links and form errors on it
+  ['blue', 'bg'],
+  ['blue', 'surface'],
+  ['blue', 'band'],
+  ['blue', 'notice-bg'],
+  ['on-blue', 'blue'],
+  ['on-blue-link', 'blue'],
+  ['on-blue-error', 'blue'],
+  // the corner button: the gold arrow on ink
+  ['accent', 'text'],
   // the band's edge against the page, and a card's edge on the band
   ['border', 'band'],
 ];

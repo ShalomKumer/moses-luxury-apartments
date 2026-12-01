@@ -3,7 +3,8 @@
  * from outside (the site never writes HTML from a string, S1). Their licences sit beside this file: the phone, the envelope and the apartment features (Wi-Fi, bath, flame, waves, mountain, door, trees, bed, wall,
  * brush, utensils; the back-to-top arrow; the viewer's two arrows and its cross; the menu's three lines; the date picker's calendar; Lucide v0.469.0) are from Lucide (ISC,
  * LICENSE-lucide.txt), the WhatsApp mark is from Simple Icons (CC0, LICENSE-simple-icons.txt). The WhatsApp name and mark
- * stay Meta's trademark: the mark is drawn unchanged, only to say "this opens WhatsApp", next to the word (C2).
+ * stay Meta's trademark: the mark is drawn unchanged, only to say "this opens WhatsApp", next to the word (C2). The marks
+ * that are drawn in their own colours are in `brand-marks.ts`.
  */
 
 /** The icons the site draws. */
@@ -19,6 +20,8 @@ export type IconName =
   | 'balcony'
   | 'trees'
   | 'bed'
+  | 'users'
+  | 'clock'
   | 'brick-wall'
   | 'paintbrush'
   | 'utensils'
@@ -103,6 +106,18 @@ export const ICONS: Record<IconName, IconShape> = {
       'M7 16v6',
       'M13 19v3',
       'M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5',
+    ],
+  },
+  // a clock face and its two hands, drawn here for this project (C2)
+  clock: { style: 'stroke', paths: ['M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z', 'M12 7.5V12l3 2'] },
+  // two people, drawn here for this project (C2): two heads and their shoulders, in the line style of the other icons
+  users: {
+    style: 'stroke',
+    paths: [
+      'M9 3.5a4 4 0 1 0 0 8 4 4 0 1 0 0-8z',
+      'M2 20.5v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1',
+      'M16 4a4 4 0 0 1 0 7',
+      'M18 14.8a5 5 0 0 1 4 4.9v.8',
     ],
   },
   // Lucide's "bed-double"

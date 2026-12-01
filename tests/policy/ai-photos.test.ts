@@ -1,6 +1,6 @@
 // A page with a photo made or edited with AI carries the line about it (C3, H1; the user's decision, 2026-11-29), and
 // `ai: true` in an apartment's file is what brings the line. It must agree with `src/content/photos.md` (where a photo
-// came from), or a page could show such a photo with no notice. That each page really shows the line: ai-note.spec.ts.
+// came from), or a page could show such a photo with no notice. No page says so since 2026-12-01 (ai-note.spec.ts); the record is kept.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';

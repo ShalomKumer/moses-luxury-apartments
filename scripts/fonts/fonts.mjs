@@ -5,6 +5,6 @@ export const FONTS = [
   { file: 'FrankRuhlLibre', folder: 'frank-ruhl-libre', axes: { wght: { min: 500, max: 700 } } },
   // Body and interface text.
   { file: 'Heebo', folder: 'heebo', axes: { wght: { min: 400, max: 700 } } },
-  // The slogan only: handwriting, never reading text.
+  // Handwriting, never reading text. It wrote only the slogan, which left the pages on 2026-12-01: no page loads it now.
   { file: 'GveretLevin', folder: 'gveret-levin', axes: null },
 ];

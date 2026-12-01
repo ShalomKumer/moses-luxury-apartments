@@ -1,0 +1,61 @@
+---
+/**
+ * A mark in its owner's own colours, beside its name. Decoration only: hidden from a screen reader, which reads the name
+ * (A4). Its colours are the brand tokens, chosen by a class: the page's policy allows no inline style.
+ */
+import { BRAND_MARKS, type BrandName } from './icons/brand-marks';
+
+interface Props {
+  name: BrandName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg class="brand-mark" viewBox="0 0 24 24" width="1.5em" height="1.5em" aria-hidden="true" focusable="false">
+  {BRAND_MARKS[name].map((layer) => (
+    <path
+      class={`brand-mark__${layer.tone}`}
+      d={layer.d}
+      transform={layer.inset ? 'translate(3.6 3.6) scale(0.7)' : undefined}
+    />
+  ))}
+</svg>
+
+<style>
+  .brand-mark {
+    flex: none;
+  }
+
+  .brand-mark__google-navy {
+    fill: var(--brand-google-navy);
+  }
+
+  .brand-mark__google-red {
+    fill: var(--brand-google-red);
+  }
+
+  .brand-mark__google-blue {
+    fill: var(--brand-google-blue);
+  }
+
+  .brand-mark__google-yellow {
+    fill: var(--brand-google-yellow);
+  }
+
+  .brand-mark__google-green {
+    fill: var(--brand-google-green);
+  }
+
+  .brand-mark__waze-blue {
+    fill: var(--brand-waze-blue);
+  }
+
+  .brand-mark__waze-white {
+    fill: var(--brand-waze-white);
+  }
+
+  .brand-mark__waze-black {
+    fill: var(--brand-waze-black);
+  }
+</style>

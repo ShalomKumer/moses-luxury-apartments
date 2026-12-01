@@ -57,8 +57,10 @@ font at the same size, so the swap does not move the text.
 - Corners 10 px on controls, 14 px on cards, 22 px on a large photo.
 - The thin rule with a small heart, drawn in our own SVG after the logo's, under the heading of a section.
 - A 4 px gold bar on top of the search card and the results box.
-- The roof (a gold chevron with a small four-pane window) is the logo's mark; the favicon should be built from it once
-  the owner sends the original vector file.
+- The roof (a gold chevron with a small four-pane window) is the logo's mark.
+- **The tab's icon (the user, 2026-12-01):** the logo cut to the roof and both names, on a white square, made from
+  `logo-name.webp` by `npm run brand:favicon`. At 16 and 32 px the names cannot be read; the roof alone was shown to the
+  user as the clearer choice. The owner's vector file is still owed.
 
 ## The logo file
 
@@ -88,3 +90,7 @@ font at the same size, so the swap does not move the text.
   confirmation is still to come with the handover. The original vector file is still welcome (see above).
 
 Iron rules touched: C1, C3, C6, A1, A3, L7, H1.
+
+## The blue of Safed (the user, 2026-12-01)
+
+A second colour beside the logo's gold and ink: **RAL 5000** as Nirlat's fan shows it on a screen, `#17336b` (paint may differ). The user saw three versions on the real site and chose the third: headings, links, the facts' icons, the outline buttons and the whole footer are blue; on the footer the words are white and the links a light gold (`#f0cf7e`). Gold stays the fill and the ornament. The headline over the home photo stays white. All pairs are pinned in `tests/policy/contrast.test.ts`.

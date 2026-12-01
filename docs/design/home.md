@@ -166,3 +166,22 @@ Iron rules touched: H1, H2, C3, C5, C6, A1, A3, A4, L5, L7, L10, H4.
 - **Rows:** the apartment's name is a link to its page (as the button is); under the badges, the price of a night and what it leaves out. One note with a link to the terms closes the list.
 - **Main photos:** nine apartments got the photo the user picked by its number in the viewer.
 - **Third point:** "צפת, רוח, אוויר, אווירה, נוף." with our drawing of a sun over two hills; a title with no text under it.
+
+## The hero photo goes back (the user, 2026-12-01)
+
+The home page's large photo, which is the Artist's Estate's main photo, is again the terrace at sunset, as before the new photos of 2026-11-29. It is `artist-estate/photo-33` (the same source file as the old `terrace-sunset`; the 1280 file is the same size to the byte). The file carries OpenAI content credentials, so it stays declared (`ai: true`) and the pages that show it carry the line about AI photos. The round terrace (`photo-06`) is now second.
+
+**2026-12-01 (the user):** the sentence under each row's price is gone. What the prices leave out is said once under each list of rows, beside the price on the apartment's own page, and in the terms.
+The slogan under the headline on the photo is gone too; it stays in the logo's picture and in the contact block.
+
+## The user's changes of 2026-12-01
+
+- The three points are titles alone, with no line under them.
+- Under the date field of the booking request: the nights and their total, "3 nights – $4,500" (the sum is not written out), with a note that it is an estimate; the same total stands at the top of the calendar's window, under the stay's dates. With "any apartment" both say to choose one first. The total is not put into the message. The Hebrew note is the user's own "* מחיר משוער"; the English one still says that the price confirmed in writing binds.
+- The contact block is gone; the footer took its place (`menu.md`, "The footer"). The handwritten font now writes nothing, so no page downloads it; its file stays until the user decides.
+- No price note under the list of rows, here or among an apartment page's other apartments (the user's third round). The note stays beside the price and under the address on each apartment's page, and in the terms.
+- Each row shows what the apartment holds as one line with icons (guests, bedrooms, bathrooms), in place of "up to X guests" and the badges; the apartment's page shows the same line in place of its three boxes, and keeps its badges.
+- The floating WhatsApp button comes in a second after the page, with a pop and two rings; with reduced motion it only appears.
+- An apartment's badges are drawn like the capacity line above them: bronze icons and the same words, with no pills (one shared style, `.fact-line`).
+- The back-to-top button is a thick gold arrow on an ink disc. A first design with the logo's roof and window was rejected by the user the same day: it read as a house.
+- The "our apartments" link is first among the footer's site links. The property page lost the sentence with the number under its question.

@@ -8,7 +8,7 @@ const LANGUAGES = [
     label: 'Hebrew',
     base: '',
     price: '5,000 ₪ ללילה',
-    short: 'לא כולל יולי–אוגוסט',
+    excluded: 'ביולי–אוגוסט',
     address: 'רחוב יז 8, צפת',
     addressHeading: 'כתובת',
     termsHeading: 'מחירים',
@@ -18,7 +18,7 @@ const LANGUAGES = [
     label: 'English',
     base: '/en',
     price: '$1,500 per night',
-    short: 'Excludes July–August',
+    excluded: 'July and August',
     address: '8 Yud-Zayin Street, Tzfat',
     addressHeading: 'Address',
     termsHeading: 'Prices',
@@ -34,14 +34,17 @@ for (const language of LANGUAGES) {
   const apartment = `${language.base}/cabins/artist-estate/`;
 
   test.describe(`apartment details, ${language.label}`, () => {
-    test('every row of the home page carries a price and what it leaves out', async ({ page }) => {
+    // the user, 2026-12-01: no sentence under the price in a row, and none under the list of rows either; what the
+    // prices leave out is said on each apartment's page and in the terms
+    test('every row of the home page carries a price, and no note stands under the list', async ({ page }) => {
       await page.goto(home);
       const rows = page.locator('#cabins .row');
       const total = await rows.count();
       await expect(page.locator('#cabins .row__price strong')).toHaveCount(total);
-      await expect(page.locator('#cabins .row__price small')).toHaveCount(total);
-      await expect(rows.first().locator('.row__price')).toContainText(language.price);
-      await expect(rows.first().locator('.row__price')).toContainText(language.short);
+      await expect(rows.first().locator('.row__price')).toHaveText(language.price);
+      await expect(page.locator('#cabins .price-note')).toHaveCount(0);
+      await page.goto(apartment);
+      await expect(page.locator('.cabin__more .price-note')).toHaveCount(0);
     });
 
     test('the apartment page shows the price, and its note leads to the terms’ section on prices', async ({ page }) => {
@@ -65,7 +68,24 @@ for (const language of LANGUAGES) {
       await expect(block.locator('p')).toHaveText(language.address);
     });
 
-    test('the date picker still shows no price', async ({ page }) => {
+    // the user, 2026-12-01: the three business placeholders left the footer; the contact details stay
+    test('the footer carries no placeholder, and still the phone and the email', async ({ page }) => {
+      await page.goto(home);
+      const footer = page.locator('.site-footer');
+      await expect(footer).not.toContainText(/למילוי|TO FILL|\[/);
+      await expect(footer.locator('a[href^="tel:"]').first()).toBeVisible();
+      await expect(footer.locator('a[href^="mailto:"]')).toBeVisible();
+    });
+
+    // the user, 2026-12-01: the same note under the address, the last thing before the other apartments
+    test('the note about the prices also comes right under the address', async ({ page }) => {
+      await page.goto(apartment);
+      const note = page.locator('.cabin-facts__address + .price-note');
+      await expect(note).toContainText(language.excluded);
+      await expect(note.locator('a')).toHaveAttribute('href', new RegExp(`^${language.base}/terms/?#`));
+    });
+
+    test('the date picker shows no price before the dates are chosen', async ({ page }) => {
       await page.goto(apartment);
       await expect(page.locator('[data-picker-dialog]')).not.toContainText(/₪|\$/);
     });

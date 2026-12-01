@@ -1,0 +1,39 @@
+---
+/**
+ * The estimated price of the stay, under the date field. Empty until the two dates are chosen; the request's script
+ * writes it (`stay-price-view.ts`). A live region that is always in the page, so a screen reader hears the sum change.
+ */
+// it takes nothing (the line also keeps the formatter from dropping the frontmatter's first fence)
+export type Props = Record<string, never>;
+---
+
+<p class="request__price" data-stay-price role="status" aria-atomic="true">
+  <strong data-stay-price-line></strong>
+  <span data-stay-price-note></span>
+</p>
+
+<style>
+  .request__price {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+  }
+
+  /* empty, it takes no row of the grid, and it stays in the accessibility tree */
+  .request__price:not([data-shown]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .request__price span {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .request__price span:empty {
+    display: none;
+  }
+</style>

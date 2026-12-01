@@ -94,19 +94,27 @@ for (const { path, label, rtl } of PAGES) {
       }
     });
 
-    test('loads its three fonts from our own host', async ({ page }) => {
+    // the third, handwritten one wrote only the slogan, which left the photo and the old contact block (2026-12-01)
+    test('loads its two fonts from our own host', async ({ page }) => {
       await page.goto(path);
       const loaded = await page.evaluate(async () => {
         await document.fonts.ready;
         return [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family);
       });
-      expect(loaded.sort()).toEqual(['Frank Ruhl Libre', 'Gveret Levin', 'Heebo'].sort());
+      expect(loaded.sort()).toEqual(['Frank Ruhl Libre', 'Heebo'].sort());
     });
 
-    test('keeps the headline and the slogan to two lines on a phone, in both languages', async ({ page, viewport }) => {
+    // the user, 2026-12-01: the slogan left the photo (it stays in the logo's picture)
+    test('shows the headline alone over the photo, without the slogan', async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('.hero__text > *')).toHaveCount(1);
+      await expect(page.locator('.hero__text h1')).toBeVisible();
+    });
+
+    test('keeps the headline to two lines on a phone, in both languages', async ({ page, viewport }) => {
       test.skip((viewport?.width ?? 0) >= 768, 'the lines are wide enough on a larger screen');
       await page.goto(path);
-      for (const selector of ['.hero h1', '.hero__slogan']) {
+      for (const selector of ['.hero h1']) {
         const lines = await page.locator(selector).evaluate((element) => {
           const style = getComputedStyle(element);
           return Math.round(element.getBoundingClientRect().height / Number.parseFloat(style.lineHeight));

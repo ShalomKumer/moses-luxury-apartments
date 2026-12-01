@@ -111,8 +111,11 @@ test('on a phone, an apartment page lifts the button above the request bar and n
   }
 });
 
-test('a page too short to scroll never shows it', async ({ page }) => {
+test('a page too short to scroll never shows it', async ({ page, viewport }) => {
+  // a window tall enough for the whole of the shortest page with its footer, which is tall on a phone
+  await page.setViewportSize({ width: viewport?.width ?? 375, height: 3000 });
   await page.goto('/404.html');
+  expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 10000));
   await expect(page.locator('[data-back-to-top]')).toBeHidden();
 });
@@ -127,4 +130,19 @@ test.describe('without JavaScript', () => {
     await expect(button).toHaveAttribute('href', '#top');
     await expect(page.locator('#top')).toHaveCount(1);
   });
+});
+
+// the user, 2026-12-01: a design of the site's own that plainly reads as "up": a thick gold arrow on an ink disc (a first
+// try with the logo's roof read as a house)
+test('shows a thick up arrow, gold on ink', async ({ page }) => {
+  await page.goto('/cabins/nobility-1/');
+  await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
+  const button = page.locator('[data-back-to-top]');
+  await expect(button).toBeVisible();
+  await expect(button).toHaveCSS('background-color', 'rgb(32, 31, 32)');
+  await expect(button).toHaveCSS('color', 'rgb(201, 151, 44)');
+  // the arrow's head and its shaft
+  const arrow = button.locator('svg[aria-hidden="true"]');
+  await expect(arrow.locator('path')).toHaveCount(2);
+  await expect(arrow).toHaveCSS('stroke-width', '3px');
 });

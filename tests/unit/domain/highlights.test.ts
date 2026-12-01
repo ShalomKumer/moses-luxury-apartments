@@ -7,7 +7,6 @@ import {
   highlightLabel,
   missingEvidence,
   orderHighlights,
-  specialHighlights,
   type Highlight,
   type HighlightTexts,
 } from '@domain/apartments/highlights';
@@ -32,31 +31,6 @@ describe('orderHighlights', () => {
 
   it('handles an empty list', () => {
     expect(orderHighlights([])).toEqual([]);
-  });
-});
-
-describe('specialHighlights', () => {
-  const list: Highlight[] = [
-    { kind: 'murals' },
-    { kind: 'wifi' },
-    { kind: 'shabbos-kitchen' },
-    { kind: 'sauna' },
-    { kind: 'jacuzzi', count: 3 },
-    { kind: 'view' },
-  ];
-
-  it('leaves out Wi-Fi and the Shabbos kitchen, which every apartment has', () => {
-    expect(kinds(specialHighlights(list, 10))).toEqual(['jacuzzi', 'sauna', 'view', 'murals']);
-  });
-
-  it('keeps at most the number asked for, the first in page order', () => {
-    expect(kinds(specialHighlights(list, 3))).toEqual(['jacuzzi', 'sauna', 'view']);
-  });
-
-  it('returns nothing for zero, a negative number or an apartment with nothing special', () => {
-    expect(specialHighlights(list, 0)).toEqual([]);
-    expect(specialHighlights(list, -2)).toEqual([]);
-    expect(specialHighlights([{ kind: 'wifi' }, { kind: 'shabbos-kitchen' }], 3)).toEqual([]);
   });
 });
 

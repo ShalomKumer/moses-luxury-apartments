@@ -1,7 +1,7 @@
 ---
 /**
- * The three points under the apartments. The first two are written from what the site really does; the third is the
- * user's own line about the town (2026-11-30), a title alone.
+ * The three points under the apartments, each a title alone (the user, 2026-12-01). The first two say what the site really
+ * does; the third is the user's own line about the town (2026-11-30).
  */
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
@@ -16,12 +16,12 @@ const points = getMessages(locale).home.points;
 /** The icons are drawn here, for this project (C2): a pin, a speech bubble, a sun over two hills. */
 const items = [
   {
-    text: points.place,
+    title: points.place.title,
     icon: 'M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21zM12 8.3a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z',
   },
-  { text: points.direct, icon: 'M4 5h16v11H9l-5 4z' },
+  { title: points.direct.title, icon: 'M4 5h16v11H9l-5 4z' },
   {
-    text: { title: points.third.title, body: '' },
+    title: points.third.title,
     icon: 'M3 19l6-8 4 5 2.5-3L21 19zM16 4.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z',
   },
 ];
@@ -43,8 +43,7 @@ const items = [
           >
             <path d={item.icon}></path>
           </svg>
-          <h2>{item.text.title}</h2>
-          {item.text.body && <p>{item.text.body}</p>}
+          <h2>{item.title}</h2>
         </li>
       ))}
     </ul>
@@ -73,11 +72,6 @@ const items = [
   .point h2 {
     font-size: var(--text-lg);
     margin-block-end: var(--space-1);
-  }
-
-  .point p {
-    margin: 0;
-    color: var(--color-text-muted);
   }
 
   @media (min-width: 48rem) {

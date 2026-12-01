@@ -4,7 +4,7 @@ A public Hebrew site for the owner's apartments (the folder and first brief say 
 being confirmed): each unit's photos and details, and booking by WhatsApp or email, in **Hebrew (`/`) and English (`/en/`)**. **It shows no availability and has no
 date search**: the owner keeps the bookings in his own Google Calendars (`docs/architecture.md`).
 
-- [Architecture](docs/architecture.md): static pages, no server code, no forms, no sign-in, no payment on the site.
+- [Architecture](docs/architecture.md): static pages, no server code, no form that sends anything to the site, no sign-in, no payment on the site.
 - [Brand](docs/design/brand.md): what the owner's logo dictates (palette, type, shapes).
 - [Iron rules and the client checklist](docs/compliance.md): law, privacy, accessibility, security, licences; the
   status of each.

@@ -1,7 +1,7 @@
 // The booking and contact links in a real browser: WhatsApp opens in a new tab with the ready message; the email button opens a
 // new message in the mail app on a phone (`mailto:`, the user's decision of 2026-11-18, which reverses the removal of the
-// mail-app link of 2026-11-10) and Gmail's compose window in a new tab on a computer; the contact section and the footer
-// carry only the plain address link; phone numbers dial with `tel:`; the icons beside the words are decoration.
+// mail-app link of 2026-11-10) and Gmail's compose window in a new tab on a computer; the footer
+// carries only the plain address link; phone numbers dial with `tel:`; the icons beside the words are decoration.
 import { expect, test } from '@playwright/test';
 import { bookingMessage, emailLink } from './helpers/booking-message';
 
@@ -83,7 +83,7 @@ for (const { path, label } of PAGES) {
       const phones = page.locator('footer a[href^="tel:+972"]');
       await expect(phones).toHaveCount(1);
       await expect(phones).toHaveAttribute('href', 'tel:+972534369490');
-      const icons = page.locator('footer svg.icon, #contact svg.icon');
+      const icons = page.locator('footer svg.icon');
       const count = await icons.count();
       expect(count).toBeGreaterThan(0);
       for (let index = 0; index < count; index += 1) {
@@ -93,26 +93,20 @@ for (const { path, label } of PAGES) {
   });
 }
 
-test.describe('contact section', () => {
+test.describe('the ways to reach the owner, in the footer', () => {
   test('opens WhatsApp in a new tab, shows the plain address only (no Gmail link), and the phones are tel links', async ({
     page,
   }) => {
     await page.goto('/');
-    const contact = page.locator('#contact');
-    const whatsapp = contact.locator('a[href^="https://wa.me/"]');
+    const ways = page.locator('.site-footer__ways');
+    const whatsapp = ways.locator('a[href^="https://wa.me/"]');
     await expect(whatsapp).toHaveAttribute('target', '_blank');
     expect((await whatsapp.getAttribute('rel')) ?? '').toContain('noreferrer');
-    await expect(
-      page.locator('#contact a[href^="https://mail.google.com/"], footer a[href^="https://mail.google.com/"]'),
-    ).toHaveCount(0);
-    await expect(contact.locator('a[href^="mailto:"]')).toHaveCount(1);
+    await expect(page.locator('footer a[href^="https://mail.google.com/"]')).toHaveCount(0);
     await expect(page.locator('footer a[href^="mailto:"]')).toHaveCount(1);
     // the one number the business keeps: dialled, and the WhatsApp link goes to it
-    await expect(contact.locator('a[href^="tel:+972"]')).toHaveCount(1);
-    await expect(contact.locator('a[href^="tel:+972"]')).toHaveAttribute('href', 'tel:+972534369490');
-    expect((await contact.locator('a[href^="https://wa.me/"]').getAttribute('href')) ?? '').toContain(
-      'wa.me/972534369490',
-    );
-    expect(await contact.locator('a[href^="mailto:"]').count()).toBe(1);
+    await expect(ways.locator('a[href^="tel:+972"]')).toHaveCount(1);
+    await expect(ways.locator('a[href^="tel:+972"]')).toHaveAttribute('href', 'tel:+972534369490');
+    expect((await whatsapp.getAttribute('href')) ?? '').toContain('wa.me/972534369490');
   });
 });

@@ -115,7 +115,7 @@ for (const { from, name, target } of [
     expect((await headerBox(page)).top).toBe(0);
     const heading = (await page.locator(target).boundingBox())!;
     expect(heading.y).toBeGreaterThanOrEqual((await headerBox(page)).bottom);
-    // the contact section ends the page, so "down" is tried only where there is room for it
+    // the footer's contact part ends the page, so "down" is tried only where there is room for it
     const room = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
     if (room - landed >= 300) {
       await scrollTo(page, landed + 300);
