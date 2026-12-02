@@ -231,7 +231,7 @@ export const en: Messages = {
     name: 'Shalom Kumer',
   },
   footer: {
-    ways: { call: 'Call us:', showNumber: true, whatsapp: 'Inquire on WhatsApp', email: 'Inquire by email' },
+    ways: { call: 'Call us:', whatsapp: 'Inquire on WhatsApp', email: 'Inquire by email' },
     pagesHeading: 'On this site',
     navLabel: 'Site links',
     legalHeading: 'Information and policies',

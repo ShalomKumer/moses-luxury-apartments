@@ -1,0 +1,76 @@
+---
+/**
+ * A soft background ornament, drawn for this project (C2): fine gold contour lines that sweep like the hills around
+ * Safed, one set in a top corner and one, turned half way round, in the opposite bottom corner (the user, 2026-12-02, who
+ * showed a page with soft shapes in the corners as an example of the feel only, C6). Decoration only: hidden from screen
+ * readers, it takes no clicks and sits behind the text, in the corners where the text does not reach.
+ */
+const lines = Array.from({ length: 7 }, (_, index) => index * 15);
+---
+
+<div class="contour-art" aria-hidden="true">
+  <svg class="contour-art__set contour-art__set--top" viewBox="0 0 420 230" fill="none" stroke="currentColor">
+    {lines.map((offset) => (
+      <path
+        d={`M0 ${70 + offset} C90 ${35 + offset} 170 ${105 + offset} 260 ${62 + offset} S385 ${10 + offset} 420 ${22 + offset}`}
+      />
+    ))}
+  </svg>
+  <svg class="contour-art__set contour-art__set--bottom" viewBox="0 0 420 230" fill="none" stroke="currentColor">
+    {lines.map((offset) => (
+      <path
+        d={`M0 ${70 + offset} C90 ${35 + offset} 170 ${105 + offset} 260 ${62 + offset} S385 ${10 + offset} 420 ${22 + offset}`}
+      />
+    ))}
+  </svg>
+</div>
+
+<style>
+  .contour-art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--color-accent);
+    /* a faint wash of the band's cream under each set, so the corners feel lit rather than drawn */
+    background:
+      radial-gradient(ellipse 38% 55% at 100% 0%, var(--color-band), transparent 70%),
+      radial-gradient(ellipse 38% 55% at 0% 100%, var(--color-band), transparent 70%);
+  }
+
+  .contour-art__set {
+    position: absolute;
+    inline-size: clamp(11rem, 22vw, 20rem);
+    block-size: auto;
+    opacity: 0.5;
+    stroke-width: 1.25;
+    /* the lines fade out toward the middle of the page instead of stopping at an edge */
+    mask-image: linear-gradient(to right, transparent, black 55%);
+  }
+
+  .contour-art__set path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .contour-art__set--top {
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+
+  .contour-art__set--bottom {
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    transform: rotate(180deg);
+  }
+
+  /* the drawing sweeps toward the middle of the page, so on a right-to-left page it is turned over */
+  .contour-art__set:dir(rtl) {
+    scale: -1 1;
+  }
+
+  @media (max-width: 47.99rem) {
+    .contour-art__set {
+      opacity: 0.35;
+    }
+  }
+</style>
