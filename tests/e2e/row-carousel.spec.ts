@@ -275,15 +275,14 @@ for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
     test('pointing at the main photo zooms it in a little and darkens it a little, and moving away puts it back', async ({
       page,
     }) => {
-      test.skip(!(await page.evaluate(() => matchMedia('(any-hover: hover)').matches)), 'a device that can hover only');
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       const { row } = await firstRow(page);
       const photo = row.locator('.row__photo');
       await expect(photo).toHaveCSS('transform', 'none');
       await expect(photo).toHaveCSS('filter', 'none');
       await photo.hover();
-      await expect(photo).toHaveCSS('transform', 'matrix(1.06, 0, 0, 1.06, 0, 0)');
-      await expect(photo).toHaveCSS('filter', 'brightness(0.88)');
+      await expect(photo).toHaveCSS('transform', 'matrix(1.1, 0, 0, 1.1, 0, 0)');
+      await expect(photo).toHaveCSS('filter', 'brightness(0.78)');
       // the frame keeps the corners and cuts what the zoom pushes out
       await expect(row.locator('.row__picture')).toHaveCSS('overflow', 'hidden');
       await row.locator('.row__body').hover();

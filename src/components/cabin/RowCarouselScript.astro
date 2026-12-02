@@ -83,24 +83,24 @@
   }
 
   /* Pointing at the main photo zooms it in a little and darkens it a little (the user, 2026-12-02). The frame keeps the corners
-     and cuts what the zoom pushes out; it eases in and out, and with less motion asked for it just changes. Any device that can
-     hover counts, so a laptop with a touch screen gets it too. */
-  @media (any-hover: hover) {
-    .row__media-link .row__picture {
-      overflow: hidden;
-      border-radius: calc(var(--radius) * 2);
-    }
+     and cuts what the zoom pushes out; it eases in and out, and with less motion asked for it just changes. It is NOT behind
+     an (any-hover: hover) query: a laptop with a touch screen can report that it has no hover (the user's own Chrome did,
+     2026-12-02: any-hover none, pointer coarse, ten touch points), and the effect never showed. A tap on the photo opens the
+     page, so a hover that stays on a touch screen does no harm. */
+  .row__media-link .row__picture {
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 2);
+  }
 
-    .row__media-link .row__photo {
-      transition:
-        transform 0.4s ease,
-        filter 0.4s ease;
-    }
+  .row__media-link .row__photo {
+    transition:
+      transform 0.5s ease,
+      filter 0.5s ease;
+  }
 
-    .row__media-link .row__picture:hover .row__photo {
-      transform: scale(1.06);
-      filter: brightness(0.88);
-    }
+  .row__media-link .row__picture:hover .row__photo {
+    transform: scale(1.1);
+    filter: brightness(0.78);
   }
 
   @media (prefers-reduced-motion: reduce) {
