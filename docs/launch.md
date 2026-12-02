@@ -195,6 +195,18 @@ the bare domain answers 301 to `www` and keeps the path and the query string (`/
 - In a browser (the home page at 375 px with its menu and date sheet; the English Safed page and Atzulat HaKikar A at 1280 px): no console error, no other host, no cookie, no sideways scroll.
 - No dashboard setting changed.
 
+**2026-12-01, the sixth release** (release PR #72, `dev` into `main`, a merge commit; `main` at `ab1e7b4`; it carries PR #70, the prices, the flag language switch and the new main photos, and PR #71: the stay's price under the dates and in the calendar's panel, the Waze and Google Maps links, the three-column footer with a WhatsApp form of a name and a phone, the property management text with its owners' form, the line of guests, bedrooms and bathrooms, the check-in and check-out times, the four legal pages (terms, cancellation policy, accessibility statement, privacy policy), the logo as the tab's icon, the photo viewer that floats, the WhatsApp button's entrance, the back-to-top button and the blue of Safed; the line about AI photos left both languages by the user's decision):
+
+- `npm run verify` on `main`, in one run: every step passed (645 unit tests, 45 pages, 1,768 browser tests with 50 skipped, the budget, the photo check, the secret scan, the licence list and the audit gate, which passed on the reviewed exception for `cross-spawn`, GHSA-ghv9-86vm-4v8m, until **2026-12-15**).
+- The user said "yes" to the deployment in the chat, after the release PR was merged. `npx astro build` and `npx wrangler deploy`: 62 files uploaded, 839 already there. Worker version **`7f69fc43-c678-4e28-b9a4-c02186fd858a`**; the version before was `105df99c-e191-47e3-a7df-93d5c1c3273b`, so `npx wrangler rollback 105df99c-e191-47e3-a7df-93d5c1c3273b --name ahuzot-moses --message "<why>"` goes back.
+- `npm run launch:live -- https://www.mosesluxuryapartments.com --preview https://ahuzot-moses.ahuzot-moses.workers.dev`: all 14 checks passed.
+- By script: the 44 index pages were identical to the build, 857 other files answered 200, no page set a cookie and a missing page answered 404.
+- In a browser (the home page at 375 px and Atzulat HaKikar A at 1280 px): no console error, no other host, no cookie, no browser storage and no sideways scroll.
+- No dashboard setting changed.
+- **Not done:** the screen-reader pass, the two map links tried on a real map, and a real contact-form message sent to the owner's WhatsApp.
+
+**After the sixth release (2026-12-02):** the changes made since stand in `dev` and are not released: the footer in black with gold words, the phone number shown in the footer (`053-` in Hebrew, `+972` in English), "contact" in the menu scrolling to the page's footer, the phone's jump-to-request button removed, the lines under the home page's three points, the wider and taller "about us" block with its rise on scroll, and the carousel of small photos under each home-page row (PR #73 to #75). They go out only with a release PR and the user's separate "yes".
+
 **Not done yet:** the screen-reader pass (A5). The `wrangler rollback` trial (S18) and the decision on whose Cloudflare account this is were both made on 2026-11-18 (above).
 
 ## What this guide could not test
