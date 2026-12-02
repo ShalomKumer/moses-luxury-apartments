@@ -4,8 +4,8 @@
 // Writes the WebP widths into public/photos/<apartment>/, with the camera's metadata (EXIF, GPS) removed.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { encodePhoto } from './encode.mjs';
-import { MAX_BYTES } from './limits.mjs';
+import { encodePhoto, encodeThumbnail } from './encode.mjs';
+import { MAX_BYTES, THUMB_WIDTH } from './limits.mjs';
 import { outputPath } from './output-path.mjs';
 
 const args = process.argv.slice(2);
@@ -51,7 +51,12 @@ try {
 
 let variants;
 try {
-  variants = await encodePhoto(readFileSync(file), MAX_BYTES, pageMaxBytes, phoneMaxBytes);
+  const source = readFileSync(file);
+  variants = [
+    ...(await encodePhoto(source, MAX_BYTES, pageMaxBytes, phoneMaxBytes)),
+    // the small file under a row's main photo on the home page; it is not one of the photo's `widths`
+    { ...(await encodeThumbnail(source)), width: THUMB_WIDTH },
+  ];
 } catch (error) {
   stop(`The photo could not be processed (${error.message}). Send it as a JPEG and try again.`);
 }

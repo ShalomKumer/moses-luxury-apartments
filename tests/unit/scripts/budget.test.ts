@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { APARTMENT_CODE_LIMIT, PAGE_LIMITS, limitsFor } from '../../../scripts/budget/limits.mjs';
+import { APARTMENT_CODE_LIMIT, HOME_CODE_LIMIT, PAGE_LIMITS, limitsFor } from '../../../scripts/budget/limits.mjs';
 import { pageWeight } from '../../../scripts/budget/page-weight.mjs';
 
 const ROOT = 'dist/client';
@@ -191,10 +191,18 @@ describe('check-budget, run in a throw-away folder', () => {
     for (const page of ['cabins/artist-estate/index.html', 'en/cabins/tarpat-18/index.html']) {
       expect(limitsFor(page)).toEqual({ ...PAGE_LIMITS, code: APARTMENT_CODE_LIMIT });
     }
-    for (const page of ['index.html', 'en/index.html', 'privacy/index.html', '404.html']) {
+    for (const page of ['privacy/index.html', 'about/index.html', 'en/safed/index.html', '404.html']) {
       expect(limitsFor(page)).toEqual(PAGE_LIMITS);
     }
     expect(APARTMENT_CODE_LIMIT).toBeGreaterThan(PAGE_LIMITS.code);
+  });
+
+  it('gives the home page, in both languages, the 150 KB code ceiling the user approved for the row carousel (2026-12-02)', () => {
+    for (const page of ['index.html', 'en/index.html']) {
+      expect(limitsFor(page)).toEqual({ ...PAGE_LIMITS, code: HOME_CODE_LIMIT });
+    }
+    expect(HOME_CODE_LIMIT).toBe(150_000);
+    expect(HOME_CODE_LIMIT).toBeLessThan(APARTMENT_CODE_LIMIT);
   });
 
   it('passes a light page and prints the weights', () => {

@@ -22,7 +22,6 @@ export const en: Messages = {
     backToTop: 'Back to top',
     lastUpdated: 'Last updated',
     phone: 'Phone',
-    email: 'Email',
     pageTitle: '{title} | {site}',
   },
   nav: {
@@ -102,14 +101,24 @@ export const en: Messages = {
     points: {
       place: {
         title: "In the heart of Safed's Old City",
+        text: 'Step out the door and meet the real Safed.',
       },
       direct: {
         title: 'Direct booking',
+        text: 'Pay less, and get fast, personal and professional service.',
       },
       third: {
         title: 'Tzfat, spirit, air, atmosphere, views.',
+        text: 'Clear mountain air, and an open view toward the Galilee and the Sea of Galilee.',
       },
     },
+  },
+  /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
+  carousel: {
+    previous: 'Previous photos',
+    next: 'Next photos',
+    pause: 'Pause the photo changes',
+    play: 'Resume the photo changes',
   },
   price: {
     label: 'Price',
@@ -122,7 +131,6 @@ export const en: Messages = {
     details: 'Details and booking',
     about: 'About the apartment',
     more: 'More apartments',
-    jumpToRequest: 'Go to the booking request',
   },
   facts: {
     heading: 'Apartment details',
@@ -230,6 +238,7 @@ export const en: Messages = {
     name: 'Shalom Kumer',
   },
   footer: {
+    ways: { call: 'Call us:', whatsapp: 'Inquire on WhatsApp', email: 'Inquire by email' },
     pagesHeading: 'On this site',
     navLabel: 'Site links',
     legalHeading: 'Information and policies',

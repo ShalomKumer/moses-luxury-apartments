@@ -22,7 +22,7 @@ export const SITE = {
    * The phone numbers. The user gave two on 2026-10-31 (both on WhatsApp, 2026-11-03) and on 2026-11-15 kept only this one:
    * it is shown, dialled, and receives the booking messages (the first marked `whatsapp`).
    */
-  phones: [{ display: '053-436-9490', whatsapp: true }],
+  phones: [{ display: '053-436-9490', international: '+972 53-436-9490', whatsapp: true }],
   /** The booking email (given by the user, 2026-10-31). */
   email: 'Mnm783@gmail.com',
   /** Who designed and built the site, named under the footer with a link to their WhatsApp (their request, 2026-12-01). */

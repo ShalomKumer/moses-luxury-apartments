@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import BookingRequest from '@components/booking/BookingRequest.astro';
 import ApartmentRows from '@components/cabin/ApartmentRows.astro';
 import MoreApartments from '@components/cabin/MoreApartments.astro';
+import RowCarouselScript from '@components/cabin/RowCarouselScript.astro';
 import { toPagePhoto } from '@components/cabin/cabin-photo';
 import HomeAbout from '@components/home/HomeAbout.astro';
 import HomeHero from '@components/home/HomeHero.astro';
@@ -43,8 +44,9 @@ const { shown, rest } = splitList(cabins, ROWS_SHOWN);
     <div class="container">
       <h2 id="cabins-title">{t.home.cabinsHeading}</h2>
       <HeartRule />
-      <ApartmentRows cabins={shown} locale={locale} />
-      <MoreApartments cabins={rest} locale={locale} start={shown.length} />
+      <ApartmentRows cabins={shown} locale={locale} carousel />
+      <MoreApartments cabins={rest} locale={locale} start={shown.length} carousel />
+      <RowCarouselScript />
     </div>
   </section>
 

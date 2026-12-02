@@ -229,3 +229,7 @@ The close button and the two arrows have no visible frame. The close button is i
 ## The viewer floats (the user, 2026-12-01, last)
 
 This replaces the framed window above: the viewer has no white frame and no dark box. It covers the window with nothing of its own, the photo floats in the middle, and the page shows through a dimming of 86% (15% darker than the 75% before). On a wide screen the arrows stand beside the photo; on a phone they lie on its edges. The close button, like the arrows, is a light icon with a dark halo and no disc.
+
+## The phone's jump button is removed (the user, 2026-12-02)
+
+The gold "to the booking request" button stuck to the bottom of an apartment page on a phone is gone: it stopped right above the request card at the end of the details, where it was unclear. On a phone the request card follows the details directly. `--bottom-bar`, which lifted the other floating parts above it, is gone with it.

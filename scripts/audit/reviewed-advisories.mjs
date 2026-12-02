@@ -5,14 +5,10 @@
 //
 // Empty since 2026-11-18: the picomatch advisory GHSA-fc5q-39xc-vjpf, accepted on 2026-11-17 because no patched release
 // existed, stopped being reported by npm, and the gate demanded its removal.
+//
+// Empty again since 2026-12-02: cross-spawn GHSA-ghv9-86vm-4v8m (accepted 2026-12-01) is fixed by the lock file's cross-spawn
+// 7.1.2, and ws GHSA-37g9-w4hg-h9qr (accepted 2026-12-02) by the `overrides` entry in package.json, which holds ws at 8.23.1
+// because Miniflare pins an older ws exactly. Take the override off once a Miniflare release takes ws 8.23 or later.
 
 /** @type {{ id: string, package: string, reason: string, reviewUntil: string }[]} */
-export const REVIEWED_ADVISORIES = [
-  {
-    id: 'GHSA-ghv9-86vm-4v8m',
-    package: 'cross-spawn',
-    reason:
-      'Accepted by the user on 2026-12-01. It comes with ESLint only: nothing the site ships holds it (npm audit --omit=dev finds nothing). The flaw is in starting batch files on Windows with arguments from outside. The patched 7.1.x releases were days old that day; update once they have aged.',
-    reviewUntil: '2026-12-15',
-  },
-];
+export const REVIEWED_ADVISORIES = [];

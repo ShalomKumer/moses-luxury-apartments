@@ -60,9 +60,6 @@ for (const { label, browser, path, twin, message, link, close, lang, dir } of CA
       expect(bar.y).toBeGreaterThan((viewport?.height ?? 0) / 2);
       expect(bar.y + bar.height).toBeLessThanOrEqual((viewport?.height ?? 0) + 1);
       expect((await page.locator('.site-header').boundingBox())!.y).toBe(before);
-      // the phone's "jump to the request" button, when it is there, stays whole above nothing of the bar's
-      const jump = page.locator('.jump .button');
-      if (await jump.isVisible()) expect(bar.y + bar.height).toBeLessThanOrEqual((await jump.boundingBox())!.y + 1);
     });
 
     test('lets the back-to-top button rise above it, and brings it back down when the bar is closed', async ({

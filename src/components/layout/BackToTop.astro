@@ -2,7 +2,7 @@
 /**
  * A round button in the corner (the end of the line: the left in Hebrew, the right in English) that takes the visitor
  * back to the top of a long page. It is a plain link to the top anchor, so it works without JavaScript; the script shows
- * it only after scrolling (back-to-top.ts). On a phone it rises above the request bar of an apartment page (`--bottom-bar`).
+ * it only after scrolling (back-to-top.ts). It rises above the language offer while that is open (`--offer-bar`).
  * A thick gold arrow on an ink disc (the user, 2026-12-01): it reads as "up" at a glance, and is not taken for the gold
  * WhatsApp button in the other corner.
  */
@@ -33,9 +33,7 @@ const { locale } = Astro.props;
     position: fixed;
     z-index: 5;
     inset-inline-end: var(--space-4);
-    inset-block-end: calc(
-      var(--space-4) + var(--bottom-bar, 0px) + var(--offer-bar, 0px) + env(safe-area-inset-bottom, 0px)
-    );
+    inset-block-end: calc(var(--space-4) + var(--offer-bar, 0px) + env(safe-area-inset-bottom, 0px));
     display: grid;
     place-items: center;
     width: var(--target-size);
@@ -48,7 +46,7 @@ const { locale } = Astro.props;
   }
 
   /* pointed at, the two colours change places */
-  /* its own soft shadow must not take away the focus ring's white halo, which carries the ring on the blue footer */
+  /* its own soft shadow must not take away the focus ring's white halo, which carries the ring on the dark footer */
   .back-to-top:focus-visible {
     box-shadow:
       0 0 0 6px var(--color-surface),
@@ -75,7 +73,7 @@ const { locale } = Astro.props;
   }
 </style>
 
-<!-- a focused element is never left under the button (2.4.11); a phone's apartment page asks for more in JumpToRequest -->
+<!-- a focused element is never left under the button (2.4.11) -->
 <style is:global>
   @media (min-width: 62rem) {
     html {

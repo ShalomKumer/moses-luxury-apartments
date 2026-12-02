@@ -21,6 +21,7 @@
     "brand:share": "node scripts/brand/build-share-image.mjs",
     "brand:favicon": "node scripts/brand/build-favicon.mjs",
     "photos:check": "node scripts/photos/check-photos.mjs",
+    "photos:thumbs": "node scripts/photos/add-thumbnails.mjs",
     "budget:check": "node scripts/budget/check-budget.mjs",
     "licenses:check": "node scripts/check-licenses.mjs",
     "secrets:check": "node scripts/secret-scan/check-secrets.mjs --history",
@@ -48,5 +49,8 @@
     "typescript-eslint": "^8.72.1",
     "vitest": "^5.0.5",
     "wrangler": "^4.156.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }

@@ -12,7 +12,7 @@ const LANGUAGES = [
     open: 'תפריט',
     close: 'סגירה',
     links: ['הדירות שלנו', 'אודות', 'קצת על צפת', 'ניהול נכסים', 'יצירת קשר'],
-    hrefs: ['/#cabins', '/about', '/safed', '/property-management', '/#contact'],
+    hrefs: ['/#cabins', '/about', '/safed', '/property-management', '#contact'],
     side: 'right',
   },
   {
@@ -21,7 +21,7 @@ const LANGUAGES = [
     open: 'Menu',
     close: 'Close',
     links: ['Our Apartments', 'About Us', 'About Safed', 'Property Management', 'Contact'],
-    hrefs: ['/en/#cabins', '/en/about', '/en/safed', '/en/property-management', '/en/#contact'],
+    hrefs: ['/en/#cabins', '/en/about', '/en/safed', '/en/property-management', '#contact'],
     side: 'left',
   },
 ];
@@ -248,5 +248,24 @@ for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
       );
       expect(overflow).toBeLessThanOrEqual(0);
     });
+  });
+}
+
+// the user, 2026-12-02: "contact" scrolls to the bottom of the page you are on, where the contact details are; it does not
+// take you to another page
+for (const { path, name } of [
+  { path: '/about/', name: 'יצירת קשר' },
+  { path: '/cabins/nobility-1/', name: 'יצירת קשר' },
+  { path: '/en/safed/', name: 'Contact' },
+]) {
+  test(`${path}: "${name}" scrolls to this page's footer and stays on the page`, async ({ page }) => {
+    await page.goto(path);
+    const narrow = (page.viewportSize()?.width ?? 0) < 768;
+    if (narrow) await openDrawer(page);
+    const nav = narrow ? drawer(page) : page.locator('.site-header__nav');
+    await nav.getByRole('link', { name, exact: true }).click();
+    await expect(page.locator('footer#contact')).toBeInViewport();
+    expect(new URL(page.url()).pathname).toBe(path);
+    expect(new URL(page.url()).hash).toBe('#contact');
   });
 }

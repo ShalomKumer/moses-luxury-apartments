@@ -9,6 +9,8 @@ export interface PagePhoto {
   srcset?: string;
   small: string;
   full: string;
+  /** The small thumbnail under a row's main photo on the home page. */
+  thumb: string;
   alt: string;
   /** Made or edited with AI: a record only; no page says so since 2026-12-01 (the user). */
   ai: boolean;

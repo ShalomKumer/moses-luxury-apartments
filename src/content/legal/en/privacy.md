@@ -7,7 +7,7 @@ order: 1
 
 ## Who we are
 
-This site is run by Moses Luxury Apartments, Old City, Safed, Israel. For any question or request about privacy, contact us by phone [053-436-9490](tel:+972534369490), on WhatsApp [053-436-9490](https://wa.me/972534369490) or by email Mnm783@gmail.com.
+This site is run by Moses Luxury Apartments, Old City, Safed, Israel. For any question or request about privacy, contact us by phone [+972 53-436-9490](tel:+972534369490), on WhatsApp [+972 53-436-9490](https://wa.me/972534369490) or by email Mnm783@gmail.com.
 
 ## What the site itself collects
 

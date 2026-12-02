@@ -5,6 +5,7 @@
  * the rows keep alternating sides when a list continues after a fold (the home page's "show more").
  */
 import type { CollectionEntry } from 'astro:content';
+import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 import ApartmentRow from './ApartmentRow.astro';
 
@@ -12,15 +13,26 @@ interface Props {
   cabins: CollectionEntry<'cabins'>[];
   locale: Locale;
   start?: number;
+  /** Rows with a carousel of photos (the home page only, the user, 2026-12-02); `RowCarouselScript` moves them. */
+  carousel?: boolean;
 }
 
-const { cabins, locale, start = 0 } = Astro.props;
+const { cabins, locale, start = 0, carousel = false } = Astro.props;
+const labels = getMessages(locale).carousel;
 ---
 
-<ul role="list" class="rows">
+<ul
+  role="list"
+  class="rows"
+  data-carousel-base={carousel ? '/carousel/' : undefined}
+  data-previous={carousel ? labels.previous : undefined}
+  data-next={carousel ? labels.next : undefined}
+  data-pause={carousel ? labels.pause : undefined}
+  data-play={carousel ? labels.play : undefined}
+>
   {cabins.map((cabin, index) => (
     <li>
-      <ApartmentRow cabin={cabin} locale={locale} flip={(start + index) % 2 === 1} />
+      <ApartmentRow cabin={cabin} locale={locale} flip={(start + index) % 2 === 1} carousel={carousel} />
     </li>
   ))}
 </ul>

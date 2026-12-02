@@ -18,7 +18,6 @@ export const he = {
     backToTop: 'חזרה למעלה',
     lastUpdated: 'עודכן לאחרונה',
     phone: 'טלפון',
-    email: 'מייל',
     pageTitle: '{title} | {site}',
   },
   nav: {
@@ -98,14 +97,24 @@ export const he = {
     points: {
       place: {
         title: 'בלב העיר העתיקה צפת',
+        text: 'יוצאים מהדלת ופוגשים את צפת האמיתית.',
       },
       direct: {
         title: 'הזמנה ישירה',
+        text: 'משלמים פחות, ומקבלים מענה אישי מהיר ומקצועי',
       },
       third: {
         title: 'צפת, רוח, אוויר, אווירה, נוף.',
+        text: 'אוויר הרים צלול, ונוף פתוח אל הגליל והכנרת.',
       },
     },
+  },
+  /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
+  carousel: {
+    previous: 'התמונות הקודמות',
+    next: 'התמונות הבאות',
+    pause: 'עצירת החלפת התמונות',
+    play: 'המשך החלפת התמונות',
   },
   price: {
     label: 'מחיר',
@@ -119,7 +128,6 @@ export const he = {
     details: 'לפרטים והזמנה',
     about: 'על הדירה',
     more: 'דירות נוספות',
-    jumpToRequest: 'לבקשת הזמנה',
   },
   facts: {
     heading: 'פרטי הדירה',
@@ -226,6 +234,7 @@ export const he = {
     name: 'שלום קומער',
   },
   footer: {
+    ways: { call: 'התקשרו אלינו', whatsapp: 'לפניה בוואטסאפ', email: 'לפניה במייל' },
     pagesHeading: 'באתר',
     navLabel: 'קישורי האתר',
     legalHeading: 'מידע ומדיניות',

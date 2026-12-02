@@ -72,7 +72,7 @@ Accessibility Contact Information
 
 Moses Luxury Apartments
 
-Telephone: [053-436-9490](tel:+972534369490)
+Telephone: [+972 53-436-9490](tel:+972534369490)
 
 Email: Mnm783@gmail.com
 

@@ -49,7 +49,7 @@ const { language, languageOffer } = getMessages(target);
 </script>
 
 <!--
-  Fixed to the bottom of the screen, above a phone's request bar (--bottom-bar): shown after the page is drawn, it moves
+  Fixed to the bottom of the screen: shown after the page is drawn, it moves
   nothing. While it is open the script sets --offer-bar to its height: the back-to-top button rises above it, a focused
   element is never left under it (2.4.11), and the page has room at its end for the footer's last links.
 -->
@@ -57,7 +57,7 @@ const { language, languageOffer } = getMessages(target);
   .language-offer {
     position: fixed;
     inset-inline: 0;
-    inset-block-end: var(--bottom-bar, 0px);
+    inset-block-end: 0;
     z-index: 6;
     padding-block-end: env(safe-area-inset-bottom, 0px);
     background: var(--color-notice-bg);
@@ -102,10 +102,10 @@ const { language, languageOffer } = getMessages(target);
   }
 
   :root:has(.language-offer:not([hidden])) {
-    scroll-padding-block-end: calc(var(--offer-bar, 0px) + var(--bottom-bar, 0px) + 4.5rem);
+    scroll-padding-block-end: calc(var(--offer-bar, 0px) + 4.5rem);
   }
 
   :root:has(.language-offer:not([hidden])) body {
-    padding-block-end: calc(var(--offer-bar, 0px) + var(--bottom-bar, 0px));
+    padding-block-end: var(--offer-bar, 0px);
   }
 </style>

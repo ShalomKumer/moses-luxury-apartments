@@ -6,10 +6,14 @@
  * sides by the start and end of the line, so they swap by themselves in right-to-left text.
  * On a phone the photo is the smallest file of the photo (a row is a pointer to another page, not the place to see it);
  * a wider screen picks from the whole `srcset`. The page-weight check reads this phone source (`scripts/budget`).
+ * With `carousel` (the home page, the user, 2026-12-02) a script puts three small photos under the main one, which never
+ * changes, and moves them along through the apartment's other photos (`row-carousel.ts`): the page holds only the main
+ * photo, one link covers all of them, and a screen reader hears the name and the details button as before, not the photos again.
  */
 import type { CollectionEntry } from 'astro:content';
 import CabinCapacity from '@components/cabin/CabinCapacity.astro';
 import { toPagePhoto } from '@components/cabin/cabin-photo';
+import RowPicture from '@components/cabin/RowPicture.astro';
 import { formatNightPrice } from '@domain/apartments/price';
 import { fillTemplate } from '@domain/text/fill-template';
 import { getMessages } from '@i18n/get-messages';
@@ -22,12 +26,11 @@ interface Props {
   locale: Locale;
   /** Puts the photo on the other side on a wide screen; the list that draws the rows alternates it. */
   flip?: boolean;
+  /** Wraps the main photo for the carousel script, which draws three small photos under it (the home page only). */
+  carousel?: boolean;
 }
 
-/** A phone (up to 30rem, 480 px): it loads the smallest file; a wider stacked row (a tablet) picks from the whole `srcset`. */
-const PHONE_MEDIA = '(max-width: 30rem)';
-
-const { cabin, locale, flip = false } = Astro.props;
+const { cabin, locale, flip = false, carousel = false } = Astro.props;
 const t = getMessages(locale);
 const { maxGuests, bedrooms, bathrooms, photos } = cabin.data;
 const name = pick(cabin.data.name, locale);
@@ -35,22 +38,16 @@ const href = localizedPath(`/cabins/${cabin.id}`, locale);
 const cover = toPagePhoto(photos[0], locale);
 ---
 
-<article class:list={['row', { 'row--flip': flip }]}>
-  <picture class="row__picture">
-    {cover.srcset && <source media={PHONE_MEDIA} srcset={cover.small} />}
-    <img
-      class="row__photo"
-      src={cover.src}
-      srcset={cover.srcset}
-      sizes="(min-width: 48rem) 40vw, 100vw"
-      alt={cover.alt}
-      data-keep={cover.keep}
-      width={cover.width}
-      height={cover.height}
-      loading="lazy"
-      decoding="async"
-    />
-  </picture>
+<article class:list={['row', { 'row--flip': flip }]} data-carousel-id={carousel ? cabin.id : undefined}>
+  {carousel ? (
+    <div class="row__media">
+      <a class="row__media-link" href={href} tabindex="-1" aria-hidden="true">
+        <RowPicture photo={cover} />
+      </a>
+    </div>
+  ) : (
+    <RowPicture photo={cover} />
+  )}
   <div class="row__body">
     <h3>
       <a class="row__name" href={href}>
@@ -74,18 +71,6 @@ const cover = toPagePhoto(photos[0], locale);
     display: grid;
     gap: var(--space-4);
     align-items: center;
-  }
-
-  .row__picture {
-    display: block;
-  }
-
-  .row__photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    border-radius: calc(var(--radius) * 2);
   }
 
   .row__body {
@@ -121,7 +106,7 @@ const cover = toPagePhoto(photos[0], locale);
     }
 
     /* every second row puts the photo on the other side; `order` follows the text direction */
-    .row--flip > .row__picture {
+    .row--flip > :global(.row__picture) {
       order: 2;
     }
   }
