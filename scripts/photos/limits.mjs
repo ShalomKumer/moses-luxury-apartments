@@ -6,6 +6,13 @@
  */
 export const WIDTHS = [640, 960, 1280, 1920];
 
+/**
+ * The thumbnail: the small file under a row's main photo on the home page (the user, 2026-12-02). It is not one of `WIDTHS`
+ * (a photo's `widths` in the content never list it): its name is the photo's own with `-320`, so a page can name it from
+ * the photo's path.
+ */
+export const THUMB_WIDTH = 320;
+
 /** The widest file: only the photo viewer loads it, so a page's weight does not include it. */
 export const VIEWER_WIDTH = WIDTHS[WIDTHS.length - 1];
 

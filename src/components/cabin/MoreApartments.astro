@@ -20,9 +20,11 @@ interface Props {
   start: number;
   /** What the closed control says, instead of "show N more" (the apartment page's own button says "All apartments"). */
   label?: string;
+  /** Rows with a carousel of photos (the home page only). */
+  carousel?: boolean;
 }
 
-const { cabins, locale, start, label: closedLabel } = Astro.props;
+const { cabins, locale, start, label: closedLabel, carousel = false } = Astro.props;
 const t = getMessages(locale).home.moreApartments;
 const label = closedLabel ?? (cabins.length === 1 ? t.one : fillTemplate(t.many, { count: cabins.length }));
 ---
@@ -37,7 +39,7 @@ const label = closedLabel ?? (cabins.length === 1 ? t.one : fillTemplate(t.many,
       </span>
     </summary>
     <div class="more__rows">
-      <ApartmentRows cabins={cabins} locale={locale} start={start} />
+      <ApartmentRows cabins={cabins} locale={locale} start={start} carousel={carousel} />
     </div>
   </details>
 )}

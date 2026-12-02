@@ -1,0 +1,218 @@
+---
+/**
+ * What the home page's carousel rows need and the apartment pages do not: the script that moves the small photos (`row-carousel.ts`)
+ * and the styles of the photos it draws under the main one and of the buttons it adds. They are global because the script
+ * makes some of the elements, and they are only here so the apartment pages, which sit near their code budget, do not carry them.
+ */
+---
+
+<script>
+  import { initRowCarousels } from './row-carousel';
+
+  initRowCarousels();
+</script>
+
+<style is:global>
+  /* the main photo and three small ones under it, one link over all of them (the user, 2026-12-02) */
+  .row__media {
+    position: relative;
+    container-type: inline-size;
+  }
+
+  /* the main photo is a wide rectangle here, 16:9, and not the 3:2 of the other rows (the user, 2026-12-02: too square) */
+  .rows .row__media-link .row__photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .row__media-link {
+    display: block;
+    /* a horizontal drag is the script's swipe; a vertical one still scrolls the page */
+    touch-action: pan-y;
+  }
+
+  /* until the script has drawn the small photos their room is kept, so nothing moves down when they appear */
+  @media (scripting: enabled) {
+    .row__media:not([data-ready]) .row__media-link::after {
+      content: '';
+      display: block;
+      margin-block-start: var(--space-2);
+      block-size: calc((100cqw - 2 * var(--space-2)) / 3 * 2 / 3);
+      background: var(--color-band);
+      border-radius: var(--radius);
+    }
+  }
+
+  .row__thumbs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .row__thumbs img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  /* the thumbnail that slides in while the others slide along; its place and width are set by the script */
+  .row__thumbs img[data-extra] {
+    position: absolute;
+    inset-block-start: 0;
+  }
+
+  /* on a computer the photos take about half of the row, at most 30rem and wider than high (the main photo 16:9, the small ones 3:2), so a row is about 24rem high and nearly two stand on one
+     screen (the user, 2026-12-02: one row took most of it); the other rows keep their own proportions */
+  @media (min-width: 48rem) {
+    .rows .row[data-carousel-id] {
+      grid-template-columns: min(50%, 30rem) 1fr;
+    }
+
+    .rows .row--flip[data-carousel-id] {
+      grid-template-columns: 1fr min(50%, 30rem);
+    }
+
+    .row--flip > .row__media {
+      order: 2;
+    }
+  }
+
+  /* Pointing at the main photo zooms it in a little and darkens it a little (the user, 2026-12-02). The frame keeps the corners
+     and cuts what the zoom pushes out; it eases in and out, and with less motion asked for it just changes. Any device that can
+     hover counts, so a laptop with a touch screen gets it too. */
+  @media (any-hover: hover) {
+    .row__media-link .row__picture {
+      overflow: hidden;
+      border-radius: calc(var(--radius) * 2);
+    }
+
+    .row__media-link .row__photo {
+      transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+    }
+
+    .row__media-link .row__picture:hover .row__photo {
+      transform: scale(1.06);
+      filter: brightness(0.88);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row__media-link .row__photo {
+      transition: none;
+    }
+  }
+
+  /* The arrows are the two edges of the strip of small photos, each with a light chevron on it (the user, 2026-12-02: no dark
+     circle behind them; a background a little lighter than black, along the whole edge, only while the mouse is over it). The
+     pause button has no mark at all for a mouse or a finger; a person using the keyboard sees it when they reach it. */
+  .row__controls {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: flex;
+    justify-content: space-between;
+    block-size: calc((100cqw - 2 * var(--space-2)) / 3 * 2 / 3);
+    pointer-events: none;
+  }
+
+  .row__arrow,
+  .row__pause {
+    padding: 0;
+    color: var(--color-on-scrim);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .row__arrow {
+    display: grid;
+    place-items: center;
+    inline-size: var(--target-size);
+    border-radius: var(--radius);
+    pointer-events: auto;
+  }
+
+  .row__arrow svg,
+  .row__pause svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    /* a dark edge keeps the light chevron readable over a bright photo */
+    filter: drop-shadow(0 0 2px var(--color-scrim));
+  }
+
+  .row__pause svg {
+    display: none;
+  }
+
+  .row__pause svg path[d^='M7'] {
+    fill: currentColor;
+  }
+
+  @media (any-hover: hover) {
+    .row__arrow:hover {
+      background: color-mix(in srgb, var(--color-scrim) 45%, transparent);
+    }
+  }
+
+  /* the pause button is out of sight and out of the way until the keyboard reaches it; the moving also stops while the pointer or the keyboard is on the row */
+  .row__pause:not(:focus-visible) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .row__pause:focus-visible {
+    position: absolute;
+    inset-block-end: var(--space-1);
+    inset-inline: 0;
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+    inline-size: var(--target-size);
+    block-size: var(--target-size);
+    border-radius: 50%;
+    pointer-events: auto;
+  }
+
+  .row__arrow:focus-visible,
+  .row__pause:focus-visible {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  .row__arrow:focus-visible svg,
+  .row__pause:focus-visible svg {
+    display: block;
+    filter: none;
+  }
+
+  /* the chevron is drawn pointing to the end of the line; "previous" points the other way, and right-to-left text turns both over */
+  .row__arrow--prev svg {
+    transform: scaleX(-1);
+  }
+
+  .row__arrow:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+
+  .row__arrow--prev:dir(rtl) svg {
+    transform: none;
+  }
+</style>
