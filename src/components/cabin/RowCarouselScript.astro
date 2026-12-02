@@ -7,8 +7,10 @@
 ---
 
 <script>
+  import { initMouseHover } from './mouse-hover';
   import { initRowCarousels } from './row-carousel';
 
+  initMouseHover();
   initRowCarousels();
 </script>
 
@@ -83,10 +85,10 @@
   }
 
   /* Pointing at the main photo zooms it in a little and darkens it a little (the user, 2026-12-02). The frame keeps the corners
-     and cuts what the zoom pushes out; it eases in and out, and with less motion asked for it just changes. It is NOT behind
-     an (any-hover: hover) query: a laptop with a touch screen can report that it has no hover (the user's own Chrome did,
-     2026-12-02: any-hover none, pointer coarse, ten touch points), and the effect never showed. A tap on the photo opens the
-     page, so a hover that stays on a touch screen does no harm. */
+     and cuts what the zoom pushes out; it eases in and out, and with less motion asked for it just changes. It is drawn for
+     [data-mouse-hover], which `mouse-hover.ts` sets for a mouse or a pen only, and not for :hover or a hover media query: a
+     laptop with a touch screen can report no hover while its mouse works (the user's own Chrome did, 2026-12-02: any-hover
+     none, pointer coarse, ten touch points), and a phone keeps :hover on a tapped photo, which would come back zoomed and dark. */
   .row__media-link .row__picture {
     overflow: hidden;
     border-radius: calc(var(--radius) * 2);
@@ -98,7 +100,7 @@
       filter 0.5s ease;
   }
 
-  .row__media-link .row__picture:hover .row__photo {
+  .row__media-link .row__picture[data-mouse-hover] .row__photo {
     transform: scale(1.1);
     filter: brightness(0.78);
   }
@@ -160,10 +162,9 @@
     fill: currentColor;
   }
 
-  @media (any-hover: hover) {
-    .row__arrow:hover {
-      background: color-mix(in srgb, var(--color-scrim) 45%, transparent);
-    }
+  /* only while a mouse or a pen is over it (see the main photo's rule above) */
+  .row__arrow[data-mouse-hover] {
+    background: color-mix(in srgb, var(--color-scrim) 45%, transparent);
   }
 
   /* the pause button is out of sight and out of the way until the keyboard reaches it; the moving also stops while the pointer or the keyboard is on the row */
