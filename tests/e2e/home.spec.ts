@@ -257,3 +257,64 @@ test.describe('the fold of the home page without JavaScript', () => {
     await expect(page.locator('#cabins .row:visible')).toHaveCount(total);
   });
 });
+
+// the user, 2026-12-02: the "about us" block is wider on a computer, with soft contour lines in the corners behind it
+for (const { path, label } of PAGES) {
+  test(`${path}: the about block is wide on a computer, the contour art is only decoration, and nothing scrolls sideways (${label})`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const about = page.locator('.home-about');
+    const art = about.locator('.contour-art');
+    await expect(art).toHaveAttribute('aria-hidden', 'true');
+    await expect(art).toHaveCSS('pointer-events', 'none');
+    await expect(art.locator('svg')).toHaveCount(2);
+    const width = (await about.locator('.home-about__inner').boundingBox())?.width ?? 0;
+    const viewport = page.viewportSize()?.width ?? 0;
+    // a block of words that is wider than the old 44rem column once there is room for it; on a phone it is the screen
+    if (viewport >= 1024) expect(width).toBeGreaterThan(900);
+    else expect(width).toBeLessThanOrEqual(viewport);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+// the user, 2026-12-02: the "about us" block is a sixth to a fifth taller, and its text rises into place for a second when
+// the visitor scrolls to it
+for (const { path, label } of PAGES) {
+  test.describe(`the about block's rise, ${label}`, () => {
+    test('is taller than the old block, with its text hidden until it is scrolled to, then risen and shown', async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(path);
+      const inner = page.locator('.home-about__inner');
+      const section = page.locator('.home-about');
+      const viewport = page.viewportSize()?.width ?? 0;
+      // the old padding was 3rem on a computer and 2rem on a phone; now 1.75 and 1.9 times that
+      const padding = parseFloat(await section.evaluate((node) => getComputedStyle(node).paddingTop));
+      expect(padding).toBeGreaterThanOrEqual(viewport >= 1024 ? 80 : 60);
+      await expect(page.locator('html')).toHaveAttribute('data-reveal-ready', '');
+      await expect(inner).not.toHaveAttribute('data-revealed', /.*/);
+      await expect(inner).toHaveCSS('opacity', '0');
+      await section.scrollIntoViewIfNeeded();
+      await expect(inner).toHaveAttribute('data-revealed', '');
+      await expect(inner).toHaveCSS('opacity', '1', { timeout: 3000 });
+      await expect(inner).toHaveCSS('transform', 'none');
+    });
+
+    test('shows its text at once when less motion is asked for', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(path);
+      await expect(page.locator('html')).not.toHaveAttribute('data-reveal-ready', /.*/);
+      await expect(page.locator('.home-about__inner')).toHaveCSS('opacity', '1');
+    });
+  });
+}
+
+test('the about text shows at once without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('.home-about__inner')).toHaveCSS('opacity', '1');
+  await context.close();
+});

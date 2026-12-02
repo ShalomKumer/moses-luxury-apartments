@@ -185,3 +185,10 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 - An apartment's badges are drawn like the capacity line above them: bronze icons and the same words, with no pills (one shared style, `.fact-line`).
 - The back-to-top button is a thick gold arrow on an ink disc. A first design with the logo's roof and window was rejected by the user the same day: it read as a house.
 - The "our apartments" link is first among the footer's site links. The property page lost the sentence with the number under its question.
+
+## The "about us" block (the user, 2026-12-02)
+
+- **Wider on a computer:** from 64rem the block is up to 64rem wide (was 44rem), its heading and text are larger, and the paragraphs keep a reading width of 52rem.
+- **A sixth to a fifth taller (the user's second message of the day):** the vertical padding grew 1.75 times on a computer (3rem to 5.25rem) and 1.9 times on a phone (2rem to 3.8rem); the block grew about 18%.
+- **Soft background art, drawn for the project:** fine gold contour lines like the hills around Safed in two opposite corners, fading toward the middle, with a faint cream wash under each (`ContourArt.astro`). Decoration only: hidden from screen readers, takes no clicks. The page the user showed as an example gave the idea of soft shapes in the corners, nothing else (C6).
+- **The text rises into place:** it starts 2.5rem low and clear and rises for one second the first time a quarter of it is on screen (`reveal-on-scroll.ts`, an IntersectionObserver; 2.2.2 does not apply, it moves once and stops). Without JavaScript, or when the visitor asks for less motion, the text is simply there.
