@@ -1,5 +1,5 @@
 ---
-/** The footer's first column: the ways to reach the business: call, WhatsApp and email, each as plain words (the user, 2026-12-02). */
+/** The footer's first column: the ways to reach the business: call, WhatsApp and email, WhatsApp and email as plain words, the phone as the number itself (the user, 2026-12-02): 05x on a Hebrew page, +972 on an English one. */
 import Icon from '@components/ui/Icon.astro';
 import { SITE, WHATSAPP_PHONE } from '@config/site';
 import { displayPhone, toInternationalDigits } from '@domain/booking/phone-number';
@@ -27,13 +27,8 @@ const phoneDigits = toInternationalDigits(WHATSAPP_PHONE);
       <li>
         <Icon name="phone" />
         <a href={telLink(phone.display) ?? undefined}>
-          {t.footer.ways.call}
-          {t.footer.ways.showNumber && (
-            <>
-              {' '}
-              <bdi dir="ltr">{displayPhone(phone, locale)}</bdi>
-            </>
-          )}
+          <span class="visually-hidden">{t.footer.ways.call} </span>
+          <bdi dir="ltr">{displayPhone(phone, locale)}</bdi>
         </a>
       </li>
     ))}

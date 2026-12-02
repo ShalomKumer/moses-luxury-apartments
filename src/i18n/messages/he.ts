@@ -227,7 +227,7 @@ export const he = {
     name: 'שלום קומער',
   },
   footer: {
-    ways: { call: 'התקשרו אלינו', showNumber: false as boolean, whatsapp: 'לפניה בוואטסאפ', email: 'לפניה במייל' },
+    ways: { call: 'התקשרו אלינו', whatsapp: 'לפניה בוואטסאפ', email: 'לפניה במייל' },
     pagesHeading: 'באתר',
     navLabel: 'קישורי האתר',
     legalHeading: 'מידע ומדיניות',
