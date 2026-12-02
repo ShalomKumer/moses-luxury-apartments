@@ -31,27 +31,27 @@ const { locale, path } = Astro.props;
 <style>
   .site-footer {
     margin-top: var(--space-12);
-    background: var(--color-blue);
-    color: var(--color-on-blue);
+    background: var(--color-footer);
+    color: var(--color-accent-hover);
     border-top: 4px solid var(--color-accent);
     font-size: var(--text-sm);
   }
 
-  /* on the blue: white words, light gold links and icons, and the form's mistakes in a colour that reads there (A1) */
+  /* on the black: gold words, links and icons (the user, 2026-12-02), and the form's mistakes in a colour that reads there */
   .site-footer :global(:is(h2, .field > label, .lead__notice, .lead__status)) {
-    color: var(--color-on-blue);
+    color: var(--color-accent-hover);
   }
 
   .site-footer__inner :global(:is(a:not(.button), .site-footer__ways .icon)) {
-    color: var(--color-on-blue-link);
+    color: var(--color-accent-hover);
   }
 
   .site-footer :global(.lead__error) {
-    color: var(--color-on-blue-error);
+    color: var(--color-on-footer-error);
   }
 
   .site-footer :global(.lead__field > input[aria-invalid='true']) {
-    border-color: var(--color-on-blue-error);
+    border-color: var(--color-on-footer-error);
   }
 
   .site-footer__inner {

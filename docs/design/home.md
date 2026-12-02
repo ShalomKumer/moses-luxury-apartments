@@ -176,7 +176,7 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 
 ## The user's changes of 2026-12-01
 
-- The three points are titles alone, with no line under them.
+- The three points were titles alone (2026-12-01); on 2026-12-02 the user gave each a line under it (the Hebrew texts are his; the English lines are my translation, to be confirmed). "Pay less" is his claim about booking direct: the site cannot prove it, so the owner should confirm it holds (iron rule H1).
 - Under the date field of the booking request: the nights and their total, "3 nights – $4,500" (the sum is not written out), with a note that it is an estimate; the same total stands at the top of the calendar's window, under the stay's dates. With "any apartment" both say to choose one first. The total is not put into the message. The Hebrew note is the user's own "* מחיר משוער"; the English one still says that the price confirmed in writing binds.
 - The contact block is gone; the footer took its place (`menu.md`, "The footer"). The handwritten font now writes nothing, so no page downloads it; its file stays until the user decides.
 - No price note under the list of rows, here or among an apartment page's other apartments (the user's third round). The note stays beside the price and under the address on each apartment's page, and in the terms.

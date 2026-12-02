@@ -21,6 +21,17 @@ test('every page ends with the footer: phone, WhatsApp, email, links and the but
     await expect(ways.locator('a[href="tel:+972534369490"]'), path).toHaveCount(1);
     await expect(ways.locator('a[href^="https://wa.me/972534369490?text="]'), path).toHaveAttribute('target', '_blank');
     await expect(ways.locator('a[href^="mailto:"]'), path).toHaveCount(1);
+    // the user, 2026-12-02: plain words in place of the number, "WhatsApp" and the address
+    const words = base
+      ? ['Call us: +972 53-436-9490', 'Inquire on WhatsApp', 'Inquire by email']
+      : ['התקשרו אלינו', 'לפניה בוואטסאפ', 'לפניה במייל'];
+    const lines = await ways
+      .locator('a')
+      .evaluateAll((links) => links.map((link) => link.textContent?.replace(/\s+/g, ' ').trim() ?? ''));
+    expect(
+      lines.map((line) => line.replace(/ \(.*\)$/, '')),
+      path,
+    ).toEqual(words);
     for (const page_ of [
       'about',
       'safed',

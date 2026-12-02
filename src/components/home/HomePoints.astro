@@ -1,7 +1,7 @@
 ---
 /**
- * The three points under the apartments, each a title alone (the user, 2026-12-01). The first two say what the site really
- * does; the third is the user's own line about the town (2026-11-30).
+ * The three points under the apartments, each a title and a line under it (the lines are the user's own, 2026-12-02; the
+ * titles were alone from 2026-12-01). The third title is the user's own line about the town (2026-11-30).
  */
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
@@ -17,11 +17,13 @@ const points = getMessages(locale).home.points;
 const items = [
   {
     title: points.place.title,
+    text: points.place.text,
     icon: 'M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21zM12 8.3a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z',
   },
-  { title: points.direct.title, icon: 'M4 5h16v11H9l-5 4z' },
+  { title: points.direct.title, text: points.direct.text, icon: 'M4 5h16v11H9l-5 4z' },
   {
     title: points.third.title,
+    text: points.third.text,
     icon: 'M3 19l6-8 4 5 2.5-3L21 19zM16 4.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z',
   },
 ];
@@ -44,6 +46,7 @@ const items = [
             <path d={item.icon}></path>
           </svg>
           <h2>{item.title}</h2>
+          <p>{item.text}</p>
         </li>
       ))}
     </ul>

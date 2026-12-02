@@ -13,14 +13,14 @@
   --color-accent: #c9972c;
   --color-accent-hover: #d9ae4c;
   --color-on-accent: #201f20;
-  /* the blue of Safed (the user, 2026-12-01: RAL 5000 as Nirlat shows it): headings, links and the footer */
+  /* the blue of Safed (the user, 2026-12-01: RAL 5000 as Nirlat shows it): headings and links */
   --color-blue: #17336b;
-  --color-on-blue: #ffffff;
-  --color-on-blue-link: #f0cf7e;
-  --color-on-blue-error: #ffd6cc;
   --color-link: #17336b;
   --color-link-hover: #0e2149;
   --color-focus: #201f20;
+  /* the footer's black ground (the user, 2026-12-02): its words and links are gold (accent-hover), its form mistakes a pale rose */
+  --color-footer: #12100e;
+  --color-on-footer-error: #ffd6cc;
   /* The tinted band under an apartment's details that holds the other apartments (docs/design/apartment.md). */
   --color-band: #f1ead9;
   --color-notice-bg: #fbefd0;

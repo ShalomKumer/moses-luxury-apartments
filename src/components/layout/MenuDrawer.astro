@@ -6,6 +6,7 @@
 import HeartRule from '@components/ui/HeartRule.astro';
 import Icon from '@components/ui/Icon.astro';
 import { SITE } from '@config/site';
+import { displayPhone } from '@domain/booking/phone-number';
 import { telLink } from '@domain/booking/tel-link';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
@@ -50,7 +51,7 @@ const t = getMessages(locale);
         <a class="site-menu__phone" href={telLink(phone.display) ?? undefined}>
           <Icon name="phone" />
           <span class="visually-hidden">{t.common.phone}: </span>
-          <bdi>{phone.display}</bdi>
+          <bdi>{displayPhone(phone, locale)}</bdi>
         </a>
       ))}
     </div>

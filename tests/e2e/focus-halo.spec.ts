@@ -1,6 +1,5 @@
-// The keyboard's ring over the blue footer (2.4.7, 1.4.11): the ring is ink, which hardly shows on the blue, so every
-// focused control there keeps the white halo around it. The two floating buttons have a shadow of their own, which must
-// not take the halo away.
+// The keyboard's ring over the footer and the two floating buttons (2.4.7, 1.4.11): every focused control keeps the white
+// halo around its ink ring. The two floating buttons have a shadow of their own, which must not take the halo away.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** Gives an element the keyboard's focus (a script's focus() alone does not always match :focus-visible). */
@@ -19,8 +18,8 @@ for (const selector of [
   '[data-whatsapp-float]',
   '[data-back-to-top]',
 ]) {
-  test(`${selector}: focused over the blue footer, it wears the white halo`, async ({ page }) => {
-    // a long page with the blue footer under both floating buttons at its end
+  test(`${selector}: focused in the footer, it wears the white halo`, async ({ page }) => {
+    // a long page with the footer under both floating buttons at its end
     await page.goto('/cabins/nobility-1/');
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     const target = page.locator(selector).first();

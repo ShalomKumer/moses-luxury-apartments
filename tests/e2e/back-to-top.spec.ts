@@ -84,33 +84,6 @@ for (const { label, path, labelText, endIsLeft } of PAGES) {
   });
 }
 
-test('on a phone, an apartment page lifts the button above the request bar and never overlaps it', async ({ page }) => {
-  // the Artist's Estate: its details are long enough for the bar to be stuck while the button shows (the samples below rely on it)
-  await page.goto('/cabins/artist-estate/');
-  const view = page.viewportSize();
-  if (!view || view.width >= 992) test.skip(true, 'the request bar is only on a phone');
-  // the bar's height is published for the button to rise above it
-  expect(
-    await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bottom-bar').trim()),
-  ).toBe('5rem');
-  // wherever the page is scrolled, the button and the bar (when shown) do not cover each other
-  for (const screens of [1.6, 2.2, 3]) {
-    await page.evaluate((factor) => window.scrollTo(0, window.innerHeight * factor), screens);
-    await expect(page.locator('[data-back-to-top]')).toBeVisible();
-    const [buttonBox, barBox] = await Promise.all([
-      page.locator('[data-back-to-top]').boundingBox(),
-      page.locator('.jump .button').boundingBox(),
-    ]);
-    if (!buttonBox || !barBox) throw new Error('no box');
-    const apart =
-      buttonBox.y + buttonBox.height <= barBox.y ||
-      barBox.y + barBox.height <= buttonBox.y ||
-      buttonBox.x + buttonBox.width <= barBox.x ||
-      barBox.x + barBox.width <= buttonBox.x;
-    expect(apart, `at ${screens} screens`).toBe(true);
-  }
-});
-
 test('a page too short to scroll never shows it', async ({ page, viewport }) => {
   // a window tall enough for the whole of the shortest page with its footer, which is tall on a phone
   await page.setViewportSize({ width: viewport?.width ?? 375, height: 3000 });

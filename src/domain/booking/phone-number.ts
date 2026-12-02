@@ -6,3 +6,14 @@ export function toInternationalDigits(phone: string, countryCode = '972'): strin
   if (digits.startsWith('0') && digits.length >= 9) return countryCode + digits.slice(1);
   return null;
 }
+
+/** A phone as the site keeps it: written the Israeli way and the way a caller from abroad dials it. */
+export interface WrittenPhone {
+  display: string;
+  international: string;
+}
+
+/** The phone as a page writes it: the international form on an English page (its reader is probably abroad), the Israeli one on a Hebrew page. */
+export function displayPhone(phone: WrittenPhone, language: 'he' | 'en'): string {
+  return language === 'en' ? phone.international : phone.display;
+}

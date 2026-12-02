@@ -53,9 +53,6 @@ const EDGE_PAIRS: [string, string][] = [
   ['border', 'surface'],
   ['focus', 'bg'],
   ['focus', 'surface'],
-  // on the blue footer: the ink ring is carried by its white halo, and the gold button stands out by its own fill
-  ['surface', 'blue'],
-  ['accent', 'blue'],
   // the other apartments' rows on their band: the edge of a chip or a button and the focus ring
   ['border', 'band'],
   ['focus', 'band'],
@@ -67,14 +64,15 @@ const EDGE_PAIRS: [string, string][] = [
   ['surface', 'scrim'],
   // the viewer's arrows: a light chevron on the dark stage, with no disc behind it
   ['on-scrim', 'scrim'],
-  // the blue of Safed: headings and links on the site's grounds, and the footer's words, links and form errors on it
+  // the blue of Safed: headings and links on the site's grounds
   ['blue', 'bg'],
   ['blue', 'surface'],
   ['blue', 'band'],
   ['blue', 'notice-bg'],
-  ['on-blue', 'blue'],
-  ['on-blue-link', 'blue'],
-  ['on-blue-error', 'blue'],
+  // the footer: gold words and links, and a pale rose for a form's mistakes, on its black ground (the user, 2026-12-02)
+  ['accent-hover', 'footer'],
+  ['accent', 'footer'],
+  ['on-footer-error', 'footer'],
   // the corner button: the gold arrow on ink
   ['accent', 'text'],
   // the band's edge against the page, and a card's edge on the band

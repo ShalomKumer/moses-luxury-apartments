@@ -1,5 +1,5 @@
 // The apartment page (docs/design/apartment.md), in a real browser: the request names the apartment, the gallery takes
-// its shape from the photo count, "all photos" opens the viewer, the phone's jump button reaches the request, the card
+// its shape from the photo count, "all photos" opens the viewer, the card
 // stays in view on a wide screen, and nothing sticky hides a focused element. The tests read the Artist's Estate (ten
 // photos, up to fourteen guests); the other photo counts (one, two, three, four) are covered by the unit tests of
 // galleryShape, since every real apartment has ten photos. Update the numbers if its content changes.
@@ -134,20 +134,16 @@ for (const { base, label, position, home, all, hide } of PAGES) {
       await expect(all).toBeFocused();
     });
 
-    test('the jump button shows on a phone only, and leads to the request', async ({ page, viewport }) => {
+    // the user, 2026-12-02: no gold "to the booking request" button; on a phone the request stands right after the details
+    test('has no jump button, on a phone or a computer', async ({ page }) => {
       await page.goto(`${base}/artist-estate/`);
-      const jump = page.locator('.jump a');
-      if ((viewport?.width ?? 0) >= 992) {
-        await expect(jump).toBeHidden();
-        return;
-      }
-      await expect(jump).toBeVisible();
-      await jump.click();
-      await expect(page.locator('#request')).toBeInViewport();
-      await page.keyboard.press('Tab');
-      expect(await page.evaluate(() => document.getElementById('request')?.contains(document.activeElement))).toBe(
-        true,
-      );
+      await expect(page.locator('.jump')).toHaveCount(0);
+      await expect(page.locator('a[href="#request"]')).toHaveCount(0);
+      const rows = await page.evaluate(() => {
+        const y = (selector: string) => document.querySelector(selector)?.getBoundingClientRect().top ?? -1;
+        return [y('.cabin-facts'), y('[data-request-bar]')];
+      });
+      expect(rows[1]).toBeGreaterThan(-1);
     });
 
     test('the card stays in view while the details scroll, on a wide and tall screen', async ({ page, viewport }) => {
@@ -164,7 +160,7 @@ for (const { base, label, position, home, all, hide } of PAGES) {
         .locator('.cabin__columns')
         .evaluate((node) => node.getBoundingClientRect().top + scrollY);
       await page.evaluate((y) => window.scrollTo(0, y + 500), columnsTop);
-      const top = await page.locator('#request').evaluate((node) => node.getBoundingClientRect().top);
+      const top = await page.locator('[data-request-bar]').evaluate((node) => node.getBoundingClientRect().top);
       expect(top).toBeGreaterThanOrEqual(0);
       expect(top).toBeLessThan(80);
     });

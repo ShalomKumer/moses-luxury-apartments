@@ -125,9 +125,9 @@ Moses Luxury Apartments
 
 Old City, Safed, Israel
 
-Telephone: [053-436-9490](tel:+972534369490)
+Telephone: [+972 53-436-9490](tel:+972534369490)
 
-WhatsApp: [053-436-9490](https://wa.me/972534369490)
+WhatsApp: [+972 53-436-9490](https://wa.me/972534369490)
 
 Email: Mnm783@gmail.com
 
