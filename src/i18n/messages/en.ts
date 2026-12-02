@@ -113,6 +113,13 @@ export const en: Messages = {
       },
     },
   },
+  /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
+  carousel: {
+    previous: 'Previous photos',
+    next: 'Next photos',
+    pause: 'Pause the photo changes',
+    play: 'Resume the photo changes',
+  },
   price: {
     label: 'Price',
     perNight: '{price} per night',

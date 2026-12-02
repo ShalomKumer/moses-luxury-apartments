@@ -109,6 +109,13 @@ export const he = {
       },
     },
   },
+  /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
+  carousel: {
+    previous: 'התמונות הקודמות',
+    next: 'התמונות הבאות',
+    pause: 'עצירת החלפת התמונות',
+    play: 'המשך החלפת התמונות',
+  },
   price: {
     label: 'מחיר',
     perNight: '{price} ללילה',

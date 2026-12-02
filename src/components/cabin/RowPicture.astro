@@ -1,0 +1,46 @@
+---
+/**
+ * The main photo of an apartment's row (3:2): on a phone the smallest file, on a wider screen the whole `srcset`. The page-weight
+ * check reads the phone source (`scripts/budget`); `row-carousel.ts` swaps these same attributes when the photos move along.
+ */
+import type { PagePhoto } from './cabin-photo';
+
+interface Props {
+  photo: PagePhoto;
+}
+
+/** A phone (up to 30rem, 480 px): it loads the smallest file; a wider stacked row (a tablet) picks from the whole `srcset`. */
+const PHONE_MEDIA = '(max-width: 30rem)';
+
+const { photo } = Astro.props;
+---
+
+<picture class="row__picture">
+  {photo.srcset && <source media={PHONE_MEDIA} srcset={photo.small} />}
+  <img
+    class="row__photo"
+    src={photo.src}
+    srcset={photo.srcset}
+    sizes="(min-width: 48rem) 40vw, 100vw"
+    alt={photo.alt}
+    data-keep={photo.keep}
+    width={photo.width}
+    height={photo.height}
+    loading="lazy"
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .row__picture {
+    display: block;
+  }
+
+  .row__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: calc(var(--radius) * 2);
+  }
+</style>

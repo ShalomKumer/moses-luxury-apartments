@@ -41,7 +41,7 @@ Every exported function carries a one-line comment saying what it does.
 │   │   ├── apartments/             # next-apartments (the next few apartments after one, wrapping to the start), split-list (the home page: shown and folded), highlights (the badges: kinds, order, the words each needs in the text, the label with a count), capacity (guests, bedrooms and bathrooms as one line); price (a night in shekels or dollars, as the page shows it)
 │   │   ├── booking/                # booking-message, phone-number, whatsapp-link, mailto-link, gmail-link, phone-or-tablet (phone or tablet by the browser's operating system: the email button's choice of the mail app or Gmail), tel-link, stay-dates, stay-price (the estimate under the dates), guests, party (couples, children and the total within the apartment's guests), guest-name (the name made safe for the message)
 │   │   ├── gallery/                # gallery-shape (how many photos the grid shows), swipe (what a finger's movement across the viewer means)
-│   │   ├── photos/                 # photo-sources (the src, srcset, smallest and largest file of a photo from its widths)
+│   │   ├── photos/                 # photo-sources (the src, srcset, smallest, largest and thumbnail file of a photo from its widths), carousel-window (which photos a row shows, one step on or back, autoplay and swipe rules), carousel-photo (a small photo as the carousel's data file holds it, and the check of a fetched one)
 │   │   ├── text/                   # fill-template, paragraphs, fill-markers (a part still to fill), clean-line (typed text as one line)
 │   │   ├── contact/                # lead-message (a contact form's WhatsApp message and its limits), lead-problems (what a field lacks)
 │   │   ├── maps/                   # map-links (Waze and Google Maps from an address)
@@ -51,6 +51,7 @@ Every exported function carries a one-line comment saying what it does.
 │   │                               #   (a part to fill becomes a labelled box), page-structure-plugin (focusable headings, tables in
 │   │                               #   a named scroll region); imports domain/ only (and Sätteri's types)
 │   │
+│   ├── api-client/                 # the browser's one call: carousel-photos (an apartment's photos from its small JSON file); imports domain/ only
 │   ├── server/                     # KEPT, UNWIRED: calendar source, fetch, cache, service (for a future admin view)
 │   │
 │   │   ├── seo/                    # absolute-url (a page's path + the site address), share-meta (the Open Graph and Twitter tags), sitemap-xml, robots-txt (E2-E4, E6)
@@ -59,7 +60,7 @@ Every exported function carries a one-line comment saying what it does.
 │   │   ├── layout/   BaseLayout, SkipLink, SiteHeader (logo and the menu's row) + header-reveal.ts (the bar that comes back on the way up; the decision is domain/scroll/header-reveal.ts) + NavLinks (the links, from config/nav.ts) + MenuDrawer + menu-drawer.ts (the phone's side menu), SiteFooter (three columns: FooterWays, FooterLinks, the form; under them SiteCredit), BackToTop + back-to-top.ts (the corner button that returns to the top), WhatsappFloat (the floating WhatsApp link in the other corner), LanguageOffer + language-offer.ts (the thin "also in English / בעברית" bar)
 │   │   ├── ui/       also close-on-outside-click.ts (the calendar's and the side menu's "a click beside it closes")
 │   │   ├── home/     HomeHero, HomeAbout (the short "about us"), HomePoints   # the home page's own parts
-│   │   ├── cabin/    CabinGallery + gallery-controller.ts (the viewer), cabin-photo.ts (content photo -> page photo), CabinFacts, CabinCapacity (the line with icons), CabinHighlights + highlight-icons.ts (the badges and their icons), JumpToRequest, MapLinks (the way there: two plain links), ApartmentRow, ApartmentRows, MoreApartments + open-folds.ts (the folded rows of the home page and of an apartment's page; `#all-cabins` opens them)
+│   │   ├── cabin/    CabinGallery + gallery-controller.ts (the viewer), cabin-photo.ts (content photo -> page photo), CabinFacts, CabinCapacity (the line with icons), CabinHighlights + highlight-icons.ts (the badges and their icons), JumpToRequest, MapLinks (the way there: two plain links), ApartmentRow, RowPicture (a row's main photo), ApartmentRows, RowCarouselScript + row-carousel.ts (the home page's moving small photos under each row's main one) + carousel-photos.ts (the data file's content: every photo after the main one), MoreApartments + open-folds.ts (the folded rows of the home page and of an apartment's page; `#all-cabins` opens them)
 │   │   │             #   (the rows are shared by the home page and the apartment pages)
 │   │   ├── legal/    ReadingBody (the text pages' two columns, shared by the legal and the info pages), LegalHead, DraftNotice,
 │   │   │             #   CoordinatorCard (the accessibility coordinator, from config/site.ts)
@@ -114,8 +115,9 @@ Who may import whom. `tests/policy/layers.test.ts` reads every import and fails 
 | `pages/`       | `components/`, `config/`, `i18n/`, content                | `server/`, the availability code, API routes     |
 | `i18n/`        | itself only                                               | every other layer                                |
 
-`fetch` appears only in `server/` (and in a future `api-client/`). A browser-to-API layer (`api-client/`) comes back
-only with a feature that needs one; its rule then is: it imports `domain/` only.
+`fetch` appears only in `server/` and `api-client/`. The browser-to-API layer (`api-client/`) came back on 2026-12-02 with
+the row carousel's one call (`carousel-photos.ts`, which reads an apartment's photos from its small JSON file next to the
+page); its rule is: it imports `domain/` only.
 
 ## File rules
 
