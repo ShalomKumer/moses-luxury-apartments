@@ -1,6 +1,6 @@
 // Turns a source photo into WebP files: turned upright by its EXIF, resized, and carrying no metadata at all.
 import sharp from 'sharp';
-import { MAX_BYTES, PHONE_WIDTH, QUALITIES, VIEWER_WIDTH } from './limits.mjs';
+import { MAX_BYTES, PHONE_WIDTH, QUALITIES, THUMB_WIDTH, VIEWER_WIDTH } from './limits.mjs';
 import { planWidths } from './plan-variants.mjs';
 
 /**
@@ -48,4 +48,14 @@ export async function encodePhoto(source, maxBytes = MAX_BYTES, pageMaxBytes = m
   const ceilingOf = (width) =>
     width <= PHONE_WIDTH ? Math.min(pageCeiling(width), phoneMaxBytes) : pageCeiling(width);
   return Promise.all(widths.map((width) => encodeWidth(source, width, ceilingOf(width))));
+}
+
+/**
+ * The thumbnail of a photo (`THUMB_WIDTH` wide, never enlarged), made the same way and carrying no metadata.
+ * @param {Buffer} source the photo as read from disk: the original, or its widest file
+ * @param {number} [maxBytes] the size ceiling of the file
+ * @returns {Promise<{ width: number, quality: number, data: Buffer }>}
+ */
+export function encodeThumbnail(source, maxBytes = MAX_BYTES) {
+  return encodeWidth(source, THUMB_WIDTH, maxBytes);
 }

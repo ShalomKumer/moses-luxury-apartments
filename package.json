@@ -21,6 +21,7 @@
     "brand:share": "node scripts/brand/build-share-image.mjs",
     "brand:favicon": "node scripts/brand/build-favicon.mjs",
     "photos:check": "node scripts/photos/check-photos.mjs",
+    "photos:thumbs": "node scripts/photos/add-thumbnails.mjs",
     "budget:check": "node scripts/budget/check-budget.mjs",
     "licenses:check": "node scripts/check-licenses.mjs",
     "secrets:check": "node scripts/secret-scan/check-secrets.mjs --history",

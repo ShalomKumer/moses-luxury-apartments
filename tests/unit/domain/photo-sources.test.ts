@@ -9,6 +9,7 @@ describe('photoSources', () => {
         '/photos/a/living-room-640.webp 640w, /photos/a/living-room-1280.webp 1280w, /photos/a/living-room-1920.webp 1920w',
       small: '/photos/a/living-room-640.webp',
       full: '/photos/a/living-room-1920.webp',
+      thumb: '/photos/a/living-room-320.webp',
     });
   });
 
@@ -28,12 +29,19 @@ describe('photoSources', () => {
       src: '/photos/gefen/1-outside.svg',
       small: '/photos/gefen/1-outside.svg',
       full: '/photos/gefen/1-outside.svg',
+      thumb: '/photos/gefen/1-outside.svg',
     });
     expect(photoSources('/photos/gefen/1-outside.svg', [])).toEqual({
       src: '/photos/gefen/1-outside.svg',
       small: '/photos/gefen/1-outside.svg',
       full: '/photos/gefen/1-outside.svg',
+      thumb: '/photos/gefen/1-outside.svg',
     });
+  });
+
+  it('names the thumbnail from the path of the photo, whichever width the path is', () => {
+    expect(photoSources('/photos/a/b-960.webp', [640, 960]).thumb).toBe('/photos/a/b-320.webp');
+    expect(photoSources('/photos/a/b-1280.webp', [1280]).thumb).toBe('/photos/a/b-320.webp');
   });
 
   it('counts a repeated width once', () => {

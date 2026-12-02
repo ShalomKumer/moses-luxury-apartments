@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { afterEach, describe, expect, it } from 'vitest';
-import { encodePhoto } from '../../../scripts/photos/encode.mjs';
-import { MAX_BYTES, PHONE_WIDTH, VIEWER_WIDTH, WIDTHS } from '../../../scripts/photos/limits.mjs';
+import { encodePhoto, encodeThumbnail } from '../../../scripts/photos/encode.mjs';
+import { MAX_BYTES, PHONE_WIDTH, THUMB_WIDTH, VIEWER_WIDTH, WIDTHS } from '../../../scripts/photos/limits.mjs';
 import { outputPath } from '../../../scripts/photos/output-path.mjs';
 import { photoProblems } from '../../../scripts/photos/photo-rules.mjs';
 import { planWidths } from '../../../scripts/photos/plan-variants.mjs';
@@ -263,7 +263,13 @@ describe('the photo scripts, run in a throw-away folder', () => {
     const added = run(folder, addPhoto, 'IMG_1.jpg', 'gefen', 'living-room');
     expect(added.status).toBe(0);
     const written = readdirSync(join(folder, 'public/photos/gefen')).sort();
-    expect(written).toEqual(['living-room-1280.webp', 'living-room-640.webp', 'living-room-960.webp']);
+    // the three widths a page chooses from, and the thumbnail of the row carousel
+    expect(written).toEqual([
+      'living-room-1280.webp',
+      'living-room-320.webp',
+      'living-room-640.webp',
+      'living-room-960.webp',
+    ]);
     for (const file of written) {
       const bytes = readFileSync(join(folder, 'public/photos/gefen', file));
       expect(webpChunks(bytes)).not.toContain('EXIF');
@@ -300,5 +306,27 @@ describe('the photo scripts, run in a throw-away folder', () => {
     const result = run(folder, checkPhotos);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('public/photos/gefen/raw.jpg');
+  });
+});
+
+describe('encodeThumbnail', () => {
+  it('makes the small file under the main photo of a row, with no metadata', async () => {
+    const thumb = await encodeThumbnail(await phonePhoto(3000, 2000));
+    expect(thumb.width).toBe(THUMB_WIDTH);
+    expect(webpChunks(thumb.data)).not.toContain('EXIF');
+    expect(thumb.data.length).toBeLessThan(60_000);
+    expect(photoProblems('public/photos/a/b-320.webp', () => thumb.data)).toEqual([]);
+  });
+
+  it('is not one of the widths that the content of a photo lists', () => {
+    expect(WIDTHS).not.toContain(THUMB_WIDTH);
+  });
+
+  it('never enlarges a photo that is narrower than the thumbnail', async () => {
+    const small = await sharp({ create: { width: 200, height: 120, channels: 3, background: { r: 9, g: 9, b: 9 } } })
+      .jpeg()
+      .toBuffer();
+    const thumb = await encodeThumbnail(small);
+    expect((await sharp(thumb.data).metadata()).width).toBe(200);
   });
 });
