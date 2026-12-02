@@ -25,11 +25,9 @@ interface Props {
   cabins: CollectionEntry<'cabins'>[];
   /** True on an apartment's own page: the one cabin given is the page's, so there is no apartment to choose. */
   fixed?: boolean;
-  /** An id that lets a link jump straight to the request (the phone's jump button). */
-  id?: string;
 }
 
-const { locale, cabins, fixed = false, id } = Astro.props;
+const { locale, cabins, fixed = false } = Astro.props;
 const t = getMessages(locale);
 const request = t.home.request;
 const units = cabins.map((cabin) => ({
@@ -53,8 +51,6 @@ const message = buildBookingMessage(t.booking.message, fixedName, null, undefine
 
 <div
   class:list={['request', { 'request--fixed': fixed }]}
-  id={id}
-  tabindex={id ? -1 : undefined}
   role="group"
   aria-label={request.heading}
   data-request-bar

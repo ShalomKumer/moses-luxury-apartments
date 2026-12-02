@@ -30,3 +30,18 @@ describe('the contact details written in the legal pages', () => {
     expect(terms).toContain(SITE.checkOutTime);
   });
 });
+
+// the user, 2026-12-02: a reader of the English pages is probably abroad, so the number is written as it is dialled from there
+describe('the phone as the legal pages write it', () => {
+  it.each([
+    ['he', '[053-436-9490]', '[+972 53-436-9490]'],
+    ['en', '[+972 53-436-9490]', '[053-436-9490]'],
+  ])('the %s pages write it as %s and never as %s', (language, shown, other) => {
+    for (const file of pages.filter((page) => projectPath(page).includes(`/${language}/`))) {
+      const text = readText(file);
+      if (!text.includes('tel:+972534369490')) continue;
+      expect(text, projectPath(file)).toContain(shown);
+      expect(text, projectPath(file)).not.toContain(other);
+    }
+  });
+});

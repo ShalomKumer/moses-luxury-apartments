@@ -43,10 +43,8 @@ const digits = toInternationalDigits(WHATSAPP_PHONE);
     position: fixed;
     z-index: 5;
     inset-inline-start: var(--space-4);
-    /* above an apartment's request bar on a phone and above the language offer, like "back to top" */
-    inset-block-end: calc(
-      var(--space-4) + var(--bottom-bar, 0px) + var(--offer-bar, 0px) + env(safe-area-inset-bottom, 0px)
-    );
+    /* above the language offer, like "back to top" */
+    inset-block-end: calc(var(--space-4) + var(--offer-bar, 0px) + env(safe-area-inset-bottom, 0px));
     display: grid;
     place-items: center;
     inline-size: 3.5rem;
@@ -114,7 +112,7 @@ const digits = toInternationalDigits(WHATSAPP_PHONE);
     }
   }
 
-  /* its own soft shadow must not take away the focus ring's white halo, which carries the ring on the blue footer */
+  /* its own soft shadow must not take away the focus ring's white halo, which carries the ring on the dark footer */
   .whatsapp-float:focus-visible {
     box-shadow:
       0 0 0 6px var(--color-surface),
@@ -135,6 +133,6 @@ const digits = toInternationalDigits(WHATSAPP_PHONE);
 
   /* a focused element is never scrolled to a place under the button (2.4.11) */
   :global(html:has([data-whatsapp-float])) {
-    scroll-padding-block-end: calc(var(--offer-bar, 0px) + var(--bottom-bar, 0px) + 5.5rem);
+    scroll-padding-block-end: calc(var(--offer-bar, 0px) + 5.5rem);
   }
 </style>

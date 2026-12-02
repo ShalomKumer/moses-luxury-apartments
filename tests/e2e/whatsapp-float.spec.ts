@@ -41,7 +41,7 @@ for (const { path, rtl, name } of PAGES) {
       const fromSide = rtl ? width - (box.x + box.width) : box.x;
       expect(fromSide).toBeGreaterThanOrEqual(0);
       expect(fromSide).toBeLessThanOrEqual(40);
-      for (const selector of ['[data-back-to-top]', '.jump .button']) {
+      for (const selector of ['[data-back-to-top]']) {
         const other = page.locator(selector);
         if ((await other.count()) === 0 || !(await other.isVisible())) continue;
         const o = (await other.boundingBox())!;
