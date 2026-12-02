@@ -243,7 +243,6 @@ for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
         // each sits on an edge of the strip: the first at the start of the line, the second at its end
         const gapToEdge = atStart === rtl ? strip.x + strip.width - (place.x + place.width) : place.x - strip.x;
         expect(Math.abs(gapToEdge), name).toBeLessThanOrEqual(1);
-        if (!(await page.evaluate(() => matchMedia('(any-hover: hover)').matches))) continue;
         await arrow.hover();
         await expect(arrow).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
         await row.locator('.row__body').hover();
@@ -275,20 +274,47 @@ for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
     test('pointing at the main photo zooms it in a little and darkens it a little, and moving away puts it back', async ({
       page,
     }) => {
-      test.skip(!(await page.evaluate(() => matchMedia('(any-hover: hover)').matches)), 'a device that can hover only');
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       const { row } = await firstRow(page);
       const photo = row.locator('.row__photo');
       await expect(photo).toHaveCSS('transform', 'none');
       await expect(photo).toHaveCSS('filter', 'none');
       await photo.hover();
-      await expect(photo).toHaveCSS('transform', 'matrix(1.06, 0, 0, 1.06, 0, 0)');
-      await expect(photo).toHaveCSS('filter', 'brightness(0.88)');
+      await expect(photo).toHaveCSS('transform', 'matrix(1.1, 0, 0, 1.1, 0, 0)');
+      await expect(photo).toHaveCSS('filter', 'brightness(0.78)');
       // the frame keeps the corners and cuts what the zoom pushes out
       await expect(row.locator('.row__picture')).toHaveCSS('overflow', 'hidden');
       await row.locator('.row__body').hover();
       await expect(photo).toHaveCSS('transform', 'none');
       await expect(photo).toHaveCSS('filter', 'none');
+    });
+
+    test('a finger over the main photo or an arrow leaves no hover look behind, a mouse does, on any device', async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      const { row } = await firstRow(page);
+      const picture = row.locator('.row__picture');
+      const photo = row.locator('.row__photo');
+      const arrow = row.getByRole('button', { name: next });
+      // a phone keeps :hover on what was tapped: a touch pointer must not zoom or darken anything
+      for (const target of [picture, arrow]) {
+        await target.dispatchEvent('pointerover', { pointerType: 'touch', bubbles: true });
+        await expect(target).not.toHaveAttribute('data-mouse-hover', '');
+      }
+      await expect(photo).toHaveCSS('transform', 'none');
+      await expect(arrow).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      // a mouse or a pen does, whatever the device says about hover (the user's touch laptop said none)
+      for (const pointerType of ['mouse', 'pen']) {
+        await picture.dispatchEvent('pointerover', { pointerType, bubbles: true });
+        await expect(photo).toHaveCSS('transform', 'matrix(1.1, 0, 0, 1.1, 0, 0)');
+        await picture.dispatchEvent('pointerout', { pointerType, bubbles: true });
+        await expect(photo).toHaveCSS('transform', 'none');
+      }
+      // a finger put down after a mouse takes the look off
+      await picture.dispatchEvent('pointerover', { pointerType: 'mouse', bubbles: true });
+      await picture.dispatchEvent('pointerdown', { pointerType: 'touch', bubbles: true });
+      await expect(picture).not.toHaveAttribute('data-mouse-hover', '');
     });
 
     test('axe finds nothing while the carousel runs, with the pointer on the row', async ({ page }) => {
