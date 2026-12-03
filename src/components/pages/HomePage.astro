@@ -1,7 +1,7 @@
 ---
 /**
- * Home: a full-width photo with the booking-request bar, a short "about us", the apartments as large rows, three points,
- * in one language (docs/design/home.md). The ways to reach the owner are in the footer.
+ * Home: a full-width photo with the booking-request bar, a short "about us", the apartments as large rows, three guest
+ * reviews, three points, in one language (docs/design/home.md). The ways to reach the owner are in the footer.
  */
 import { getCollection } from 'astro:content';
 import BookingRequest from '@components/booking/BookingRequest.astro';
@@ -13,6 +13,7 @@ import HomeAbout from '@components/home/HomeAbout.astro';
 import HomeHero from '@components/home/HomeHero.astro';
 import HomePoints from '@components/home/HomePoints.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
+import HomeReviews from '@components/reviews/HomeReviews.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
 import { splitList } from '@domain/apartments/split-list';
 import { getMessages } from '@i18n/get-messages';
@@ -49,6 +50,8 @@ const { shown, rest } = splitList(cabins, ROWS_SHOWN);
       <RowCarouselScript />
     </div>
   </section>
+
+  <HomeReviews locale={locale} />
 
   <HomePoints locale={locale} />
 </BaseLayout>

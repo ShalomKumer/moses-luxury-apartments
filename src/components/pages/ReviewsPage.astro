@@ -1,0 +1,46 @@
+---
+/**
+ * /reviews: every review of the guests, in the reading layout of the info pages (the user, 2026-12-03). A test fails the build
+ * when no review exists, so the menu's link never leads to an empty page (tests/policy/reviews.test.ts).
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '@components/layout/BaseLayout.astro';
+import LegalHead from '@components/legal/LegalHead.astro';
+import ReviewGrid from '@components/reviews/ReviewGrid.astro';
+import ContourArt from '@components/ui/ContourArt.astro';
+import { sortReviews } from '@domain/reviews/featured-reviews';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+const reviews = sortReviews((await getCollection('reviews')).map((entry) => ({ entry, order: entry.data.order }))).map(
+  ({ entry }) => entry,
+);
+---
+
+<BaseLayout locale={locale} path="/reviews" title={t.reviews.pageTitle} description={t.reviews.pageDescription}>
+  <LegalHead locale={locale} title={t.reviews.pageTitle} centered />
+  <section class="section reviews-page">
+    <ContourArt corners="four" />
+    <div class="container reviews-page__inner">
+      <ReviewGrid locale={locale} reviews={reviews} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* the soft contour lines in the four corners of the body, behind the cards (the user, 2026-12-03) */
+  .reviews-page {
+    position: relative;
+    padding-block: calc(var(--space-8) * 1.5);
+  }
+
+  .reviews-page__inner {
+    position: relative;
+  }
+</style>

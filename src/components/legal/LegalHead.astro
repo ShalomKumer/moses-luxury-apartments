@@ -7,7 +7,8 @@ import type { Locale } from '@i18n/locales';
 interface Props {
   locale: Locale;
   title: string;
-  description: string;
+  /** The one sentence under the heading; a page that wants none (the reviews page) leaves it out. */
+  description?: string;
   /** The date of a legal page's last change; the info pages show none. */
   updated?: string;
   /** True on the info pages, whose text is centred (the user, 2026-11-29). */
@@ -21,7 +22,7 @@ const { locale, title, description, updated, centered } = Astro.props;
   <div class="container">
     <h1>{title}</h1>
     <HeartRule />
-    <p class="legal-head__summary">{description}</p>
+    {description && <p class="legal-head__summary">{description}</p>}
     {updated && <UpdatedDate locale={locale} date={updated} />}
   </div>
 </header>

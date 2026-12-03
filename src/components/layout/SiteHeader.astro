@@ -10,6 +10,7 @@ import { SITE } from '@config/site';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 import { localizedPath } from '@i18n/paths';
+import ContactButton from './ContactButton.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import MenuDrawer from './MenuDrawer.astro';
 import NavLinks from './NavLinks.astro';
@@ -41,6 +42,9 @@ const home = localizedPath('/', locale);
         <NavLinks locale={locale} path={path} />
         <li>
           <LanguageSwitch locale={locale} path={path} />
+        </li>
+        <li>
+          <ContactButton locale={locale} />
         </li>
       </ul>
     </nav>
@@ -83,6 +87,9 @@ const home = localizedPath('/', locale);
     font-size: var(--text-sm);
     line-height: 1.2;
     color: var(--color-text-muted);
+    /* lower, towards the middle of the bar's height but still above it (the user, 2026-12-03): moved by a transform, so the
+       bar is no taller and nothing under it shifts; the logo and the links start below this line */
+    transform: translateY(0.75rem);
   }
 
   .site-header__inner {
@@ -99,8 +106,9 @@ const home = localizedPath('/', locale);
     flex: 1 1 auto;
   }
 
-  /* the language switch is not one of the site's pages: it stays at the far end */
-  .site-header__links li:last-child {
+  /* the language switch is not one of the site's pages: it stays at the far end, and the contact button after it, at the very end
+     (the user, 2026-12-03: on the left in Hebrew, on the right in English) */
+  .site-header__links li:has([data-lang-switch]) {
     margin-inline-start: auto;
   }
 
@@ -125,14 +133,14 @@ const home = localizedPath('/', locale);
     row-gap: var(--space-2);
   }
 
-  .site-header__links :global(a:not([data-lang-switch])) {
+  .site-header__links :global(a:not([data-lang-switch], .contact-button)) {
     display: inline-block;
     padding-block: var(--space-2);
     color: var(--color-text);
     text-decoration: none;
   }
 
-  .site-header__links :global(a:not([data-lang-switch]):hover) {
+  .site-header__links :global(a:not([data-lang-switch], .contact-button):hover) {
     text-decoration: underline;
   }
 

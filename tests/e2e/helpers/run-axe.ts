@@ -10,6 +10,12 @@ const WCAG_AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
  * problems; the rest needs a person and a screen reader, stage 7).
  */
 export async function axeViolations(page: Page): Promise<string[]> {
+  // A block that rises into place when scrolled to (data-reveal) is faded out until then, and axe would measure its
+  // colours through that fade: look at the finished state, as a visitor who has scrolled there does.
+  await page.evaluate(async () => {
+    document.querySelectorAll('[data-reveal]').forEach((block) => block.setAttribute('data-revealed', ''));
+    await Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+  });
   const result = await new AxeBuilder({ page }).withTags(WCAG_AA_TAGS).analyze();
   return result.violations.map((violation) => {
     const where = violation.nodes.map((node) => node.target.join(' ')).join(' | ');

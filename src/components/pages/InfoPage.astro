@@ -1,13 +1,16 @@
 ---
 /**
  * An info page in one language (/about, /safed, /property-management): the reading layout of the legal pages, centred,
- * without a date or a draft notice. A page for property owners ends with their block of details.
+ * without a date or a draft notice. A page for property owners ends with their block of details. The body has the soft
+ * contour lines in its four corners, and each of its blocks rises into place when scrolled to, like "about us" on the home
+ * page (the user, 2026-12-03).
  */
 import { render, type CollectionEntry } from 'astro:content';
 import LeadForm from '@components/contact/LeadForm.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
 import LegalHead from '@components/legal/LegalHead.astro';
 import ReadingBody from '@components/legal/ReadingBody.astro';
+import ContourArt from '@components/ui/ContourArt.astro';
 import type { Locale } from '@i18n/locales';
 
 interface Props {
@@ -24,18 +27,38 @@ const { title, description, ownersForm = false, closing } = entry.data;
 
 <BaseLayout locale={locale} path={`/${slug}`} title={title} description={description}>
   <LegalHead locale={locale} title={title} description={description} centered />
-  <ReadingBody centered>
-    <Content />
-  </ReadingBody>
-  {ownersForm && (
-    <div class="container">
-      <LeadForm locale={locale} variant="owners" />
+  <div class="info-body">
+    <ContourArt corners="four" />
+    <div class="info-body__content">
+      <ReadingBody centered>
+        <Content />
+      </ReadingBody>
+      {ownersForm && (
+        <div class="container">
+          <LeadForm locale={locale} variant="owners" />
+        </div>
+      )}
+      {closing && <p class="container closing">{closing}</p>}
     </div>
-  )}
-  {closing && <p class="container closing">{closing}</p>}
+  </div>
 </BaseLayout>
 
+<script>
+  import { revealInfoBlocks } from './reveal-info-blocks';
+
+  revealInfoBlocks();
+</script>
+
 <style>
+  .info-body {
+    position: relative;
+  }
+
+  /* the text and the form stand above the ornament */
+  .info-body__content {
+    position: relative;
+  }
+
   .closing {
     margin-block: var(--space-8) 0;
     font-family: var(--font-heading);

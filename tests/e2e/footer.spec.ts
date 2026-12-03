@@ -36,6 +36,7 @@ test('every page ends with the footer: phone, WhatsApp, email, links and the but
       'about',
       'safed',
       'property-management',
+      'reviews',
       'privacy',
       'terms',
       'cancellation',
