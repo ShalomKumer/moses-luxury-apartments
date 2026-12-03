@@ -11,8 +11,9 @@ const LANGUAGES = [
     base: '',
     open: 'תפריט',
     close: 'סגירה',
-    links: ['הדירות שלנו', 'אודות', 'קצת על צפת', 'ניהול נכסים', 'יצירת קשר'],
-    hrefs: ['/#cabins', '/about', '/safed', '/property-management', '#contact'],
+    links: ['הדירות שלנו', 'אודות', 'קצת על צפת', 'ניהול נכסים', 'המלצות'],
+    hrefs: ['/#cabins', '/about', '/safed', '/property-management', '/reviews'],
+    contact: 'יצירת קשר',
     side: 'right',
   },
   {
@@ -20,8 +21,9 @@ const LANGUAGES = [
     base: '/en',
     open: 'Menu',
     close: 'Close',
-    links: ['Our Apartments', 'About Us', 'About Safed', 'Property Management', 'Contact'],
-    hrefs: ['/en/#cabins', '/en/about', '/en/safed', '/en/property-management', '#contact'],
+    links: ['Our Apartments', 'About Us', 'About Safed', 'Property Management', 'Reviews'],
+    hrefs: ['/en/#cabins', '/en/about', '/en/safed', '/en/property-management', '/en/reviews'],
+    contact: 'Contact',
     side: 'left',
   },
 ];
@@ -39,36 +41,48 @@ async function openDrawer(page: Page): Promise<void> {
   await drawer(page).evaluate((node) => Promise.all(node.getAnimations().map((animation) => animation.finished)));
 }
 
-for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
+for (const { label, base, open, close, links, hrefs, contact, side } of LANGUAGES) {
   test.describe(`the menu, ${label}`, () => {
     test('a wide screen shows the five links in a row, and no menu button', async ({ page }) => {
       test.skip(isNarrow(page), 'the wide header');
       await page.goto(`${base}/about/`);
-      const row = page.locator('header .site-header__nav a:not([data-lang-switch])');
+      const row = page.locator('header .site-header__nav a:not([data-lang-switch], .contact-button)');
       await expect(row).toHaveText(links);
       for (const [index, href] of hrefs.entries()) await expect(row.nth(index)).toHaveAttribute('href', href);
       await expect(row.nth(1)).toBeVisible();
       await expect(row.nth(1)).toHaveAttribute('aria-current', 'page');
+      // contact is a button at the end of the row, not one of the links (the user, 2026-12-03)
+      const button = page.locator('header .site-header__nav .contact-button');
+      await expect(button).toHaveText(contact);
+      await expect(button).toHaveAttribute('href', '#contact');
+      await expect(button).toBeVisible();
       await expect(page.locator('header .site-header__nav [aria-current]')).toHaveCount(1);
       await expect(page.locator('header .site-header__nav [data-lang-switch]')).toBeVisible();
       await expect(trigger(page)).toBeHidden();
       await expect(drawer(page)).toBeHidden();
     });
 
-    test('the links start beside the logo, and the language switch is at the far end', async ({ page }) => {
+    test('the links start beside the logo, the language switch comes next and the contact button is at the far end', async ({
+      page,
+    }) => {
       test.skip(isNarrow(page), 'the wide header');
       await page.goto(`${base}/about/`);
       const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
       const logo = await box('header .site-header__logo');
-      const first = await box('header .site-header__nav a:not([data-lang-switch])');
+      const first = await box('header .site-header__nav a:not([data-lang-switch], .contact-button)');
       const language = await box('header .site-header__nav [data-lang-switch]');
+      const button = await box('header .site-header__nav .contact-button');
       const inner = await box('header .site-header__inner');
       const rtl = side === 'right';
       const fromLogo = rtl ? logo.x - (first.x + first.width) : first.x - (logo.x + logo.width);
       expect(fromLogo).toBeGreaterThanOrEqual(0);
       expect(fromLogo).toBeLessThanOrEqual(48);
-      const fromEnd = rtl ? language.x - inner.x : inner.x + inner.width - (language.x + language.width);
+      // the button is the last thing in the row: on the left in Hebrew, on the right in English, with the flag beside it
+      const fromEnd = rtl ? button.x - inner.x : inner.x + inner.width - (button.x + button.width);
       expect(Math.abs(fromEnd)).toBeLessThanOrEqual(1);
+      const flagToButton = rtl ? language.x - (button.x + button.width) : button.x - (language.x + language.width);
+      expect(flagToButton).toBeGreaterThanOrEqual(0);
+      expect(flagToButton).toBeLessThanOrEqual(48);
     });
 
     test('a phone shows the menu button, which opens the drawer from its side', async ({ page }) => {
@@ -158,7 +172,7 @@ for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
     test('a link to a part of the same page closes the drawer and shows that part', async ({ page }) => {
       test.skip(!isNarrow(page), 'the phone header');
       for (const [name, target] of [
-        [links[4], '#contact'],
+        [contact, '#contact'],
         [links[0], '#cabins'],
       ]) {
         await page.goto(`${base}/`);
@@ -175,7 +189,7 @@ for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
     }) => {
       test.skip(!isNarrow(page), 'the phone header');
       for (const [name, target] of [
-        [links[4], '#contact'],
+        [contact, '#contact'],
         [links[0], '#cabins'],
       ]) {
         await page.goto(`${base}/`);
@@ -223,10 +237,14 @@ for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
       // 64rem: the first width that shows the row (SiteHeader.astro)
       await page.setViewportSize({ width: 1024, height: 800 });
       await page.goto(`${base}/about/`);
-      const tops = await page
-        .locator('header .site-header__nav li')
-        .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)));
-      expect(new Set(tops).size).toBe(1);
+      // the items are centred on one line, and the contact button is a few pixels taller than a link, so their middles are compared
+      const middles = await page.locator('header .site-header__nav li').evaluateAll((items) =>
+        items.map((item) => {
+          const box = item.getBoundingClientRect();
+          return Math.round((box.top + box.bottom) / 2);
+        }),
+      );
+      expect(new Set(middles).size).toBe(1);
       const header = (await page.locator('.site-header').boundingBox())!;
       // the logo and its padding, not a second row of links
       expect(header.height).toBeLessThan(140);
@@ -238,7 +256,7 @@ for (const { label, base, open, close, links, hrefs, side } of LANGUAGES) {
 
     test('every link stays in the header, and there is no button that does nothing', async ({ page }) => {
       await page.goto(`${base}/about/`);
-      const row = page.locator('header .site-header__nav a:not([data-lang-switch])');
+      const row = page.locator('header .site-header__nav a:not([data-lang-switch], .contact-button)');
       await expect(row).toHaveText(links);
       for (const link of await row.all()) await expect(link).toBeVisible();
       await expect(page.locator('header .site-header__nav [data-lang-switch]')).toBeVisible();

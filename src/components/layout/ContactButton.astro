@@ -1,0 +1,44 @@
+---
+/**
+ * The contact button (the user, 2026-12-03): white words on the blue of Safed, at the far end of the header and at the foot of
+ * the phone's drawer. It leads to the footer of the page the visitor is on, which every page has. A plain link, so it works
+ * with no script and the bar's jump handling (header-reveal.ts) treats it like any link to a part of the same page.
+ */
+import { CONTACT_PATH } from '@config/nav';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+---
+
+<a class="contact-button" href={CONTACT_PATH}>
+  {t.nav.contact}
+</a>
+
+<style>
+  .contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--target-size);
+    padding: var(--space-2) var(--space-6);
+    border: 2px solid var(--color-blue);
+    border-radius: var(--radius);
+    background: var(--color-blue);
+    color: var(--color-on-blue);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .contact-button:hover {
+    background: var(--color-link-hover);
+    border-color: var(--color-link-hover);
+    color: var(--color-on-blue);
+  }
+</style>

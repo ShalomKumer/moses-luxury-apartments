@@ -28,6 +28,7 @@ export const he = {
     about: 'אודות',
     safed: 'קצת על צפת',
     management: 'ניהול נכסים',
+    reviews: 'המלצות',
     contact: 'יצירת קשר',
     menu: 'תפריט',
     close: 'סגירה',
@@ -110,6 +111,20 @@ export const he = {
         text: 'אוויר הרים צלול, ונוף פתוח אל הגליל והכנרת.',
       },
     },
+  },
+  /**
+   * The guests' reviews (the user, 2026-12-03): three on the home page and all of them on /reviews. Each is a real review from
+   * the business's Google profile, shown word for word with its writer's initials only (H2).
+   */
+  reviews: {
+    heading: 'מה אומרים האורחים',
+    all: 'לכל ההמלצות',
+    /** The heading of /reviews (the user, 2026-12-03); the menu's link stays "המלצות". The description is only the page's meta text. */
+    pageTitle: 'לקוחות כתבו עלינו',
+    pageDescription: 'מה כתבו אורחים שהתארחו בדירות מוזס בצפת.',
+    /** The note under a translated review; the Hebrew page never shows it, the guests wrote in Hebrew. */
+    translated: 'תורגם מעברית',
+    list: 'המלצות אורחים',
   },
   /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
   carousel: {

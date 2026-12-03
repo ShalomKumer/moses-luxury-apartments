@@ -1,0 +1,45 @@
+---
+/** A list of reviews as cards: one column on a phone, three on a wide screen. The list's name is read by a screen reader. */
+import type { CollectionEntry } from 'astro:content';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+import ReviewCard from './ReviewCard.astro';
+
+interface Props {
+  locale: Locale;
+  reviews: CollectionEntry<'reviews'>[];
+}
+
+const { locale, reviews } = Astro.props;
+const t = getMessages(locale);
+---
+
+<ul role="list" class="review-grid" aria-label={t.reviews.list}>
+  {reviews.map((review) => (
+    <li>
+      <ReviewCard locale={locale} initials={review.data.initials[locale]} text={review.data.text[locale]} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .review-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .review-grid {
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+  }
+
+  /* the home page's three stand in one row on a wide screen */
+  @media (min-width: 64rem) {
+    .review-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

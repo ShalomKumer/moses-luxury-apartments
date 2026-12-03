@@ -10,6 +10,7 @@ import { displayPhone } from '@domain/booking/phone-number';
 import { telLink } from '@domain/booking/tel-link';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
+import ContactButton from './ContactButton.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import NavLinks from './NavLinks.astro';
 
@@ -46,6 +47,7 @@ const t = getMessages(locale);
     </nav>
     <HeartRule />
     <div class="site-menu__foot">
+      <ContactButton locale={locale} />
       <LanguageSwitch locale={locale} path={path} />
       {SITE.phones.map((phone) => (
         <a class="site-menu__phone" href={telLink(phone.display) ?? undefined}>

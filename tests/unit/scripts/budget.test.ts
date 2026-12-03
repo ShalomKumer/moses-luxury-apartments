@@ -197,11 +197,11 @@ describe('check-budget, run in a throw-away folder', () => {
     expect(APARTMENT_CODE_LIMIT).toBeGreaterThan(PAGE_LIMITS.code);
   });
 
-  it('gives the home page, in both languages, the 150 KB code ceiling the user approved for the row carousel (2026-12-02)', () => {
+  it('gives the home page, in both languages, the 160 KB code ceiling the user approved on 2026-12-03 (150 KB on 2026-12-02 for the row carousel, then the guest reviews)', () => {
     for (const page of ['index.html', 'en/index.html']) {
       expect(limitsFor(page)).toEqual({ ...PAGE_LIMITS, code: HOME_CODE_LIMIT });
     }
-    expect(HOME_CODE_LIMIT).toBe(150_000);
+    expect(HOME_CODE_LIMIT).toBe(160_000);
     expect(HOME_CODE_LIMIT).toBeLessThan(APARTMENT_CODE_LIMIT);
   });
 

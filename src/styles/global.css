@@ -181,6 +181,22 @@ ul[role='list'] {
   padding-block: var(--space-8);
 }
 
+/* A block marked `data-reveal` starts a little low and clear, and rises into place in one second once reveal-on-scroll.ts has
+   seen it on screen (the user, 2026-12-02: "about us"; 2026-12-03: the guests' reviews). On screen only: a page printed before
+   it was scrolled still prints the text. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root[data-reveal-ready] [data-reveal] {
+    transition:
+      opacity 1s ease-out,
+      transform 1s ease-out;
+  }
+
+  :root[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
