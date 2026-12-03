@@ -141,3 +141,7 @@ Three columns on every page, after a picture of another site's footer (the arran
 **Later the same day** the user removed the logo from the footer: its first column holds the phone, WhatsApp and the email under "contact".
 The footer is black with gold words (it was blue for a day, then white; the user, 2026-12-02), and under it a light strip names who designed and built the site, as a link to their WhatsApp.
 The footer's three ways to reach the business: the phone is the number itself (053-436-9490 on a Hebrew page, +972 53-436-9490 on an English one; "call us" stays for screen readers), then "inquire on WhatsApp" and "inquire by email" as words (the user, 2026-12-02); each is a phone, WhatsApp or mail link. "Contact" in the menu scrolls to the footer of the page you are on and no longer goes to the home page.
+
+## The blessing line (the user, 2026-12-03)
+
+- A small line centred at the top of the bar, above the logo and the links: `בס"ד` on the Hebrew pages and `BS"D` on the English ones (`brand.blessing` in the dictionaries; the user wrote both forms and which goes where was an assumption: one per language). Small text in the muted colour on the bar's surface (a pair `contrast.test.ts` already checks); it leaves and returns with the bar, and adds about 20 px to its height. `tests/e2e/header-blessing.spec.ts` checks the text, the centring and the place above the logo.

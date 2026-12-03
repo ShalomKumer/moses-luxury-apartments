@@ -25,6 +25,7 @@ const home = localizedPath('/', locale);
 ---
 
 <header class="site-header">
+  <p class="site-header__blessing">{t.brand.blessing}</p>
   <div class="container site-header__inner">
     <a class="site-header__logo" href={home}>
       <img
@@ -71,6 +72,17 @@ const home = localizedPath('/', locale);
   .site-header {
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
+  }
+
+  /* the small line centred at the top of the bar (the user, 2026-12-03); the muted text colour on the bar's surface is a pair
+     contrast.test.ts already checks */
+  .site-header__blessing {
+    margin: 0;
+    padding-block-start: var(--space-1);
+    text-align: center;
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    color: var(--color-text-muted);
   }
 
   .site-header__inner {
