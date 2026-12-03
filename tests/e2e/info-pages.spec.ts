@@ -126,3 +126,47 @@ test('the sitemap lists every info page in both languages', async ({ request }) 
     expect(sitemap).toContain(`<loc>https://www.mosesluxuryapartments.com${path.replace(/\/$/, '')}`);
   }
 });
+
+// The ornaments and the rise of the info pages (the user, 2026-12-03): the soft contour lines in the four corners of the body,
+// and each block of the text rising into place when scrolled to, like "about us" on the home page.
+for (const { path } of PAGES) {
+  test.describe(`ornaments and rise of ${path}`, () => {
+    test('has the contour lines in four corners, behind the text', async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('.info-body .contour-art__set')).toHaveCount(4);
+      await expect(page.locator('.info-body .contour-art')).toHaveCSS('pointer-events', 'none');
+      await expect(page.locator('.info-body .contour-art')).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    test('every block is shown by the time the visitor has scrolled to the end: none stays hidden, however tall', async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const blocks = page.locator('.info-body [data-reveal]');
+      expect(await blocks.count()).toBeGreaterThan(0);
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      const view = page.viewportSize()!.height;
+      for (let y = 0; y < height; y += Math.floor(view / 2)) {
+        await page.evaluate((top) => window.scrollTo(0, top), y);
+        await page.waitForTimeout(60);
+      }
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await expect(page.locator('.info-body [data-reveal]:not([data-revealed])')).toHaveCount(0);
+    });
+
+    test('shows all its text at once with no script', async ({ browser }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const page = await context.newPage();
+      await page.goto(path);
+      await expect(page.locator('html[data-reveal-ready]')).toHaveCount(0);
+      await expect(page.locator('.legal__text').first()).toBeVisible();
+      expect(
+        await page
+          .locator('.legal__text > *')
+          .first()
+          .evaluate((node) => getComputedStyle(node).opacity),
+      ).toBe('1');
+      await context.close();
+    });
+  });
+}

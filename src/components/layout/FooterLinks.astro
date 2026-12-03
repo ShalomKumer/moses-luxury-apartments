@@ -17,8 +17,8 @@ interface Props {
 
 const { locale, path } = Astro.props;
 const t = getMessages(locale);
-// the menu's own links in its order, without "contact": that one leads to this footer
-const sitePages = NAV_ITEMS.filter((item) => item.key !== 'contact').map((item) => ({
+// the menu's own links in its order (the contact button leads to this footer and is not among them)
+const sitePages = NAV_ITEMS.map((item) => ({
   path: item.path as string,
   title: t.nav[item.key],
 }));

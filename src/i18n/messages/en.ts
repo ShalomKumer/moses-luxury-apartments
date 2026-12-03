@@ -31,6 +31,7 @@ export const en: Messages = {
     about: 'About Us',
     safed: 'About Safed',
     management: 'Property Management',
+    reviews: 'Reviews',
     contact: 'Contact',
     menu: 'Menu',
     close: 'Close',
@@ -113,6 +114,20 @@ export const en: Messages = {
         text: 'Clear mountain air, and an open view toward the Galilee and the Sea of Galilee.',
       },
     },
+  },
+  /**
+   * The guests' reviews (the user, 2026-12-03): three on the home page and all of them on /reviews. Each is a real review from
+   * the business's Google profile, shown word for word with its writer's initials only (H2).
+   */
+  reviews: {
+    heading: 'What Our Guests Say',
+    all: 'All reviews',
+    pageTitle: 'Reviews',
+    /** Only the page's meta text: the page shows no sentence under its heading (the user, 2026-12-03). */
+    pageDescription: 'What guests who stayed at Moses Luxury Apartments in Safed wrote.',
+    /** The note under a translated review; the Hebrew page never shows it, the guests wrote in Hebrew. */
+    translated: 'Translated from Hebrew',
+    list: 'Guest reviews',
   },
   /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
   carousel: {

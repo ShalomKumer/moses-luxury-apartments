@@ -1,0 +1,105 @@
+---
+/**
+ * One guest's review: a quote mark, the words as the guest wrote them, and the writer's initials. On the English page the
+ * words are our translation and say so (H2). No stars and no score: the site claims no rating.
+ */
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+  /** The initials of the writer, as shown. */
+  initials: string;
+  /** The words in the page's language (our translation on the English page). */
+  text: string;
+}
+
+const { locale, initials, text } = Astro.props;
+const t = getMessages(locale);
+---
+
+<figure class="review">
+  <blockquote class="review__text">{text}</blockquote>
+  <figcaption class="review__by">
+    <bdi>{initials}</bdi>
+    {locale === 'en' && <span class="review__note">{t.reviews.translated}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  /* --review-scale makes a card larger as a whole: 1 on the reviews page, 1.2 on the home page (the user, 2026-12-03) */
+  .review {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--space-3) * var(--review-scale, 1));
+    block-size: 100%;
+    margin: 0;
+    padding: calc(var(--space-6) * var(--review-scale, 1)) calc(var(--space-4) * var(--review-scale, 1));
+    font-size: calc(1em * var(--review-scale, 1));
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-align: center;
+  }
+
+  /* the quote mark: a gold glyph of the heading font above the words, with an empty alternative so a screen reader skips it */
+  .review__text::before {
+    content: '\201D' / '';
+    display: block;
+    margin-block-end: calc(var(--space-2) * var(--review-scale, 1));
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: calc(3.5rem * var(--review-scale, 1));
+    font-weight: 700;
+    line-height: 0.75;
+  }
+
+  /* two small gold corners inside the card, on opposite corners: an ornament, no meaning */
+  .review::before,
+  .review::after {
+    content: '';
+    position: absolute;
+    inline-size: calc(1.25rem * var(--review-scale, 1));
+    block-size: calc(1.25rem * var(--review-scale, 1));
+    border: 0 solid var(--color-accent);
+    pointer-events: none;
+  }
+
+  .review::before {
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    border-block-start-width: 2px;
+    border-inline-start-width: 2px;
+  }
+
+  .review::after {
+    inset-block-end: var(--space-2);
+    inset-inline-end: var(--space-2);
+    border-block-end-width: 2px;
+    border-inline-end-width: 2px;
+  }
+
+  /* the guest's own line breaks stay as they were written */
+  .review__text {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+  }
+
+  .review__by {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-start: auto;
+    font-weight: 700;
+    color: var(--color-blue);
+  }
+
+  .review__note {
+    font-size: calc(var(--text-sm) * var(--review-scale, 1));
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+</style>

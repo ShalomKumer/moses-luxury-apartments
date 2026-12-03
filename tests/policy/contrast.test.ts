@@ -45,6 +45,8 @@ const TEXT_PAIRS: [string, string][] = [
   ['text', 'band'],
   ['text-muted', 'band'],
   ['link', 'band'],
+  // the header's contact button: white words on the blue of Safed (the user, 2026-12-03)
+  ['on-blue', 'blue'],
 ];
 
 /** Edges of controls and the focus ring: 3:1. */

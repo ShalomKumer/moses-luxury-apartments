@@ -28,8 +28,10 @@ export const APARTMENT_CODE_LIMIT = 170_000;
  * The code ceiling of the home page (`index.html` and `en/index.html`): 150 KB, approved by the user on 2026-12-02 for the
  * row carousel (its script is about 7 KB and its styles about 3 KB; the Hebrew page measured 147.9 KB). The pictures under the
  * main photos are drawn by that script from a small file fetched later, so the total weight stays near 560 KB of the 1,000 KB.
+ * Raised to 160 KB by the user on 2026-12-03, for the row of three guest reviews (their cards, the soft contour lines in four
+ * corners and the rise into place); the Hebrew page measured 155.4 KB and the English one 152.0 KB.
  */
-export const HOME_CODE_LIMIT = 150_000;
+export const HOME_CODE_LIMIT = 160_000;
 
 /** The ceilings of one built page, by its path under `dist/client` (an apartment page lives in `cabins/` or `en/cabins/`). */
 export function limitsFor(pagePath) {

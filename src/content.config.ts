@@ -109,4 +109,21 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { cabins, legal, pages };
+/**
+ * The guests' words about the apartments, one per file (src/content/reviews). Each is a real review, copied word for word from
+ * the business's Google profile and shown with its writer's initials only (the user, 2026-12-03). `text.he` is what the guest
+ * wrote (every one so far in Hebrew); `text.en` is our translation of it, marked as one on the English page (H2). There are
+ * no stars and no average: the site claims no rating. `featured` puts it in the row of the home page (three at most).
+ */
+const reviews = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/reviews' }),
+  schema: z.strictObject({
+    /** The writer's initials, as shown: no name (the user, 2026-12-03). The English page writes them in Latin letters (it holds no Hebrew letter). */
+    initials: z.strictObject({ he: z.string().min(1).max(12), en: z.string().min(1).max(12) }),
+    order: z.number().int(),
+    featured: z.literal(true).optional(),
+    text,
+  }),
+});
+
+export const collections = { cabins, legal, pages, reviews };
