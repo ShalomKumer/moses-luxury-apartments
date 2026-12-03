@@ -12,6 +12,8 @@ export const he = {
     tagline: 'דירות יוקרה בלב העיר העתיקה צפת',
     description: 'דירת מוזס: דירות יוקרה בלב העיר העתיקה צפת. תמונות ופרטים, והזמנה ישירה בוואטסאפ או במייל.',
     logoAlt: 'דירת מוזס, Moses Luxury Apartments',
+    /** The small line at the top of the bar, centred (the user, 2026-12-03). */
+    blessing: 'בס"ד',
   },
   common: {
     skipToMain: 'דילוג לתוכן הראשי',

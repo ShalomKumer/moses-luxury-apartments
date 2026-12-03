@@ -16,6 +16,7 @@ export const en: Messages = {
     description:
       "Moses Luxury Apartments: luxury apartments in the heart of Safed's Old City. Photos and details, and direct booking by WhatsApp or email.",
     logoAlt: 'Moses Luxury Apartments',
+    blessing: 'BS"D',
   },
   common: {
     skipToMain: 'Skip to the main content',
