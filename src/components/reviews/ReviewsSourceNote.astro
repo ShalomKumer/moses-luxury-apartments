@@ -1,0 +1,55 @@
+---
+/**
+ * The note at the foot of /reviews (the user, 2026-12-04): where the guests' words come from, and a plain link to the business's
+ * Google profile. Nothing of Google's is loaded (L7): it is only a link, shown once the address is in `SITE.googleReviewsUrl`.
+ */
+import { SITE } from '@config/site';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+---
+
+<div class="review-source">
+  <p class="review-source__note">{t.reviews.source.note}</p>
+  {SITE.googleReviewsUrl && (
+    <p class="review-source__link">
+      <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer">
+        {t.reviews.source.link}
+        <span class="visually-hidden"> {t.contact.newTabHint}</span>
+      </a>
+    </p>
+  )}
+</div>
+
+<style>
+  .review-source {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-start: var(--space-8);
+    padding: var(--space-6) var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .review-source p {
+    margin: 0;
+  }
+
+  .review-source__link {
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .review-source__link a {
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

@@ -28,7 +28,7 @@ export const he = {
     about: 'אודות',
     safed: 'קצת על צפת',
     management: 'ניהול נכסים',
-    reviews: 'המלצות',
+    reviews: 'לקוחות כתבו עלינו',
     contact: 'יצירת קשר',
     menu: 'תפריט',
     close: 'סגירה',
@@ -119,12 +119,17 @@ export const he = {
   reviews: {
     heading: 'מה אומרים האורחים',
     all: 'לכל ההמלצות',
-    /** The heading of /reviews (the user, 2026-12-03); the menu's link stays "המלצות". The description is only the page's meta text. */
+    /** The heading of /reviews (the user, 2026-12-03); the menu's link says "לקוחות כתבו עלינו" (the user, 2026-12-04). The description is only the page's meta text. */
     pageTitle: 'לקוחות כתבו עלינו',
     pageDescription: 'מה כתבו אורחים שהתארחו בדירות מוזס בצפת.',
     /** The note under a translated review; the Hebrew page never shows it, the guests wrote in Hebrew. */
     translated: 'תורגם מעברית',
     list: 'המלצות אורחים',
+    /** The note at the foot of /reviews (the user, 2026-12-04): where the words come from, and a link to the business's Google profile. */
+    source: {
+      note: 'ביקורות מ-Google, נכון לדצמבר 2026. הציטוטים מילה במילה, והכותבים מסומנים בראשי תיבות בלבד.',
+      link: 'לכל הביקורות בפרופיל שלנו ב-Google',
+    },
   },
   /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
   carousel: {
