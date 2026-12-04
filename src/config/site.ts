@@ -24,6 +24,16 @@ export const SITE = {
    */
   phones: [{ display: '053-436-9490', international: '+972 53-436-9490', whatsapp: true }],
   /**
+   * The business's street address, given by the user on 2026-12-04. No page shows it: it goes only into the home page's structured
+   * data (E5). The English street is the same words in English.
+   */
+  address: {
+    he: { street: 'ירושלים 36', locality: 'צפת' },
+    en: { street: '36 Jerusalem St', locality: 'Safed' },
+    postalCode: '1320625',
+    country: 'IL',
+  },
+  /**
    * The address of the business's Google profile, where all its reviews are (the link under the reviews page's source note), given
    * by the user on 2026-12-04. A null shows the note without the link.
    */

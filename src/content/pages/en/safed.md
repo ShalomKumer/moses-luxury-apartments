@@ -124,6 +124,14 @@ The Sea of Galilee, Mount Meron, and numerous beautiful nature reserves are all 
 
 This combination of cultural discovery, natural beauty, and comfortable accommodations makes Safed an ideal destination for both short getaways and longer vacations.
 
+## Holiday Apartments in the Old City of Safed
+
+If you are looking for a place to stay in Safed, we offer holiday apartments, romantic suites and villas for families and groups of every size, many of them in the heart of the Old City.
+
+An old stone house, a private courtyard, often a jacuzzi, and a view of the Galilee mountains – with the lanes of the Old City, the Artists' Quarter and the synagogues close by.
+
+[All our apartments](/en/#all-cabins)
+
 ## Experience the Magic of Safed – Feel at Home with Moses Luxury Apartments
 
 To truly appreciate Safed, it is worth experiencing more than just a day trip.

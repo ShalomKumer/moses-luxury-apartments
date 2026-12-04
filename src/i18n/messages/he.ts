@@ -10,7 +10,10 @@ export const he = {
     name: 'דירת מוזס',
     /** The logo's own line (the owner's words). */
     tagline: 'דירות יוקרה בלב העיר העתיקה צפת',
-    description: 'דירת מוזס: דירות יוקרה בלב העיר העתיקה צפת. תמונות ופרטים, והזמנה ישירה בוואטסאפ או במייל.',
+    /** The home page's tab and search title (the user, 2026-12-04): invisible on the page, it carries the words people search for. */
+    homeTitle: 'צימרים בצפת | דירת מוזס – דירות יוקרה בעיר העתיקה',
+    description:
+      'דירת מוזס: צימרים ודירות נופש יוקרתיות בלב העיר העתיקה בצפת. תמונות ופרטים, והזמנה ישירה בוואטסאפ או במייל.',
     logoAlt: 'דירת מוזס, Moses Luxury Apartments',
     /** The small line at the top of the bar, centred (the user, 2026-12-03). */
     blessing: 'בס"ד',
@@ -108,7 +111,7 @@ export const he = {
       },
       third: {
         title: 'צפת, רוח, אוויר, אווירה, נוף.',
-        text: 'אוויר הרים צלול, ונוף פתוח אל הגליל והכנרת.',
+        text: 'צימרים ודירות נופש בלב העיר העתיקה בצפת, עם אוויר הרים צלול ונוף פתוח אל הגליל והכנרת.',
       },
     },
   },
@@ -147,6 +150,9 @@ export const he = {
     termsAnchor: 'מחירים',
   },
   cabin: {
+    /** The tab and search title of an apartment page, and the line added to its description (the user, 2026-12-04). */
+    metaTitle: '{name} – צימר בצפת',
+    metaTail: 'צימר בצפת, הזמנה ישירה.',
     details: 'לפרטים והזמנה',
     about: 'על הדירה',
     more: 'דירות נוספות',
@@ -260,6 +266,7 @@ export const he = {
     pagesHeading: 'באתר',
     navLabel: 'קישורי האתר',
     legalHeading: 'מידע ומדיניות',
+    line: 'דירת מוזס – צימרים ודירות נופש בלב העיר העתיקה בצפת.',
   },
   legal: {
     draft: 'טיוטה.',

@@ -16,7 +16,7 @@ const PAGES = [
     title: 'קצת על צפת',
     lead: 'צפת – עיר של קסם, היסטוריה ונשמה',
     owners: false,
-    sections: 7,
+    sections: 8,
   },
   {
     path: '/property-management/',
@@ -37,7 +37,7 @@ const PAGES = [
     title: 'Discover Safed – A City of Art, History, Beauty & Soul',
     lead: 'A Journey Through Ancient Stone Streets, Breathtaking Views, Timeless Traditions, and the Magic of the Galilee',
     owners: false,
-    sections: 9,
+    sections: 10,
   },
   {
     path: '/en/property-management/',

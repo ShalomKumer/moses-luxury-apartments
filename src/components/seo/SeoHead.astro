@@ -5,12 +5,14 @@
  * says `noindex` and writes none of them. Everything is written at build time; nothing is loaded from another host.
  */
 import { absoluteUrl } from '@domain/seo/absolute-url';
+import { buildLodgingJsonLd } from '@domain/seo/lodging-json-ld';
 import { buildShareTags } from '@domain/seo/share-meta';
 import { SITE } from '@config/site';
 import { SITE_URL } from '@config/site-url';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 import { localizedPath } from '@i18n/paths';
+import JsonLd from './JsonLd.astro';
 import { languageLinks } from './language-links';
 
 interface Props {
@@ -42,8 +44,22 @@ const share = noindex
         alt: t.brand.logoAlt,
       },
     });
+// the business's structured data stands on the home page only (E5)
+const { street, locality } = SITE.address[locale];
+const lodging =
+  !noindex && path === '/'
+    ? buildLodgingJsonLd({
+        name: t.brand.name,
+        description,
+        url: canonical,
+        image: absoluteUrl(SITE_URL, SITE.shareImage.src),
+        telephone: SITE.phones[0].international,
+        address: { street, locality, postalCode: SITE.address.postalCode, country: SITE.address.country },
+      })
+    : null;
 ---
 
+{lodging && <JsonLd data={lodging} />}
 {noindex && <meta name="robots" content="noindex" />}
 {!noindex && <link rel="canonical" href={canonical} />}
 {!noindex && languageLinks(path).map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.url} />)}

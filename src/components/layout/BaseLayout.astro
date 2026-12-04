@@ -17,14 +17,17 @@ interface Props {
   /** The page's own address without a language ("/", "/cabins/tarpat-18", "/privacy"); the alternates are built from it. */
   path: string;
   title: string;
+  /** The whole <title>, for a page whose title is not "<title> | <site>" (the home page). */
+  documentTitle?: string;
   description?: string;
   /** True for a page that is not to be found by a search engine (the 404 page); it then has no canonical or sharing tags. */
   noindex?: boolean;
 }
 
-const { locale, path, title, description, noindex = false } = Astro.props;
+const { locale, path, title, documentTitle, description, noindex = false } = Astro.props;
 const t = getMessages(locale);
-const fullTitle = title === t.brand.name ? title : fillTemplate(t.common.pageTitle, { title, site: t.brand.name });
+const fullTitle =
+  documentTitle ?? (title === t.brand.name ? title : fillTemplate(t.common.pageTitle, { title, site: t.brand.name }));
 const pageDescription = description ?? t.brand.description;
 ---
 
