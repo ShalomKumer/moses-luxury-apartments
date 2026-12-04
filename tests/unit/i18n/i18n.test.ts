@@ -78,8 +78,11 @@ describe('messages', () => {
     for (const path of keysOf(he).filter((p) => !p.startsWith('language.code'))) {
       const text = textAt(he, path);
       if (/^(brand\.logoAlt|common\.pageTitle|language\.)/.test(path)) continue;
-      // "Gmail" is a product's name, written in Latin letters in every language; any other English word still fails
-      const withoutNames = text.replace(/\{\w+\}/g, '').replaceAll('Gmail', '');
+      // "Gmail" and "Google" are products' names, written in Latin letters in every language; any other English word still fails
+      const withoutNames = text
+        .replace(/\{\w+\}/g, '')
+        .replaceAll('Gmail', '')
+        .replaceAll('Google', '');
       expect(/[A-Za-z]{4,}/.test(withoutNames), `he ${path} holds English words`).toBe(false);
     }
   });

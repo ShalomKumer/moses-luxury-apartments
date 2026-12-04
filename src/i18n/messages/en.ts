@@ -128,6 +128,10 @@ export const en: Messages = {
     /** The note under a translated review; the Hebrew page never shows it, the guests wrote in Hebrew. */
     translated: 'Translated from Hebrew',
     list: 'Guest reviews',
+    source: {
+      note: 'Reviews from Google, as of December 2026. The quotes are our translation of the Hebrew, and the writers are shown by their initials only.',
+      link: 'All the reviews on our Google profile',
+    },
   },
   /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
   carousel: {

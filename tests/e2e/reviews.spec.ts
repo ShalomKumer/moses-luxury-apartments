@@ -12,6 +12,7 @@ const PAGES = [
     pageTitle: 'לקוחות כתבו עלינו',
     all: 'לכל ההמלצות',
     translated: null,
+    sourceNote: 'ביקורות מ-Google, נכון לדצמבר 2026',
   },
   {
     label: 'English',
@@ -22,10 +23,11 @@ const PAGES = [
     pageTitle: 'Reviews',
     all: 'All reviews',
     translated: 'Translated from Hebrew',
+    sourceNote: 'Reviews from Google, as of December 2026',
   },
 ];
 
-for (const { label, home, page: reviewsPage, href, heading, pageTitle, all, translated } of PAGES) {
+for (const { label, home, page: reviewsPage, href, heading, pageTitle, all, translated, sourceNote } of PAGES) {
   test.describe(`reviews, ${label}`, () => {
     test('a block taller than the window still rises: a short window, as when zoomed to 400%', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -62,19 +64,25 @@ for (const { label, home, page: reviewsPage, href, heading, pageTitle, all, tran
       await expect(page.locator('.home-reviews')).not.toContainText(/★|⭐|[0-9](\.[0-9])?\s*\/\s*5/);
     });
 
-    test('no page has a source line or a link to Google (the user, 2026-12-03), and nothing is loaded from Google', async ({
+    test('only the reviews page has the source note (the user, 2026-12-04), and nothing is loaded from Google', async ({
       page,
     }) => {
-      // on the home page the apartment rows hold Google Maps links of their own: only the reviews' section is looked at
-      for (const [path, scope] of [
-        [home, '.home-reviews'],
-        [reviewsPage, 'main'],
-      ]) {
-        await page.goto(path);
-        await expect(page.locator('.review-source')).toHaveCount(0);
-        await expect(page.locator(`${scope} a[href*="google"]`)).toHaveCount(0);
-        await expect(page.locator('iframe, script[src*="google"]')).toHaveCount(0);
+      // the home page's reviews have no source line and no link to Google (the user, 2026-12-03); its apartment rows hold Google Maps links of their own
+      await page.goto(home);
+      await expect(page.locator('.review-source')).toHaveCount(0);
+      await expect(page.locator('.home-reviews a[href*="google"]')).toHaveCount(0);
+      await expect(page.locator('iframe, script[src*="google"]')).toHaveCount(0);
+
+      // the reviews page ends with the note; the link to the business's Google profile is a plain link that opens a new tab
+      await page.goto(reviewsPage);
+      await expect(page.locator('.review-source')).toHaveCount(1);
+      await expect(page.locator('.review-source__note')).toContainText(sourceNote);
+      await expect(page.locator('.review-source a')).toHaveCount(1);
+      for (const link of await page.locator('.review-source a').all()) {
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', /noopener/);
       }
+      await expect(page.locator('iframe, script[src*="google"]')).toHaveCount(0);
     });
 
     test('the page has its own heading, no sentence under it, and the contour lines in four corners', async ({

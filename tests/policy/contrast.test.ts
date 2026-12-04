@@ -47,6 +47,8 @@ const TEXT_PAIRS: [string, string][] = [
   ['link', 'band'],
   // the header's contact button: white words on the blue of Safed (the user, 2026-12-03)
   ['on-blue', 'blue'],
+  // the reviews page's source note: the Google link in the blue of Safed on a card (the user, 2026-12-04)
+  ['blue', 'surface'],
 ];
 
 /** Edges of controls and the focus ring: 3:1. */
