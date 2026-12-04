@@ -32,6 +32,7 @@ export const he = {
     safed: 'קצת על צפת',
     management: 'ניהול נכסים',
     reviews: 'לקוחות כתבו עלינו',
+    zimmerim: 'צימרים בצפת',
     contact: 'יצירת קשר',
     menu: 'תפריט',
     close: 'סגירה',

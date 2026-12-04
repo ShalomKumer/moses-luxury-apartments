@@ -130,7 +130,7 @@ If you are looking for a place to stay in Safed, we offer holiday apartments, ro
 
 An old stone house, a private courtyard, often a jacuzzi, and a view of the Galilee mountains – with the lanes of the Old City, the Artists' Quarter and the synagogues close by.
 
-[All our apartments](/en/#all-cabins)
+[All our apartments](/en/zimmerim-safed)
 
 ## Experience the Magic of Safed – Feel at Home with Moses Luxury Apartments
 

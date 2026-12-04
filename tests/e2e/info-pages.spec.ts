@@ -40,6 +40,20 @@ const PAGES = [
     sections: 10,
   },
   {
+    path: '/zimmerim-safed/',
+    title: 'צימרים בצפת',
+    lead: 'צימרים, סוויטות ווילות נופש בצפת, רבות מהן בלב העיר העתיקה. הזמנה ישירה בוואטסאפ או במייל.',
+    owners: false,
+    sections: 3,
+  },
+  {
+    path: '/en/zimmerim-safed/',
+    title: 'Holiday Apartments in Safed',
+    lead: 'Holiday apartments, romantic suites and villas in Safed (Tzfat), many of them in the heart of the Old City. Direct booking by WhatsApp or email.',
+    owners: false,
+    sections: 3,
+  },
+  {
     path: '/en/property-management/',
     title: 'Vacation Rental Management in Safed, to a Different Standard',
     lead: 'Do you have an apartment, a suite or a villa in Safed (Tzfat)? Let us manage it, and enjoy the income without the headache.',
