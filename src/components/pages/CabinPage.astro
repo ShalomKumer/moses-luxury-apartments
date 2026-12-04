@@ -17,6 +17,7 @@ import BaseLayout from '@components/layout/BaseLayout.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
 import Prose from '@components/ui/Prose.astro';
 import { nextApartments } from '@domain/apartments/next-apartments';
+import { fillTemplate } from '@domain/text/fill-template';
 import { splitParagraphs } from '@domain/text/paragraphs';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
@@ -36,6 +37,8 @@ const t = getMessages(locale);
 const { maxGuests, bedrooms, bathrooms, highlights } = cabin.data;
 const name = pick(cabin.data.name, locale);
 const summary = pick(cabin.data.summary, locale);
+const metaTitle = fillTemplate(t.cabin.metaTitle, { name });
+const metaDescription = `${summary} ${t.cabin.metaTail}`;
 const paragraphs = splitParagraphs(pick(cabin.data.description, locale));
 const features = cabin.data.features.map((feature) => pick(feature, locale));
 const photos = cabin.data.photos.map((photo) => toPagePhoto(photo, locale));
@@ -45,7 +48,7 @@ const others = ordered.slice(0, OTHERS_SHOWN);
 const folded = ordered.slice(OTHERS_SHOWN);
 ---
 
-<BaseLayout locale={locale} path={`/cabins/${cabin.id}`} title={name} description={summary}>
+<BaseLayout locale={locale} path={`/cabins/${cabin.id}`} title={metaTitle} description={metaDescription}>
   <div class="container section cabin">
     <nav aria-label={t.nav.breadcrumb} class="cabin__back">
       <a href={`${localizedPath('/', locale)}#all-cabins`}>{t.nav.allCabins}</a>

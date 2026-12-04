@@ -5,6 +5,7 @@
  * "contact" in the menu leads. The logo in it was removed by the user.
  */
 import LeadForm from '@components/contact/LeadForm.astro';
+import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 import FooterLinks from './FooterLinks.astro';
 import FooterWays from './FooterWays.astro';
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const { locale, path } = Astro.props;
+const t = getMessages(locale);
 ---
 
 <footer class="site-footer" id="contact">
@@ -25,6 +27,7 @@ const { locale, path } = Astro.props;
     <FooterLinks locale={locale} path={path} />
     <LeadForm locale={locale} variant="footer" />
   </div>
+  <p class="container site-footer__line">{t.footer.line}</p>
   <SiteCredit locale={locale} />
 </footer>
 
@@ -58,6 +61,13 @@ const { locale, path } = Astro.props;
     display: grid;
     gap: var(--space-8);
     padding-block: var(--space-8);
+  }
+
+  /* one quiet line of words under the columns (the user, 2026-12-04): what the business is, in the words people search for */
+  .site-footer__line {
+    margin: 0;
+    padding-block: 0 var(--space-6);
+    text-align: center;
   }
 
   @media (min-width: 64rem) {

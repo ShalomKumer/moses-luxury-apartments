@@ -1,0 +1,17 @@
+---
+/**
+ * One block of structured data (JSON-LD) in a page's head. It is the only file of the site allowed to use `set:html`, because a
+ * `<script type="application/ld+json">` has no other way in Astro (the user approved this narrow exception, 2026-12-04): the data
+ * comes from our own build-time constants and passes through `serializeJsonLd`, which cannot let a value close the script (S1).
+ * The CSP does not block it: a data block is not run.
+ */
+import { serializeJsonLd } from '@domain/seo/lodging-json-ld';
+
+interface Props {
+  data: Record<string, unknown>;
+}
+
+const { data } = Astro.props;
+---
+
+<script type="application/ld+json" set:html={serializeJsonLd(data)} />
