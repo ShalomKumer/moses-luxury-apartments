@@ -106,6 +106,8 @@ const pages = defineCollection({
     ownersForm: z.boolean().optional(),
     /** The page's closing line, written after everything else on it (after the owners' block). */
     closing: z.string().min(1).optional(),
+    /** True on a landing page: the list of the apartments follows its text (the "zimmerim" page, the user, 2026-12-04). */
+    apartments: z.boolean().optional(),
   }),
 });
 

@@ -4,7 +4,7 @@
  * current one.
  */
 import { getCollection } from 'astro:content';
-import { NAV_ITEMS } from '@config/nav';
+import { FOOTER_ONLY_ITEMS, NAV_ITEMS } from '@config/nav';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 import { localizedPath } from '@i18n/paths';
@@ -17,8 +17,8 @@ interface Props {
 
 const { locale, path } = Astro.props;
 const t = getMessages(locale);
-// the menu's own links in its order (the contact button leads to this footer and is not among them)
-const sitePages = NAV_ITEMS.map((item) => ({
+// the menu's own links in its order (the contact button leads to this footer and is not among them), then the footer-only pages
+const sitePages = [...NAV_ITEMS, ...FOOTER_ONLY_ITEMS].map((item) => ({
   path: item.path as string,
   title: t.nav[item.key],
 }));

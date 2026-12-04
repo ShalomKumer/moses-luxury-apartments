@@ -6,7 +6,7 @@ import { SITE, WHATSAPP_PHONE } from '@config/site';
 import { toInternationalDigits } from '@domain/booking/phone-number';
 import { listFiles, projectPath, readText } from './helpers/source-files';
 
-const SLUGS = ['about', 'property-management', 'safed'];
+const SLUGS = ['about', 'property-management', 'safed', 'zimmerim-safed'];
 
 /** The page files of one language, as their slugs. */
 function slugsOf(language: 'he' | 'en'): string[] {

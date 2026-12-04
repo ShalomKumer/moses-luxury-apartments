@@ -33,6 +33,7 @@ export const en: Messages = {
     safed: 'About Safed',
     management: 'Property Management',
     reviews: 'Reviews',
+    zimmerim: 'Holiday apartments in Safed',
     contact: 'Contact',
     menu: 'Menu',
     close: 'Close',
