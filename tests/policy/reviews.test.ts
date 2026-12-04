@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { FEATURED_COUNT } from '@domain/reviews/featured-reviews';
 import { listFiles, projectPath, readText } from './helpers/source-files';
 
-/** The review files, each with its text. */
+/** The review files, each with its text (a Windows checkout writes CRLF line ends: they are read as plain newlines). */
 const reviewFiles = () =>
-  listFiles('src/content/reviews', ['.md']).map((file) => ({ file: projectPath(file), text: readText(file) }));
+  listFiles('src/content/reviews', ['.md']).map((file) => ({
+    file: projectPath(file),
+    text: readText(file).split(String.fromCharCode(13)).join(''),
+  }));
 
 /** Reads one top-level frontmatter value of a review file. */
 const field = (text: string, key: string) => new RegExp(`^${key}:\\s*(.+)$`, 'm').exec(text)?.[1]?.trim();
