@@ -33,6 +33,11 @@ export const SITE = {
     postalCode: '1320625',
     country: 'IL',
   },
+  /**
+   * The address of the business's Google profile, where all its reviews are (the link under the reviews page's source note), given
+   * by the user on 2026-12-04. A null shows the note without the link.
+   */
+  googleReviewsUrl: 'https://share.google/qQWg8BF6ltrTHPUX7' as string | null,
   /** The booking email (given by the user, 2026-10-31). */
   email: 'Mnm783@gmail.com',
   /** Who designed and built the site, named under the footer with a link to their WhatsApp (their request, 2026-12-01). */

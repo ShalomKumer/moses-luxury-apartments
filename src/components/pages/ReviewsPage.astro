@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@components/layout/BaseLayout.astro';
 import LegalHead from '@components/legal/LegalHead.astro';
 import ReviewGrid from '@components/reviews/ReviewGrid.astro';
+import ReviewsSourceNote from '@components/reviews/ReviewsSourceNote.astro';
 import ContourArt from '@components/ui/ContourArt.astro';
 import { sortReviews } from '@domain/reviews/featured-reviews';
 import { getMessages } from '@i18n/get-messages';
@@ -29,6 +30,7 @@ const reviews = sortReviews((await getCollection('reviews')).map((entry) => ({ e
     <ContourArt corners="four" />
     <div class="container reviews-page__inner">
       <ReviewGrid locale={locale} reviews={reviews} />
+      <ReviewsSourceNote locale={locale} />
     </div>
   </section>
 </BaseLayout>
