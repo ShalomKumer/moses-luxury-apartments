@@ -233,3 +233,7 @@ This replaces the framed window above: the viewer has no white frame and no dark
 ## The phone's jump button is removed (the user, 2026-12-02)
 
 The gold "to the booking request" button stuck to the bottom of an apartment page on a phone is gone: it stopped right above the request card at the end of the details, where it was unclear. On a phone the request card follows the details directly. `--bottom-bar`, which lifted the other floating parts above it, is gone with it.
+
+## "Send this apartment on WhatsApp" (the user, 2026-12-05)
+
+A plain link with the WhatsApp mark under the apartment's summary, above the gallery: it opens WhatsApp with the apartment's name and the page's address typed and no recipient, so the visitor chooses who gets it. It opens in a new tab, runs no script and stores nothing (`ShareApartment.astro`, `src/domain/share/share-link.ts`).

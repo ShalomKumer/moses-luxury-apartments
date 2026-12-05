@@ -1,0 +1,51 @@
+---
+/**
+ * "Send this apartment on WhatsApp" (the user, 2026-12-05): a plain link under an apartment's summary that opens WhatsApp with the
+ * apartment's name and the page's address typed, for the visitor to send to a partner or a friend. No script, nothing stored and
+ * nothing of WhatsApp's loaded (L7): a link, opened in a new tab.
+ */
+import Icon from '@components/ui/Icon.astro';
+import { shareLink, shareMessage } from '@domain/share/share-link';
+import { absoluteUrl } from '@domain/seo/absolute-url';
+import { SITE_URL } from '@config/site-url';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+import { localizedPath } from '@i18n/paths';
+
+interface Props {
+  locale: Locale;
+  /** The apartment's name in the page's language. */
+  name: string;
+  /** The page's own address without a language ("/cabins/tarpat-18"). */
+  path: string;
+}
+
+const { locale, name, path } = Astro.props;
+const t = getMessages(locale);
+const href = shareLink(shareMessage(t.cabin.share.message, name, absoluteUrl(SITE_URL, localizedPath(path, locale))));
+---
+
+<p class="share">
+  <a href={href} target="_blank" rel="noopener noreferrer">
+    <Icon name="whatsapp" />
+    {t.cabin.share.label}
+    <span class="visually-hidden"> {t.contact.newTabHint}</span>
+  </a>
+</p>
+
+<style>
+  .share {
+    margin-block: 0 var(--space-6);
+  }
+
+  .share a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: var(--color-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

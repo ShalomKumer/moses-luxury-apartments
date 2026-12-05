@@ -205,3 +205,9 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 - **Screen readers** hear the apartment's name and the details button, as before: the photo link is hidden from them and out of the tab order; the small photos have no text of their own; the arrows and the pause button are real buttons with names.
 - **Budget:** the home page's code ceiling is 150 KB (the user approved it on 2026-12-02; the others stay 140 KB, the apartment pages 170 KB). The Hebrew home page measures 147.5 KB, the English one 144.0 KB; the total weight is about 560 KB of 1,000 KB.
 - **Photo pipeline:** `npm run photos:add` now also writes `name-320.webp`; `npm run photos:thumbs` filled the gap for the existing 281 photos.
+
+## The about block, the opening photo and the rows (the user, 2026-12-05)
+
+- **"About us" is a quarter taller** than before (measured: at 1280 px the Hebrew block went from 468 to 588 px; at 375 px from 449 to 564 px), by its padding only; the text and the order are as they were.
+- **The opening photo drifts closer**, slowly and once: 6% over 24 seconds, on a computer only (a phone's photo is a block above the text and a zoom would spill over it). With less motion asked for, it does not move.
+- **The first five apartment rows rise into place** when scrolled to, like "about us" (`data-reveal`); the folded rows open as before. With less motion asked for, the rows are drawn at once.
