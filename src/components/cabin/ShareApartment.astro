@@ -1,6 +1,6 @@
 ---
 /**
- * "Send this apartment on WhatsApp" (the user, 2026-12-05): a plain link under an apartment's summary that opens WhatsApp with the
+ * "Send this apartment on WhatsApp" (the user, 2026-12-05): a plain link under the booking card that opens WhatsApp with the
  * apartment's name and the page's address typed, for the visitor to send to a partner or a friend. No script, nothing stored and
  * nothing of WhatsApp's loaded (L7): a link, opened in a new tab.
  */
@@ -34,8 +34,10 @@ const href = shareLink(shareMessage(t.cabin.share.message, name, absoluteUrl(SIT
 </p>
 
 <style>
+  /* under the booking card (the user, 2026-12-05), centred below it */
   .share {
-    margin-block: 0 var(--space-6);
+    margin-block: var(--space-4) 0;
+    text-align: center;
   }
 
   .share a {

@@ -21,6 +21,11 @@ for (const { label, base, share, start } of LANGUAGES) {
       const link = page.locator('main .share a');
       await expect(link, id).toHaveCount(1);
       await expect(link, id).toContainText(share);
+      // under the booking card, in its column (the user, 2026-12-05)
+      await expect(page.locator('.cabin__aside .share a'), id).toHaveCount(1);
+      const card = (await page.locator('.cabin__aside [data-request-bar]').first().boundingBox())!;
+      const linkBox = (await link.boundingBox())!;
+      expect(linkBox.y, id).toBeGreaterThanOrEqual(card.y + card.height - 1);
       await expect(link, id).toHaveAttribute('target', '_blank');
       await expect(link, id).toHaveAttribute('rel', /noopener/);
       const href = (await link.getAttribute('href'))!;
