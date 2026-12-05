@@ -29,8 +29,6 @@ const labels = getMessages(locale).carousel;
   data-carousel-base={carousel ? '/carousel/' : undefined}
   data-previous={carousel ? labels.previous : undefined}
   data-next={carousel ? labels.next : undefined}
-  data-pause={carousel ? labels.pause : undefined}
-  data-play={carousel ? labels.play : undefined}
 >
   {cabins.map((cabin, index) => (
     <li data-reveal={reveal ? '' : undefined}>

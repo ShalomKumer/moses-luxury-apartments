@@ -139,8 +139,6 @@ export const he = {
   carousel: {
     previous: 'התמונות הקודמות',
     next: 'התמונות הבאות',
-    pause: 'עצירת החלפת התמונות',
-    play: 'המשך החלפת התמונות',
   },
   price: {
     label: 'מחיר',

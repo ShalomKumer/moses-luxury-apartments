@@ -1,10 +1,10 @@
 /**
  * The carousel of an apartment's row on the home page (the user, 2026-12-02): under the main photo, which never changes, three
  * small photos that move along by one place every two seconds while the row is on screen, going round through the
- * apartment's other photos. The visitor can also use the arrows or swipe; it stops while the pointer or the keyboard is on it
- * and has a pause button (2.2.2). The page holds only the main photo: the small ones are fetched as one small file when the
- * row first comes into view and drawn then, so the page keeps its weight. Without this script, or when the file cannot be
- * had, the row is just its main photo.
+ * apartment's other photos. The visitor can also use the arrows or swipe; it stops while the pointer or the keyboard is on it.
+ * There is no pause button (the user, 2026-12-05; the gap against 2.2.2 is in docs/compliance.md). The page holds only the main
+ * photo: the small ones are fetched as one small file when the row first comes into view and drawn then, so the page keeps its
+ * weight. Without this script, or when the file cannot be had, the row is just its main photo.
  */
 import { fetchCarouselPhotos } from '@api-client/carousel-photos';
 import type { CarouselPhoto } from '@domain/photos/carousel-photo';
@@ -21,8 +21,6 @@ import {
 interface Labels {
   previous: string;
   next: string;
-  pause: string;
-  play: string;
 }
 
 /** How long one slide lasts. */
@@ -31,8 +29,6 @@ const MOVE_MS = 450;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ICONS = {
   chevron: 'M9 5l7 7-7 7',
-  pause: 'M8 5v14M16 5v14',
-  play: 'M7 5l12 7-12 7z',
 } as const;
 
 /** Draws one of the icons as an SVG, hidden from a screen reader (the button has its own name). */
@@ -77,14 +73,12 @@ class RowCarousel {
   private start = 0;
   private busy = false;
   private timer: number | undefined;
-  private paused = false;
   private pointerOn = false;
   private focusOn = false;
   private inView = false;
   private readonly rtl: boolean;
   private readonly strip: HTMLElement;
   private readonly link: HTMLElement;
-  private readonly pauseButton: HTMLButtonElement | null;
   private readonly auto: boolean;
 
   constructor(
@@ -107,12 +101,6 @@ class RowCarousel {
     previous.addEventListener('click', () => void this.go(-1));
     next.addEventListener('click', () => void this.go(1));
 
-    // the pause button (2.2.2) stands over the small photos, which are what moves, and not on the main one
-    this.pauseButton = this.auto ? makeButton('row__pause', labels.pause, 'pause') : null;
-    if (this.pauseButton) {
-      controls.append(this.pauseButton);
-      this.pauseButton.addEventListener('click', () => this.togglePause());
-    }
     media.append(controls);
 
     media.addEventListener('pointerenter', () => this.hold('pointerOn', true));
@@ -148,23 +136,9 @@ class RowCarousel {
     this.refresh();
   }
 
-  /** The pause button: stops the moving until it is pressed again. */
-  private togglePause(): void {
-    this.paused = !this.paused;
-    this.pauseButton?.setAttribute('aria-label', this.paused ? this.labels.play : this.labels.pause);
-    this.pauseButton?.replaceChildren(makeIcon(this.paused ? 'play' : 'pause'));
-    this.refresh();
-  }
-
   /** Runs the clock when the row may move by itself, and stops it otherwise. */
   private refresh(): void {
-    const run =
-      this.auto &&
-      this.inView &&
-      !this.paused &&
-      !this.pointerOn &&
-      !this.focusOn &&
-      document.visibilityState === 'visible';
+    const run = this.auto && this.inView && !this.pointerOn && !this.focusOn && document.visibilityState === 'visible';
     if (run && this.timer === undefined) this.timer = window.setTimeout(() => void this.tick(), STEP_MS);
     if (!run && this.timer !== undefined) {
       window.clearTimeout(this.timer);
@@ -276,8 +250,8 @@ export function initRowCarousels(root: Document = document): void {
       media.dataset.ready = '';
       return;
     }
-    const { previous = '', next = '', pause = '', play = '' } = list.dataset;
-    const carousel = new RowCarousel(media, photos, { previous, next, pause, play }, calm, saveData);
+    const { previous = '', next = '' } = list.dataset;
+    const carousel = new RowCarousel(media, photos, { previous, next }, calm, saveData);
     started.set(row, carousel);
     const box = row.getBoundingClientRect();
     carousel.setInView(box.top < window.innerHeight && box.bottom > 0);

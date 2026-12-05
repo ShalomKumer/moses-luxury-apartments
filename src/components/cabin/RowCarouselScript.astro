@@ -112,8 +112,8 @@
   }
 
   /* The arrows are the two edges of the strip of small photos, each with a light chevron on it (the user, 2026-12-02: no dark
-     circle behind them; a background a little lighter than black, along the whole edge, only while the mouse is over it). The
-     pause button has no mark at all for a mouse or a finger; a person using the keyboard sees it when they reach it. */
+     circle behind them; a background a little lighter than black, along the whole edge, only while the mouse is over it). There
+     is no pause button (the user, 2026-12-05). */
   .row__controls {
     position: absolute;
     inset-inline: 0;
@@ -124,8 +124,7 @@
     pointer-events: none;
   }
 
-  .row__arrow,
-  .row__pause {
+  .row__arrow {
     padding: 0;
     color: var(--color-on-scrim);
     background: transparent;
@@ -141,8 +140,7 @@
     pointer-events: auto;
   }
 
-  .row__arrow svg,
-  .row__pause svg {
+  .row__arrow svg {
     inline-size: 1.5rem;
     block-size: 1.5rem;
     fill: none;
@@ -154,52 +152,17 @@
     filter: drop-shadow(0 0 2px var(--color-scrim));
   }
 
-  .row__pause svg {
-    display: none;
-  }
-
-  .row__pause svg path[d^='M7'] {
-    fill: currentColor;
-  }
-
   /* only while a mouse or a pen is over it (see the main photo's rule above) */
   .row__arrow[data-mouse-hover] {
     background: color-mix(in srgb, var(--color-scrim) 45%, transparent);
   }
 
-  /* the pause button is out of sight and out of the way until the keyboard reaches it; the moving also stops while the pointer or the keyboard is on the row */
-  .row__pause:not(:focus-visible) {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .row__pause:focus-visible {
-    position: absolute;
-    inset-block-end: var(--space-1);
-    inset-inline: 0;
-    margin-inline: auto;
-    display: grid;
-    place-items: center;
-    inline-size: var(--target-size);
-    block-size: var(--target-size);
-    border-radius: 50%;
-    pointer-events: auto;
-  }
-
-  .row__arrow:focus-visible,
-  .row__pause:focus-visible {
+  .row__arrow:focus-visible {
     color: var(--color-text);
     background: var(--color-surface);
   }
 
-  .row__arrow:focus-visible svg,
-  .row__pause:focus-visible svg {
+  .row__arrow:focus-visible svg {
     display: block;
     filter: none;
   }
