@@ -237,6 +237,14 @@ the bare domain answers 301 to `www` and keeps the path and the query string (`/
 - `npm run launch:live`: all 13 checks passed. By `curl`: `/reviews/` and `/en/reviews/` answer 200 with their titles, the home page holds the contact button and the reviews section, and the sitemap lists the reviews page.
 - No dashboard setting changed. **Not done:** a walk through the live site in a browser, a real phone, the screen-reader pass, and the lawyer's answer on quoting Google reviews by initials without a source line or the writers' consent (H2 in `docs/compliance.md`).
 
+**2026-12-05, the eleventh release** (release PR #91, `dev` into `main`, a merge commit; `main` at `70374b1`; it carries PR #88, #89 and #90):
+
+- What changed for the visitor: the menu's link to the reviews says "לקוחות כתבו עלינו", and the reviews page ends with a source note and a link to the business's Google profile (#88); "צימרים" in the home page's and the apartment pages' titles and descriptions, the home page's third point, a section of the Safed page and a line under the footer, and a `LodgingBusiness` JSON-LD block on the home page with the business address (#89); the landing page "צימרים בצפת" at `/zimmerim-safed` and `/en/zimmerim-safed`, linked from the footer and the Safed page (#90).
+- Checks: `/code-review` and `/security-review` on each branch (no blocking finding). `npm run verify` on `main`, in the cloud session: 988 unit tests, 49 pages, 2,017 browser tests, the budget, the photo check and the secret scan passed; `licenses:check` failed on four Linux-only binaries of that container (`@img/sharp-libvips-linux-x64`, `@img/sharp-libvips-linuxmusl-x64`, `lightningcss-linux-x64-gnu`, `lightningcss-linux-x64-musl`), which have no entry on the allow-list, so `audit:prod` was not reached on `main` (it passed on the feature branches). `astro check` needed `@types/node`, which the lockfile lacks; it was installed there with `--no-save`.
+- The user said "אתה יכול להתקדם לפריסה" in the chat after the release PR was merged. The user ran `npm run build` and `npx wrangler deploy` on their own computer (the cloud session has no Cloudflare login): 55 files uploaded, 1,155 already there. Worker version **`13e91fbe-f863-4386-b127-0471f58c2c19`**.
+- `npm run launch:live` (run by the user): all 13 checks passed. By `curl`: `/zimmerim-safed/`, `/en/zimmerim-safed/` and `/reviews/` answer 200, the home page's title is the new one and carries the JSON-LD with the postal code, and the sitemap lists the landing page.
+- No dashboard setting changed. **Not done:** asking Search Console to index the home page and the landing page (the user), a walk in a real phone, a review of the English wording.
+
 **Not done yet:** the screen-reader pass (A5). The `wrangler rollback` trial (S18) and the decision on whose Cloudflare account this is were both made on 2026-11-18 (above).
 
 ## What this guide could not test
