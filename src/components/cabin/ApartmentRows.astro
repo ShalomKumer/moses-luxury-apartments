@@ -15,9 +15,11 @@ interface Props {
   start?: number;
   /** Rows with a carousel of photos (the home page only, the user, 2026-12-02); `RowCarouselScript` moves them. */
   carousel?: boolean;
+  /** Each row rises into place when scrolled to (the home page, the user, 2026-12-05); `reveal-on-scroll.ts` moves them. */
+  reveal?: boolean;
 }
 
-const { cabins, locale, start = 0, carousel = false } = Astro.props;
+const { cabins, locale, start = 0, carousel = false, reveal = false } = Astro.props;
 const labels = getMessages(locale).carousel;
 ---
 
@@ -27,11 +29,9 @@ const labels = getMessages(locale).carousel;
   data-carousel-base={carousel ? '/carousel/' : undefined}
   data-previous={carousel ? labels.previous : undefined}
   data-next={carousel ? labels.next : undefined}
-  data-pause={carousel ? labels.pause : undefined}
-  data-play={carousel ? labels.play : undefined}
 >
   {cabins.map((cabin, index) => (
-    <li>
+    <li data-reveal={reveal ? '' : undefined}>
       <ApartmentRow cabin={cabin} locale={locale} flip={(start + index) % 2 === 1} carousel={carousel} />
     </li>
   ))}

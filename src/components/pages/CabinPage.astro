@@ -12,6 +12,7 @@ import ApartmentRows from '@components/cabin/ApartmentRows.astro';
 import MoreApartments from '@components/cabin/MoreApartments.astro';
 import CabinFacts from '@components/cabin/CabinFacts.astro';
 import CabinGallery from '@components/cabin/CabinGallery.astro';
+import ShareApartment from '@components/cabin/ShareApartment.astro';
 import { toPagePhoto } from '@components/cabin/cabin-photo';
 import BaseLayout from '@components/layout/BaseLayout.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
@@ -80,6 +81,7 @@ const folded = ordered.slice(OTHERS_SHOWN);
       </div>
       <div class="cabin__aside">
         <BookingRequest locale={locale} cabins={[cabin]} fixed />
+        <ShareApartment locale={locale} name={name} path={`/cabins/${cabin.id}`} />
       </div>
     </div>
   </div>
@@ -143,8 +145,8 @@ const folded = ordered.slice(OTHERS_SHOWN);
     }
   }
 
-  /* the card stays in view while the details scroll, but only on a screen tall enough to hold all of it */
-  @media (min-width: 62rem) and (min-height: 48rem) {
+  /* the card and the share link under it stay in view while the details scroll, but only on a screen tall enough to hold all of it */
+  @media (min-width: 62rem) and (min-height: 52rem) {
     .cabin__aside {
       position: sticky;
       /* below the top bar while it is shown (header-reveal.ts) */

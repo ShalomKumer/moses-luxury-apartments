@@ -3,7 +3,7 @@
  * The home page's short "about us", between the top photo and the apartments (the user, 2026-11-29): two sentences of the
  * "about" page and a link to the whole of it. On a computer it is wider and its text larger, with soft contour lines in two
  * corners behind it. Its text rises into place when scrolled to, and the block is about a sixth taller (the user,
- * 2026-12-02).
+ * 2026-12-02) and then a quarter taller again (the user, 2026-12-05).
  */
 import ContourArt from '@components/ui/ContourArt.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
@@ -35,8 +35,9 @@ const { about } = getMessages(locale).home;
 <style>
   .home-about {
     position: relative;
-    /* a sixth to a fifth taller than before (the user, 2026-12-02) */
-    padding-block: calc(var(--space-8) * 1.9);
+    /* a sixth to a fifth taller than before (the user, 2026-12-02), and a quarter taller again (2026-12-05): measured at 375 px, the
+       Hebrew block went from 449 to about 560 px */
+    padding-block: calc(var(--space-8) * 3.7);
     background: var(--color-surface);
     border-block-end: 1px solid var(--color-border);
     text-align: center;
@@ -50,7 +51,8 @@ const { about } = getMessages(locale).home;
   /* on a computer: a wide block with more air and larger text, not a narrow column in the middle of a wide page */
   @media (min-width: 64rem) {
     .home-about {
-      padding-block: calc(var(--space-12) * 1.75);
+      /* at 1280 px the Hebrew block went from 468 to about 588 px (2026-12-05) */
+      padding-block: calc(var(--space-12) * 3);
     }
 
     .home-about__inner {
