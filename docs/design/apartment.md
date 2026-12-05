@@ -237,3 +237,5 @@ The gold "to the booking request" button stuck to the bottom of an apartment pag
 ## "Send this apartment on WhatsApp" (the user, 2026-12-05)
 
 A plain link with the WhatsApp mark under the apartment's summary, above the gallery: it opens WhatsApp with the apartment's name and the page's address typed and no recipient, so the visitor chooses who gets it. It opens in a new tab, runs no script and stores nothing (`ShareApartment.astro`, `src/domain/share/share-link.ts`).
+
+**Moved (the user, 2026-12-05, later):** the share link now stands under the booking card, centred, in the card's column (it stays with the card when the card sticks on a tall screen, whose minimum height went from 48rem to 52rem for the extra line); it was under the summary.

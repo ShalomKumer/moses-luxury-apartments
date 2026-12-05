@@ -33,7 +33,7 @@ function readFocus(): FocusReport {
 
 /**
  * Waits until the page is still: the scroll position unchanged for six frames in a row (a smooth scroll is over; at most
- * three seconds), then every running animation finished.
+ * three seconds), then every running animation of up to three seconds finished (a slow decorative one is not waited out).
  */
 async function settle(page: Page): Promise<void> {
   await page.evaluate(async () => {
@@ -45,7 +45,13 @@ async function settle(page: Page): Promise<void> {
       still = window.scrollY === last ? still + 1 : 0;
       last = window.scrollY;
     }
-    await Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+    // an animation that lasts longer than the wait for the scroll (the opening photo's 24-second drift, a decoration) is not a state
+    // to wait out: a page that draws a slow motion is still at rest
+    const shortOnes = document.getAnimations().filter((animation) => {
+      const end = animation.effect?.getComputedTiming().endTime;
+      return typeof end === 'number' && end <= 3000;
+    });
+    await Promise.all(shortOnes.map((animation) => animation.finished.catch(() => undefined)));
   });
 }
 

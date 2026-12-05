@@ -56,7 +56,6 @@ const folded = ordered.slice(OTHERS_SHOWN);
     </nav>
     <h1>{name}</h1>
     <p class="cabin__summary">{summary}</p>
-    <ShareApartment locale={locale} name={name} path={`/cabins/${cabin.id}`} />
     <CabinGallery locale={locale} name={name} photos={photos} />
     <div class="cabin__columns">
       <div class="cabin__details">
@@ -82,6 +81,7 @@ const folded = ordered.slice(OTHERS_SHOWN);
       </div>
       <div class="cabin__aside">
         <BookingRequest locale={locale} cabins={[cabin]} fixed />
+        <ShareApartment locale={locale} name={name} path={`/cabins/${cabin.id}`} />
       </div>
     </div>
   </div>
@@ -110,7 +110,7 @@ const folded = ordered.slice(OTHERS_SHOWN);
   }
 
   .cabin__summary {
-    margin-block-end: var(--space-2);
+    margin-block-end: var(--space-6);
     font-size: var(--text-lg);
     color: var(--color-text-muted);
   }
@@ -145,8 +145,8 @@ const folded = ordered.slice(OTHERS_SHOWN);
     }
   }
 
-  /* the card stays in view while the details scroll, but only on a screen tall enough to hold all of it */
-  @media (min-width: 62rem) and (min-height: 48rem) {
+  /* the card and the share link under it stay in view while the details scroll, but only on a screen tall enough to hold all of it */
+  @media (min-width: 62rem) and (min-height: 52rem) {
     .cabin__aside {
       position: sticky;
       /* below the top bar while it is shown (header-reveal.ts) */
