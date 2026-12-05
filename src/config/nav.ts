@@ -12,5 +12,11 @@ export const NAV_ITEMS = [
   { key: 'reviews', path: '/reviews' },
 ] as const;
 
+/**
+ * Pages linked from the footer only, after the menu's own links (the user, 2026-12-04): a landing page for a search, which
+ * the menu does not need. `key` is the label's name in `nav` of the dictionaries.
+ */
+export const FOOTER_ONLY_ITEMS = [{ key: 'zimmerim', path: '/zimmerim-safed' }] as const;
+
 /** The contact button leads to the footer of the page the visitor is on (the user, 2026-12-02), which every page has. */
 export const CONTACT_PATH = '#contact';

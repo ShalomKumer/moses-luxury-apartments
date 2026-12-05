@@ -32,7 +32,7 @@ const cabins = (await getCollection('cabins')).sort((a, b) => a.data.order - b.d
 const { shown, rest } = splitList(cabins, ROWS_SHOWN);
 ---
 
-<BaseLayout locale={locale} path="/" title={t.brand.name}>
+<BaseLayout locale={locale} path="/" title={t.brand.name} documentTitle={t.brand.homeTitle}>
   <HomeHero locale={locale} photo={toPagePhoto(cabins[0].data.photos[0], locale)}>
     <BookingRequest locale={locale} cabins={cabins} />
   </HomeHero>

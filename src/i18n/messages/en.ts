@@ -13,8 +13,9 @@ export const en: Messages = {
   brand: {
     name: 'Moses Luxury Apartments',
     tagline: "Luxury apartments in the heart of Safed's Old City",
+    homeTitle: 'Holiday Apartments in Old City Safed | Moses Luxury Apartments',
     description:
-      "Moses Luxury Apartments: luxury apartments in the heart of Safed's Old City. Photos and details, and direct booking by WhatsApp or email.",
+      "Moses Luxury Apartments: luxury holiday apartments, suites and villas in the heart of Safed's Old City. Photos and details, and direct booking by WhatsApp or email.",
     logoAlt: 'Moses Luxury Apartments',
     blessing: 'BS"D',
   },
@@ -32,6 +33,7 @@ export const en: Messages = {
     safed: 'About Safed',
     management: 'Property Management',
     reviews: 'Reviews',
+    zimmerim: 'Holiday apartments in Safed',
     contact: 'Contact',
     menu: 'Menu',
     close: 'Close',
@@ -111,7 +113,7 @@ export const en: Messages = {
       },
       third: {
         title: 'Tzfat, spirit, air, atmosphere, views.',
-        text: 'Clear mountain air, and an open view toward the Galilee and the Sea of Galilee.',
+        text: 'Holiday apartments in the heart of the Old City of Safed, with clear mountain air and an open view toward the Galilee and the Sea of Galilee.',
       },
     },
   },
@@ -128,6 +130,10 @@ export const en: Messages = {
     /** The note under a translated review; the Hebrew page never shows it, the guests wrote in Hebrew. */
     translated: 'Translated from Hebrew',
     list: 'Guest reviews',
+    source: {
+      note: 'Reviews from Google, as of December 2026. The quotes are our translation of the Hebrew, and the writers are shown by their initials only.',
+      link: 'All the reviews on our Google profile',
+    },
   },
   /** The photos that move under an apartment's main photo on the home page (the user, 2026-12-02). */
   carousel: {
@@ -144,6 +150,8 @@ export const en: Messages = {
     termsAnchor: 'prices',
   },
   cabin: {
+    metaTitle: '{name}, holiday rental in Safed',
+    metaTail: 'Holiday rental in Safed, direct booking.',
     details: 'Details and booking',
     about: 'About the apartment',
     more: 'More apartments',
@@ -258,6 +266,7 @@ export const en: Messages = {
     pagesHeading: 'On this site',
     navLabel: 'Site links',
     legalHeading: 'Information and policies',
+    line: 'Moses Luxury Apartments – holiday apartments in the heart of the Old City of Safed.',
   },
   legal: {
     draft: 'Draft.',

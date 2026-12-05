@@ -23,6 +23,21 @@ export const SITE = {
    * it is shown, dialled, and receives the booking messages (the first marked `whatsapp`).
    */
   phones: [{ display: '053-436-9490', international: '+972 53-436-9490', whatsapp: true }],
+  /**
+   * The business's street address, given by the user on 2026-12-04. No page shows it: it goes only into the home page's structured
+   * data (E5). The English street is the same words in English.
+   */
+  address: {
+    he: { street: 'ירושלים 36', locality: 'צפת' },
+    en: { street: '36 Jerusalem St', locality: 'Safed' },
+    postalCode: '1320625',
+    country: 'IL',
+  },
+  /**
+   * The address of the business's Google profile, where all its reviews are (the link under the reviews page's source note), given
+   * by the user on 2026-12-04. A null shows the note without the link.
+   */
+  googleReviewsUrl: 'https://share.google/qQWg8BF6ltrTHPUX7' as string | null,
   /** The booking email (given by the user, 2026-10-31). */
   email: 'Mnm783@gmail.com',
   /** Who designed and built the site, named under the footer with a link to their WhatsApp (their request, 2026-12-01). */

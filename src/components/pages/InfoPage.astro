@@ -10,6 +10,7 @@ import LeadForm from '@components/contact/LeadForm.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
 import LegalHead from '@components/legal/LegalHead.astro';
 import ReadingBody from '@components/legal/ReadingBody.astro';
+import InfoApartments from './InfoApartments.astro';
 import ContourArt from '@components/ui/ContourArt.astro';
 import type { Locale } from '@i18n/locales';
 
@@ -22,7 +23,7 @@ interface Props {
 const { entry, locale } = Astro.props;
 const slug = entry.id.split('/')[1];
 const { Content } = await render(entry);
-const { title, description, ownersForm = false, closing } = entry.data;
+const { title, description, ownersForm = false, closing, apartments = false } = entry.data;
 ---
 
 <BaseLayout locale={locale} path={`/${slug}`} title={title} description={description}>
@@ -33,6 +34,7 @@ const { title, description, ownersForm = false, closing } = entry.data;
       <ReadingBody centered>
         <Content />
       </ReadingBody>
+      {apartments && <InfoApartments locale={locale} />}
       {ownersForm && (
         <div class="container">
           <LeadForm locale={locale} variant="owners" />

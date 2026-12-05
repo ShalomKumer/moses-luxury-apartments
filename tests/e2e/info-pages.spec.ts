@@ -16,7 +16,7 @@ const PAGES = [
     title: 'קצת על צפת',
     lead: 'צפת – עיר של קסם, היסטוריה ונשמה',
     owners: false,
-    sections: 7,
+    sections: 8,
   },
   {
     path: '/property-management/',
@@ -37,7 +37,21 @@ const PAGES = [
     title: 'Discover Safed – A City of Art, History, Beauty & Soul',
     lead: 'A Journey Through Ancient Stone Streets, Breathtaking Views, Timeless Traditions, and the Magic of the Galilee',
     owners: false,
-    sections: 9,
+    sections: 10,
+  },
+  {
+    path: '/zimmerim-safed/',
+    title: 'צימרים בצפת',
+    lead: 'צימרים, סוויטות ווילות נופש בצפת, רבות מהן בלב העיר העתיקה. הזמנה ישירה בוואטסאפ או במייל.',
+    owners: false,
+    sections: 3,
+  },
+  {
+    path: '/en/zimmerim-safed/',
+    title: 'Holiday Apartments in Safed',
+    lead: 'Holiday apartments, romantic suites and villas in Safed (Tzfat), many of them in the heart of the Old City. Direct booking by WhatsApp or email.',
+    owners: false,
+    sections: 3,
   },
   {
     path: '/en/property-management/',

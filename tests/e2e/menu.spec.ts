@@ -11,7 +11,7 @@ const LANGUAGES = [
     base: '',
     open: 'תפריט',
     close: 'סגירה',
-    links: ['הדירות שלנו', 'אודות', 'קצת על צפת', 'ניהול נכסים', 'המלצות'],
+    links: ['הדירות שלנו', 'אודות', 'קצת על צפת', 'ניהול נכסים', 'לקוחות כתבו עלינו'],
     hrefs: ['/#cabins', '/about', '/safed', '/property-management', '/reviews'],
     contact: 'יצירת קשר',
     side: 'right',

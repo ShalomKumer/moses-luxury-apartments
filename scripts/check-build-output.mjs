@@ -22,7 +22,8 @@ const CHECKS = [
   {
     what: 'an inline script (blocked by the CSP)',
     files: /\.html$/,
-    test: (text) => /<script\b(?![^>]*\bsrc=)[^>]*>/i.test(text),
+    // a JSON-LD block is data, not code: the browser never runs it, so the CSP has nothing to block
+    test: (text) => /<script\b(?![^>]*\bsrc=)(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>/i.test(text),
   },
   {
     what: 'an inline style (blocked by the CSP)',
