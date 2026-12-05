@@ -291,6 +291,10 @@ none invents a number, a review or a claim (H1, H2), and each keeps the performa
    **Chosen 2026-12-05, next**, within the budget and "reduce motion".
 8. **A short video at the top** (a tour of the Artists' Quarter): only with a professional file whose rights are confirmed; heavy, so weighed
    against the budget.
+9. **The slogan's font** (the user, 2026-12-05, not urgent): replace Gveret Levin, wherever it is used (`--font-script`, the line
+   "דירות יוקרה בלב העיר העתיקה צפת"), with **Guttman Hatzvi**, and pick a close Latin font for the English page. **Blocked on the
+   font's licence:** none was found for web use (C1 needs an OFL font or a written web licence, self-hosted, with its licence text);
+   the user is to bring the `.ttf` files and the licence, or a free look-alike is chosen. `npm run fonts:build -- <folder>` builds it.
 
 ## Before launch: the owner and the lawyer
 

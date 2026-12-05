@@ -107,6 +107,28 @@ const t = getMessages(locale);
   }
 
   /*
+   * The photo drifts closer, slowly and once (the user, 2026-12-05): 6% over twenty-four seconds, a feel of depth and no more. On a
+   * computer only, where the photo fills the hero and the hero clips it; on a phone the photo is a block above the text and a
+   * zoom would spill over it. Not at all when the visitor asks for less motion; the picture's size and place, and so the load
+   * of the page, do not change.
+   */
+  @media screen and (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    .hero__photo {
+      animation: hero-drift 24s ease-out both;
+    }
+  }
+
+  @keyframes hero-drift {
+    from {
+      transform: scale(1);
+    }
+
+    to {
+      transform: scale(1.06);
+    }
+  }
+
+  /*
    * A phone: the photo is a block of its own, 60% of the screen high (never under 20rem, never over 34rem), the plate with the
    * headline is laid over its bottom edge, and the request card follows under it and rises 1.5rem over the edge. The plate is
    * the same colour and strength as before, so the text on it keeps its contrast (A1).

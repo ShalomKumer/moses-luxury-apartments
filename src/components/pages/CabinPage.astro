@@ -12,6 +12,7 @@ import ApartmentRows from '@components/cabin/ApartmentRows.astro';
 import MoreApartments from '@components/cabin/MoreApartments.astro';
 import CabinFacts from '@components/cabin/CabinFacts.astro';
 import CabinGallery from '@components/cabin/CabinGallery.astro';
+import ShareApartment from '@components/cabin/ShareApartment.astro';
 import { toPagePhoto } from '@components/cabin/cabin-photo';
 import BaseLayout from '@components/layout/BaseLayout.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
@@ -55,6 +56,7 @@ const folded = ordered.slice(OTHERS_SHOWN);
     </nav>
     <h1>{name}</h1>
     <p class="cabin__summary">{summary}</p>
+    <ShareApartment locale={locale} name={name} path={`/cabins/${cabin.id}`} />
     <CabinGallery locale={locale} name={name} photos={photos} />
     <div class="cabin__columns">
       <div class="cabin__details">
@@ -108,7 +110,7 @@ const folded = ordered.slice(OTHERS_SHOWN);
   }
 
   .cabin__summary {
-    margin-block-end: var(--space-6);
+    margin-block-end: var(--space-2);
     font-size: var(--text-lg);
     color: var(--color-text-muted);
   }

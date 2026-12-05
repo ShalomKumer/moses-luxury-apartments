@@ -152,6 +152,7 @@ export const en: Messages = {
   cabin: {
     metaTitle: '{name}, holiday rental in Safed',
     metaTail: 'Holiday rental in Safed, direct booking.',
+    share: { label: 'Send this apartment on WhatsApp', message: '{name} – Moses Luxury Apartments, Safed\n{url}' },
     details: 'Details and booking',
     about: 'About the apartment',
     more: 'More apartments',

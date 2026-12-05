@@ -154,6 +154,8 @@ export const he = {
     /** The tab and search title of an apartment page, and the line added to its description (the user, 2026-12-04). */
     metaTitle: '{name} – צימר בצפת',
     metaTail: 'צימר בצפת, הזמנה ישירה.',
+    /** The link that shares an apartment's page on WhatsApp (the user, 2026-12-05); the message has the {name} and {url} slots. */
+    share: { label: 'שלחו את הדירה בוואטסאפ', message: '{name} – דירת מוזס, צפת\n{url}' },
     details: 'לפרטים והזמנה',
     about: 'על הדירה',
     more: 'דירות נוספות',
