@@ -139,8 +139,6 @@ export const en: Messages = {
   carousel: {
     previous: 'Previous photos',
     next: 'Next photos',
-    pause: 'Pause the photo changes',
-    play: 'Resume the photo changes',
   },
   price: {
     label: 'Price',

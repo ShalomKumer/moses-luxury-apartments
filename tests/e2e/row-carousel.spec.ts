@@ -1,6 +1,6 @@
 // The carousel of an apartment's row on the home page (the user, 2026-12-02): the main photo never changes; the three small
 // ones under it move along by one place every two seconds, going round through the apartment's other photos, with arrows, a
-// swipe and a pause button; a click on any of the photos opens the apartment's page.
+// swipe (no pause button: the user, 2026-12-05); a click on any of the photos opens the apartment's page.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { axeViolations } from './helpers/run-axe';
 
@@ -11,8 +11,6 @@ const PAGES = [
     rtl: true,
     previous: 'התמונות הקודמות',
     next: 'התמונות הבאות',
-    pause: 'עצירת החלפת התמונות',
-    play: 'המשך החלפת התמונות',
   },
   {
     path: '/en/',
@@ -20,8 +18,6 @@ const PAGES = [
     rtl: false,
     previous: 'Previous photos',
     next: 'Next photos',
-    pause: 'Pause the photo changes',
-    play: 'Resume the photo changes',
   },
 ];
 
@@ -48,10 +44,7 @@ async function hold(row: Locator): Promise<void> {
   await row.locator('.row__media').hover();
 }
 
-/**
- * Presses a control the way a screen reader does (the pause button is out of sight until the keyboard reaches it, so it has no
- * place on the screen to click).
- */
+/** Presses a control the way a screen reader does (a click on the control itself, whatever is drawn over it). */
 async function press(button: Locator): Promise<void> {
   await button.dispatchEvent('click');
 }
@@ -67,7 +60,7 @@ function windowAt(small: SmallPhoto[], start: number): string[] {
   return [0, 1, 2].map((offset) => small[(((start + offset) % small.length) + small.length) % small.length].thumb);
 }
 
-for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
+for (const { path, label, rtl, previous, next } of PAGES) {
   test.describe(`the row carousel, ${label}`, () => {
     test.beforeEach(async ({ page }) => {
       await page.goto(path);
@@ -119,9 +112,7 @@ for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
       expect(await thumbFiles(row)).toEqual(windowAt(small, 0));
     });
 
-    test('moves the small photos by itself every two seconds, the main photo stays, and the pause button stops it and starts it again', async ({
-      page,
-    }) => {
+    test('moves the small photos by itself every two seconds, and the main photo stays', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.reload();
       const { row, small, main } = await firstRow(page);
@@ -129,17 +120,6 @@ for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
       await row.scrollIntoViewIfNeeded();
       await expect.poll(() => thumbFiles(row), { timeout: 6000 }).not.toEqual(windowAt(small, 0));
       await expect(row.locator('.row__photo')).toHaveAttribute('src', main);
-      await press(row.getByRole('button', { name: pause }));
-      await expect(row.getByRole('button', { name: play })).toBeVisible();
-      // the click's own pointer is on the row: take it off, then nothing moves for longer than a step
-      await page.mouse.move(2, 2);
-      await page.waitForTimeout(500);
-      const held = await thumbFiles(row);
-      await page.waitForTimeout(3200);
-      expect(await thumbFiles(row)).toEqual(held);
-      await press(row.getByRole('button', { name: play }));
-      await page.mouse.move(2, 2);
-      await expect.poll(() => thumbFiles(row), { timeout: 6000 }).not.toEqual(held);
     });
 
     test('stands still while the pointer is on it', async ({ page }) => {
@@ -151,16 +131,13 @@ for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
       expect(await thumbFiles(row)).toEqual(windowAt(small, 0));
     });
 
-    test('does not move by itself when less motion is asked for, has no pause button, and the arrows still work', async ({
-      page,
-    }) => {
+    test('does not move by itself when less motion is asked for, and the arrows still work', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.reload();
       const { row, small } = await firstRow(page);
       await page.mouse.move(2, 2);
       await page.waitForTimeout(3200);
       expect(await thumbFiles(row)).toEqual(windowAt(small, 0));
-      await expect(row.getByRole('button', { name: pause })).toHaveCount(0);
       await press(row.getByRole('button', { name: next }));
       await expect.poll(() => thumbFiles(row)).toEqual(windowAt(small, 1));
     });
@@ -222,8 +199,7 @@ for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
     });
 
     // the user, 2026-12-02: the arrows keep their chevrons but not their dark circle; a background a little lighter than black along
-    // the whole edge of the three small photos, only while the mouse is over it; no mark on the pause button, and it is not on the
-    // main photo
+    // the whole edge of the three small photos, only while the mouse is over it; no pause button
     test('the arrows are two edges of the small photos with a chevron each, lit only under the mouse', async ({
       page,
     }) => {
@@ -250,25 +226,12 @@ for (const { path, label, rtl, previous, next, pause, play } of PAGES) {
       }
     });
 
-    test('the pause button is out of sight until the keyboard reaches it, and then stands over the small photos, never the main one', async ({
-      page,
-    }) => {
+    // the user, 2026-12-05: no pause button at all; the moving still stops under the pointer and the keyboard, and the arrows stay
+    test('there is no pause button: only the two arrows are controls of the row', async ({ page }) => {
       const { row } = await firstRow(page);
-      const pauseButton = row.getByRole('button', { name: pause });
-      const hidden = (await pauseButton.boundingBox())!;
-      expect(hidden.width).toBeLessThanOrEqual(2);
-      // the keyboard reaches it: Tab from the arrow before it
-      await row.getByRole('button', { name: next }).focus();
-      await page.keyboard.press('Tab');
-      await expect(pauseButton).toBeFocused();
-      const main = (await row.locator('.row__photo').boundingBox())!;
-      const strip = (await row.locator('.row__thumbs').boundingBox())!;
-      const box = (await pauseButton.boundingBox())!;
-      expect(box.width).toBeGreaterThanOrEqual(44);
-      expect(box.height).toBeGreaterThanOrEqual(44);
-      expect(box.y).toBeGreaterThanOrEqual(main.y + main.height - 1);
-      expect(box.y + box.height).toBeLessThanOrEqual(strip.y + strip.height + 1);
-      await expect(pauseButton.locator('svg')).toBeVisible();
+      await expect(row.locator('.row__controls button')).toHaveCount(2);
+      await expect(row.locator('.row__pause')).toHaveCount(0);
+      await expect(row.getByRole('button', { name: /pause|עצירת/i })).toHaveCount(0);
     });
 
     test('pointing at the main photo zooms it in a little and darkens it a little, and moving away puts it back', async ({
