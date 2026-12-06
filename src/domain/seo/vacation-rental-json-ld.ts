@@ -1,8 +1,6 @@
 /** What an apartment's page tells a search engine about it: only facts the apartment's own file holds (E5, H1, H2). */
 export interface RentalInput {
   name: string;
-  /** The apartment's summary line, in the page's language. */
-  description: string;
   /** The page's absolute address. */
   url: string;
   /** The absolute address of the apartment's main photo. */
@@ -26,9 +24,10 @@ export function splitAddress(text: string): { street: string; locality?: string 
 }
 
 /**
- * Builds the `VacationRental` description of schema.org for an apartment page: its name, summary, address, main photo, the
- * number of guests, bedrooms and bathrooms, and its badges as features. No rating, review, price or availability: the site has no
- * source for them that a search engine could check (H1, H2).
+ * Builds the `VacationRental` description of schema.org for an apartment page: its name, address, main photo, the
+ * number of guests, bedrooms and bathrooms, and its badges as features. The summary is not repeated here: the page's own
+ * `<meta name="description">` carries it, and the heaviest apartment page is at its weight budget (docs/compliance.md, E5).
+ * No rating, review, price or availability: the site has no source for them that a search engine could check (H1, H2).
  */
 export function buildVacationRentalJsonLd(input: RentalInput): Record<string, unknown> {
   const { street, locality } = splitAddress(input.address);
@@ -36,7 +35,6 @@ export function buildVacationRentalJsonLd(input: RentalInput): Record<string, un
     '@context': 'https://schema.org',
     '@type': 'VacationRental',
     name: input.name,
-    description: input.description,
     url: input.url,
     image: input.image,
     address: {

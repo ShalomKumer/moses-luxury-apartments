@@ -139,124 +139,38 @@ for (const { path, label, rtl } of PAGES) {
   });
 }
 
-/** How many apartments the home page shows before the fold (the user's choice, 2026-11-08): pinned here on purpose, the same number as `ROWS_SHOWN` in `HomePage.astro`; changing one without the other fails the first test below. */
-const ROWS_SHOWN = 5;
-const FOLD = [
-  {
-    path: '/',
-    label: 'Hebrew',
-    show: (n: number) => (n === 1 ? 'הצגת דירה נוספת' : `הצגת עוד ${n} דירות`),
-    hide: 'הסתרת הדירות הנוספות',
-  },
-  {
-    path: '/en/',
-    label: 'English',
-    show: (n: number) => (n === 1 ? 'Show one more apartment' : `Show ${n} more apartments`),
-    hide: 'Hide the other apartments',
-  },
+/** How many apartments the home page shows (the user, 2026-12-06): the same number as `ROWS_SHOWN` in `HomePage.astro`. The rest are on /apartments. */
+const ROWS_SHOWN = 3;
+const ALL = [
+  { path: '/', label: 'Hebrew', link: 'לכל הדירות', href: '/apartments' },
+  { path: '/en/', label: 'English', link: 'All apartments', href: '/en/apartments' },
 ];
 
-for (const { path, label, show, hide } of FOLD) {
-  test.describe(`the fold of the home page, ${label}`, () => {
-    test('folds nothing while the apartments are no more than the number shown, and the rest beyond it', async ({
-      page,
-    }) => {
+for (const { path, label, link, href } of ALL) {
+  test.describe(`the apartments of the home page, ${label}`, () => {
+    test('show only the first three, with no fold, and a link to all of them', async ({ page }) => {
       await page.goto(path);
-      const total = await page.locator('#cabins .row').count();
-      await expect(page.locator('.more')).toHaveCount(total > ROWS_SHOWN ? 1 : 0);
-      await expect(page.locator('#cabins .row:visible')).toHaveCount(Math.min(total, ROWS_SHOWN));
+      await expect(page.locator('#cabins .row')).toHaveCount(ROWS_SHOWN);
+      await expect(page.locator('#cabins .row:visible')).toHaveCount(ROWS_SHOWN);
+      await expect(page.locator('.more')).toHaveCount(0);
+      const all = page.locator('#cabins').getByRole('link', { name: link });
+      await expect(all).toHaveCount(1);
+      await expect(all).toHaveAttribute('href', href);
     });
 
-    // The cases below need a fold, which exists once the apartments outnumber ROWS_SHOWN; until then there is nothing to open.
-    test('says how many apartments are folded', async ({ page }) => {
+    test('the link to all of them leads to the page of all the apartments', async ({ page }) => {
       await page.goto(path);
-      test.skip((await page.locator('.more').count()) === 0, 'no fold until there are more apartments than are shown');
-      const total = await page.locator('#cabins .row').count();
-      await expect(page.locator('.more')).not.toHaveAttribute('open', '');
-      await expect(page.locator('.more__show')).toHaveText(show(total - ROWS_SHOWN));
-      await expect(page.locator('.more__show')).toBeVisible();
-      await expect(page.locator('.more__hide')).toBeHidden();
+      await page.locator('#cabins').getByRole('link', { name: link }).click();
+      await expect(page).toHaveURL(new RegExp(`${href}/?$`));
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
 
-    test('loads no photo of a folded apartment until it is opened', async ({ page }) => {
+    test('has no axe violations with the link', async ({ page }) => {
       await page.goto(path);
-      test.skip((await page.locator('.more').count()) === 0, 'no fold until there are more apartments than are shown');
-      // the photo folders of the folded rows, read from their lazy images
-      const folded = await page
-        .locator('.more__rows img')
-        .evaluateAll((images) => [
-          ...new Set(
-            images.map(
-              (image) =>
-                new URL(image.getAttribute('src') ?? '', location.href).pathname.split('/').slice(0, 3).join('/') + '/',
-            ),
-          ),
-        ]);
-      expect(folded.length).toBeGreaterThan(0);
-      const requested: string[] = [];
-      page.on('request', (request) => requested.push(new URL(request.url()).pathname));
-      await page.reload();
-      await page.locator('.more').scrollIntoViewIfNeeded();
-      await page.waitForLoadState('networkidle');
-      expect(requested.filter((url) => folded.some((prefix) => url.startsWith(prefix)))).toEqual([]);
-      await page.locator('.more__summary').click();
-      await page.locator('.more__rows').scrollIntoViewIfNeeded();
-      await expect.poll(() => requested.some((url) => folded.some((prefix) => url.startsWith(prefix)))).toBe(true);
-    });
-
-    test('arrives with every apartment open when the address asks for all of them (#all-cabins)', async ({ page }) => {
-      await page.goto(`${path}#all-cabins`);
-      test.skip((await page.locator('.more').count()) === 0, 'no fold until there are more apartments than are shown');
-      const total = await page.locator('#cabins .row').count();
-      await expect(page.locator('.more')).toHaveAttribute('open', '');
-      await expect(page.locator('#cabins .row:visible')).toHaveCount(total);
-      await expect(page.locator('.more__hide')).toBeVisible();
-      await expect(page.locator('#cabins-title')).toBeInViewport();
-      // the plain "#cabins" address keeps the fold closed, as before
-      await page.goto('about:blank');
-      await page.goto(`${path}#cabins`);
-      await expect(page.locator('.more')).not.toHaveAttribute('open', '');
-    });
-
-    test('opens and closes by keyboard, and the control then says to hide them', async ({ page }) => {
-      await page.goto(path);
-      test.skip((await page.locator('.more').count()) === 0, 'no fold until there are more apartments than are shown');
-      const total = await page.locator('#cabins .row').count();
-      const summary = page.locator('.more__summary');
-      await summary.focus();
-      await page.keyboard.press('Enter');
-      await expect(page.locator('.more')).toHaveAttribute('open', '');
-      await expect(page.locator('#cabins .row:visible')).toHaveCount(total);
-      await expect(page.locator('.more__hide')).toHaveText(hide);
-      await expect(page.locator('.more__hide')).toBeVisible();
-      await expect(page.locator('.more__show')).toBeHidden();
-      await expect(summary).toBeFocused();
-      await page.keyboard.press('Space');
-      await expect(page.locator('.more')).not.toHaveAttribute('open', '');
-      await expect(page.locator('.more__show')).toBeVisible();
-    });
-
-    test('has no axe violations while open', async ({ page }) => {
-      await page.goto(path);
-      test.skip((await page.locator('.more').count()) === 0, 'no fold until there are more apartments than are shown');
-      await page.locator('.more__summary').click();
       expect(await axeViolations(page)).toEqual([]);
     });
   });
 }
-
-test.describe('the fold of the home page without JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
-
-  test('still opens, and shows every apartment', async ({ page }) => {
-    await page.goto('/');
-    test.skip((await page.locator('.more').count()) === 0, 'no fold until there are more apartments than are shown');
-    const total = await page.locator('#cabins .row').count();
-    await expect(page.locator('#cabins .row:visible')).toHaveCount(ROWS_SHOWN);
-    await page.locator('.more__summary').click();
-    await expect(page.locator('#cabins .row:visible')).toHaveCount(total);
-  });
-});
 
 // the user, 2026-12-02: the "about us" block is wider on a computer, with soft contour lines in the corners behind it
 for (const { path, label } of PAGES) {

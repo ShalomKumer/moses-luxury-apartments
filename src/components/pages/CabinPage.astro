@@ -47,7 +47,6 @@ const metaTitle = fillTemplate(t.cabin.metaTitle, { name });
 const metaDescription = `${summary} ${t.cabin.metaTail}`;
 const jsonLd = buildVacationRentalJsonLd({
   name,
-  description: summary,
   url: absoluteUrl(SITE_URL, localizedPath(`/cabins/${cabin.id}`, locale)),
   image: absoluteUrl(SITE_URL, cabin.data.photos[0].src),
   address: pick(cabin.data.address, locale),
@@ -75,7 +74,7 @@ const folded = ordered.slice(OTHERS_SHOWN);
 >
   <div class="container section cabin">
     <nav aria-label={t.nav.breadcrumb} class="cabin__back">
-      <a href={`${localizedPath('/', locale)}#all-cabins`}>{t.nav.allCabins}</a>
+      <a href={localizedPath('/apartments', locale)}>{t.nav.allCabins}</a>
     </nav>
     <h1>{name}</h1>
     <p class="cabin__summary">{summary}</p>

@@ -12,7 +12,7 @@ const LANGUAGES = [
     open: 'תפריט',
     close: 'סגירה',
     links: ['הדירות שלנו', 'אודות', 'קצת על צפת', 'ניהול נכסים', 'לקוחות כתבו עלינו'],
-    hrefs: ['/#cabins', '/about', '/safed', '/property-management', '/reviews'],
+    hrefs: ['/apartments', '/about', '/safed', '/property-management', '/reviews'],
     contact: 'יצירת קשר',
     side: 'right',
   },
@@ -22,7 +22,7 @@ const LANGUAGES = [
     open: 'Menu',
     close: 'Close',
     links: ['Our Apartments', 'About Us', 'About Safed', 'Property Management', 'Reviews'],
-    hrefs: ['/en/#cabins', '/en/about', '/en/safed', '/en/property-management', '/en/reviews'],
+    hrefs: ['/en/apartments', '/en/about', '/en/safed', '/en/property-management', '/en/reviews'],
     contact: 'Contact',
     side: 'left',
   },
@@ -171,10 +171,7 @@ for (const { label, base, open, close, links, hrefs, contact, side } of LANGUAGE
 
     test('a link to a part of the same page closes the drawer and shows that part', async ({ page }) => {
       test.skip(!isNarrow(page), 'the phone header');
-      for (const [name, target] of [
-        [contact, '#contact'],
-        [links[0], '#cabins'],
-      ]) {
+      for (const [name, target] of [[contact, '#contact']]) {
         await page.goto(`${base}/`);
         await openDrawer(page);
         await drawer(page).getByRole('link', { name, exact: true }).click();
@@ -188,10 +185,7 @@ for (const { label, base, open, close, links, hrefs, contact, side } of LANGUAGE
       page,
     }) => {
       test.skip(!isNarrow(page), 'the phone header');
-      for (const [name, target] of [
-        [contact, '#contact'],
-        [links[0], '#cabins'],
-      ]) {
+      for (const [name, target] of [[contact, '#contact']]) {
         await page.goto(`${base}/`);
         await openDrawer(page);
         await drawer(page).getByRole('link', { name, exact: true }).press('Enter');
