@@ -84,6 +84,8 @@ const photos = pickStripPhotos(HOME_STRIP, (name) => byName.get(name)).map((phot
   }
 
   .photo-strip__list {
+    /* the script moves the row by a fraction of a pixel with a transform (photo-strip.ts): a layer of its own keeps that smooth */
+    will-change: transform;
     display: flex;
     margin: 0;
     padding: 0;

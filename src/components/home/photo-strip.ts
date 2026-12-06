@@ -42,6 +42,7 @@ export function initPhotoStrip(): void {
   let loopWidth = addSecondSet(track);
   if (loopWidth <= 0) return;
 
+  const list = track.querySelector<HTMLElement>('ul')!;
   let position = Math.abs(track.scrollLeft);
   let last = 0;
   let frame = 0;
@@ -53,10 +54,15 @@ export function initPhotoStrip(): void {
     if (!mayRun()) return;
     // the visitor scrolled by hand since the last step: go on from where the row is now
     const actual = Math.abs(track.scrollLeft);
-    if (Math.abs(actual - Math.round(position)) > 2) position = foldStripPosition(actual, loopWidth);
+    if (Math.abs(actual - Math.floor(position)) > 2) position = foldStripPosition(actual, loopWidth);
     position = nextStripPosition(position, last === 0 ? 0 : now - last, loopWidth);
     last = now;
-    track.scrollLeft = sign * Math.round(position);
+    // a row can only scroll by whole pixels, and at 40 px a second that is a pixel in one frame and none in the next, which looks
+    // like a stutter (measured: a third of the frames stood still): the whole pixels go to the scroll, the rest of a pixel to a
+    // transform, which is drawn exactly, so the picture moves a little every frame
+    const whole = Math.floor(position);
+    track.scrollLeft = sign * whole;
+    list.style.transform = `translate3d(${-sign * (position - whole)}px, 0, 0)`;
     frame = requestAnimationFrame(step);
   };
   const refresh = (): void => {
@@ -88,7 +94,6 @@ export function initPhotoStrip(): void {
   new IntersectionObserver((entries) => hold('away', !entries.some((entry) => entry.isIntersecting))).observe(track);
   // the width of a set changes when the photos are drawn and when the window changes size (the photos' height follows the width):
   // measure again then, or the loop would jump at its seam
-  const list = track.querySelector<HTMLElement>('ul')!;
   const measure = (): void => {
     loopWidth = list.scrollWidth / 2 || loopWidth;
   };

@@ -251,3 +251,10 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 - **The button "all apartments"** is on the left of the page (in both languages), not in the middle, with a little air between it and the strip.
 - **The header:** the small "בס"ד" line and the links are 0.6rem nearer (the bar is that much lower); the test `header-blessing.spec.ts` still shows the line covers nothing.
 - **Contrast:** `contrast.test.ts` pins text and the blue headings on the sand and on the pale gold.
+
+## The strip moves smoothly (the user, 2026-12-06, after release 13)
+
+- **The complaint:** the strip "jerked forward" instead of rolling. **Measured** on the built page (a frame-by-frame record of the first photo's place, 3 seconds, at 1x, 2x and 3x pixel ratios): every frame moved the photo by exactly 1 px or 0 px, and **60 of 181 frames stood still**. The cause: the strip moves by its scroll position, which is a whole number of pixels, and at 40 px a second that is 0.67 px a frame.
+- **The fix:** the whole pixels still go to the scroll position (so a finger, the wheel and the keyboard keep working), and the rest of a pixel goes to a `translate3d` on the list (`will-change: transform`), which the browser draws exactly. **After:** 0 frames stand still, every frame moves 0.66 to 0.67 px (a spread of 0.00).
+- **A late frame** (a busy page, a picture being drawn) counts as at most 50 ms (`STRIP_MAX_STEP_MS`), so the row slows for a moment instead of leaping to catch up.
+- **Tests:** `strip-scroll.test.ts` (the fraction is kept, the clamp) and `home-photo-strip.spec.ts` (every on-time frame moves between 0.2 and 1.5 px).

@@ -138,6 +138,42 @@ for (const { label, path, name, rtl } of [
         .toBeGreaterThan(20);
     });
 
+    test('moves a little in every frame, with no stutter (the user, 2026-12-06: it jerked forward)', async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(path);
+      const strip = page.getByRole('region', { name });
+      await strip.scrollIntoViewIfNeeded();
+      await page.mouse.move(2, 2);
+      await page.waitForTimeout(1000);
+      // the first photo's place on the screen, once in every frame, for a second and a half
+      const frames = await page.evaluate(
+        () =>
+          new Promise<[number, number][]>((done) => {
+            const image = document.querySelector('.photo-strip__item img')!;
+            const seen: [number, number][] = [];
+            const first = performance.now();
+            const tick = (time: number): void => {
+              seen.push([time, image.getBoundingClientRect().x]);
+              if (time - first < 1500) requestAnimationFrame(tick);
+              else done(seen);
+            };
+            requestAnimationFrame(tick);
+          }),
+      );
+      // only the frames that came on time count (a busy machine may drop one); each of them must have moved, by less than a pixel and a half
+      const steps = frames
+        .slice(1)
+        .map(([time, x], index) => ({ gap: time - frames[index][0], moved: Math.abs(x - frames[index][1]) }))
+        .filter(({ gap }) => gap > 8 && gap < 30);
+      expect(steps.length).toBeGreaterThan(30);
+      for (const { moved } of steps) {
+        expect(moved).toBeGreaterThan(0.2);
+        expect(moved).toBeLessThan(1.5);
+      }
+    });
+
     test('does not move by itself when less motion is asked for, and adds no copy', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path);
