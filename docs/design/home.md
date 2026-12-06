@@ -223,3 +223,16 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 - **Links:** "הדירות שלנו" in the menu and the footer, the "all apartments" link of an apartment page and the 404 page lead to `/apartments`. The old `/#all-cabins` address now only reaches the top of the home page.
 - **The booking request** on the home page still offers all the apartments.
 - **Size:** the page's code is about 98 KB and its total 977 KB of the 1,000 KB (photos are lazy and small). The apartment JSON-LD no longer repeats the summary (the meta description carries it) because the heaviest apartment page, Ahuzat HaMaayan, is at 999.8 of 1,000 KB.
+
+## The photo strip (the user, 2026-12-06)
+
+- **Where:** a new part between the apartments and "what the guests say", at the width of the page's container. The arrangement follows an example the user showed (the arrangement only, C5): one row of photos at one height, each at its own width (a portrait photo is narrow, a landscape one wide), no gaps and no rounded corners, the photos at the edges cut to show that there is more.
+- **Photos:** the nine of `src/config/home-strip.ts`, in the user's order. The height is 16rem on a phone, 48vw on a tablet and 34rem on a computer.
+- **How it moves:** by plain CSS scrolling, no script: a finger, the wheel and a trackpad; the row takes focus (a named region) and the arrow keys scroll it. It stops softly on a photo's start (`scroll-snap`, proximity). It does not move by itself.
+- **Weight:** a phone loads each photo's 640 px file, a wider screen the 960 px and larger ones (`<picture>`); the home page's total went from 367 to 913 KB of the 1,000 KB.
+
+## The strip drifts, the apartments get a band (the user, 2026-12-06, later)
+
+- **The strip moves by itself**, slowly and for ever (40 px a second, no wait between photos), like a carousel; there is no scrollbar. It still scrolls by finger, wheel and keyboard. It stands still under the pointer, while the keyboard or a finger is on it, off screen and in a hidden tab, and never starts for "reduce motion" or Save-Data. A hidden second copy of the set (added by `photo-strip.ts`, so the page and its weight hold each photo once) makes the loop seamless. **There is no pause button: a WCAG 2.2.2 gap, recorded in `docs/compliance.md` (A5), as for the apartments' carousel.**
+- **The apartments' section has a background of its own**, the band colour (`--color-band`), on the home page and on `/apartments`, and the photos hang straight under it with no gap, like the example the user showed.
+- **The button "all apartments"** is the gold filled button of the site's primary actions, instead of the blue outline.

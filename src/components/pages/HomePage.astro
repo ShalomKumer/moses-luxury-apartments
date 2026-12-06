@@ -9,6 +9,7 @@ import { toPagePhoto } from '@components/cabin/cabin-photo';
 import CabinsSection from '@components/home/CabinsSection.astro';
 import HomeAbout from '@components/home/HomeAbout.astro';
 import HomeHero from '@components/home/HomeHero.astro';
+import HomePhotoStrip from '@components/home/HomePhotoStrip.astro';
 import HomePoints from '@components/home/HomePoints.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
 import HomeReviews from '@components/reviews/HomeReviews.astro';
@@ -35,6 +36,8 @@ const cabins = (await getCollection('cabins')).sort((a, b) => a.data.order - b.d
   <HomeAbout locale={locale} />
 
   <CabinsSection locale={locale} cabins={cabins.slice(0, ROWS_SHOWN)} linkToAll />
+
+  <HomePhotoStrip locale={locale} />
 
   <HomeReviews locale={locale} />
 

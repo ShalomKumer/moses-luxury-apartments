@@ -103,6 +103,7 @@ export const en: Messages = {
     },
     cabinsHeading: 'The apartments',
     allApartments: 'All apartments',
+    strip: { heading: 'A look at the apartments', label: 'Photos of the apartments, scroll sideways' },
     moreApartments: {
       one: 'Show one more apartment',
       many: 'Show {count} more apartments',
