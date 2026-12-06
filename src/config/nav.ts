@@ -5,7 +5,7 @@
  * longer a link of the row but a button (`CONTACT_PATH`) at the far end of the header and at the foot of the phone's drawer.
  */
 export const NAV_ITEMS = [
-  { key: 'cabins', path: '/#cabins' },
+  { key: 'cabins', path: '/apartments' },
   { key: 'about', path: '/about' },
   { key: 'safed', path: '/safed' },
   { key: 'management', path: '/property-management' },

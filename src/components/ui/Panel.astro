@@ -1,0 +1,65 @@
+---
+/**
+ * A panel of the home page (the user, 2026-12-06): one part of the page on a ground of its own, as wide as the apartments' panel
+ * (the top photo's, `wide`, is wider), with a thin gold edge. The panel only draws the ground and the edge; the part inside keeps its
+ * own landmark, heading and spacing. The inner frame, the diamond and the four gold corners that stood here first were taken off at
+ * the user's word (2026-12-06); the ornaments left are the contour lines of "about us" and the reviews.
+ */
+interface Props {
+  /** The ground, every one a colour of the site: white, the band's cream, the pale gold, the sand, or the top photo's dark. */
+  tone: 'surface' | 'band' | 'gold' | 'sand' | 'photo';
+  /** The wider panel of the top photo. */
+  wide?: boolean;
+}
+
+const { tone, wide = false } = Astro.props;
+---
+
+<div class:list={['panel', `panel--${tone}`, { 'panel--wide': wide }]}>
+  <slot />
+</div>
+
+<style>
+  .panel {
+    /* the panel's own measures stay here and not in tokens.css, which every page loads: the apartment pages are at their budget */
+    --panel-width: var(--content-width);
+    --panel-width-wide: 84rem;
+    --panel-radius: 1.25rem;
+    /* the thin gold edge: the logo's gold, softened (no new colour) */
+    --color-panel-line: color-mix(in srgb, var(--color-accent) 60%, transparent);
+    --panel-ground: var(--color-surface);
+
+    position: relative;
+    inline-size: min(100% - 2rem, var(--panel-width));
+    margin-block: var(--space-6);
+    margin-inline: auto;
+    background: var(--panel-ground);
+    border: 1px solid var(--color-panel-line);
+    border-radius: var(--panel-radius);
+    overflow: clip;
+  }
+
+  .panel--wide {
+    inline-size: min(100% - 2rem, var(--panel-width-wide));
+  }
+
+  .panel--surface {
+    --panel-ground: var(--color-surface);
+  }
+
+  .panel--band {
+    --panel-ground: var(--color-band);
+  }
+
+  .panel--gold {
+    --panel-ground: var(--color-notice-bg);
+  }
+
+  .panel--sand {
+    --panel-ground: var(--color-sand);
+  }
+
+  .panel--photo {
+    --panel-ground: var(--color-scrim);
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+/**
+ * /apartments: every apartment as the same large rows with the photo carousel that the home page showed (the user, 2026-12-06),
+ * all of them open, one page of their own. The home page shows the first three and a link here.
+ */
+import { getCollection } from 'astro:content';
+import CabinsSection from '@components/home/CabinsSection.astro';
+import BaseLayout from '@components/layout/BaseLayout.astro';
+import Panel from '@components/ui/Panel.astro';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+const cabins = (await getCollection('cabins')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  locale={locale}
+  path="/apartments"
+  title={t.apartmentsPage.title}
+  description={t.apartmentsPage.description}
+>
+  <Panel tone="band">
+    <CabinsSection locale={locale} cabins={cabins} asPageHeading />
+  </Panel>
+</BaseLayout>

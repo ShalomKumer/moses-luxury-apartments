@@ -1,0 +1,68 @@
+---
+/**
+ * The apartments as large rows with the photo carousel (the section that stood on the home page until 2026-12-06, the user): the
+ * heading, the heart rule and the rows, unchanged. The home page shows its first three and a link to all of them; the
+ * "all apartments" page (`ApartmentsPage.astro`) shows every one and gives the heading its `<h1>` (the same look as the `<h2>`).
+ */
+import type { CollectionEntry } from 'astro:content';
+import ApartmentRows from '@components/cabin/ApartmentRows.astro';
+import RowCarouselScript from '@components/cabin/RowCarouselScript.astro';
+import HeartRule from '@components/ui/HeartRule.astro';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+import { localizedPath } from '@i18n/paths';
+
+interface Props {
+  locale: Locale;
+  /** The apartments to draw, in their order. */
+  cabins: CollectionEntry<'cabins'>[];
+  /** The page's own heading is this section's: the "all apartments" page has no other. */
+  asPageHeading?: boolean;
+  /** Draws the link to the page of all the apartments under the rows (the home page). */
+  linkToAll?: boolean;
+  /** Something hangs straight under the panel (the home page's photo strip): no space is left below it. */
+  attachedBelow?: boolean;
+}
+
+const { locale, cabins, asPageHeading = false, linkToAll = false, attachedBelow = false } = Astro.props;
+const t = getMessages(locale);
+const Heading = asPageHeading ? 'h1' : 'h2';
+---
+
+<section id="cabins" class:list={['section', { 'cabins--attached': attachedBelow }]} aria-labelledby="cabins-title">
+  <div class="container">
+    <Heading id="cabins-title" class:list={{ cabins__title: asPageHeading }}>
+      {t.home.cabinsHeading}
+    </Heading>
+    <HeartRule />
+    <ApartmentRows cabins={cabins} locale={locale} carousel reveal />
+    {linkToAll && (
+      <p class="cabins__all">
+        <a class="button" href={localizedPath('/apartments', locale)}>
+          {t.home.allApartments}
+        </a>
+      </p>
+    )}
+    <RowCarouselScript />
+  </div>
+</section>
+
+<style>
+  /* the panel around it (`Panel.astro`) gives the band ground; the photo strip hangs straight under the rows */
+  .cabins--attached {
+    /* a little air between the button and the photos hanging under it (the button is on the left, the user, 2026-12-06) */
+    padding-block-end: var(--space-6);
+  }
+
+  /* the page's heading looks exactly like the home page's section heading (an <h2> there) */
+  .cabins__title {
+    font-size: var(--text-xl);
+  }
+
+  .cabins__all {
+    display: flex;
+    /* on the left of the page, not the middle (the user, 2026-12-06), in both languages */
+    justify-content: left;
+    margin-block: var(--space-8) 0;
+  }
+</style>

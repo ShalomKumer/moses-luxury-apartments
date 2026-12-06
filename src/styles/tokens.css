@@ -26,6 +26,8 @@
   /* The tinted band under an apartment's details that holds the other apartments (docs/design/apartment.md). */
   --color-band: #f1ead9;
   --color-notice-bg: #fbefd0;
+  /* a sand between the band and the gold, the ground of the home page's last panel (the user, 2026-12-06: no blue there) */
+  --color-sand: #e6d3a8;
   --color-notice-text: #5a4300;
 
   --color-free-bg: #e4eddc;

@@ -38,14 +38,19 @@ const { about } = getMessages(locale).home;
     /* a sixth to a fifth taller than before (the user, 2026-12-02), and a quarter taller again (2026-12-05): measured at 375 px, the
        Hebrew block went from 449 to about 560 px */
     padding-block: calc(var(--space-8) * 3.7);
-    background: var(--color-surface);
-    border-block-end: 1px solid var(--color-border);
     text-align: center;
   }
 
   .home-about__inner {
     position: relative;
     max-inline-size: 44rem;
+  }
+
+  /* a tablet: a quarter taller, not a third (768 px: 367 to about 459 px; the phone's factor gave 483) */
+  @media (min-width: 48rem) {
+    .home-about {
+      padding-block: calc(var(--space-8) * 3.3);
+    }
   }
 
   /* on a computer: a wide block with more air and larger text, not a narrow column in the middle of a wide page */

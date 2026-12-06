@@ -213,3 +213,41 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 - **The first five apartment rows rise into place** when scrolled to, like "about us" (`data-reveal`); the folded rows open as before. With less motion asked for, the rows are drawn at once.
 
 **The pause button is removed (the user, 2026-12-05):** the carousel under each row has no pause button, for the keyboard or for anyone. The moving still stops while the pointer or the keyboard is on the row and does not start with "reduce motion"; the gap against WCAG 2.2.2 is recorded in `docs/compliance.md` (A5). This replaces the pause-button paragraphs above.
+
+**Two small changes (2026-12-06, from the review):** on a tablet (768 to 1023 px) the about block is a quarter taller too, by its own padding (about 459 px at 768 px); the apartment rows folded under "show more" rise into place when scrolled to, like the first five.
+
+## The apartments move to a page of their own (the user, 2026-12-06)
+
+- **The component is unchanged:** the heading, the heart rule, the large rows with the photo carousel and their rise into place stand exactly as they did, now in `CabinsSection.astro`. The page `/apartments` (and `/en/apartments`) shows all fourteen, all open; its heading is the page's `<h1>` with the same look the `<h2>` had on the home page.
+- **The home page** shows the first three apartments and, under them, a centred secondary button "לכל הדירות" / "All apartments" in the site's own button style. The "show more" fold is gone from the home page (it stays on an apartment's page and the landing page).
+- **Links:** "הדירות שלנו" in the menu and the footer, the "all apartments" link of an apartment page and the 404 page lead to `/apartments`. The old `/#all-cabins` address now only reaches the top of the home page.
+- **The booking request** on the home page still offers all the apartments.
+- **Size:** the page's code is about 98 KB and its total 977 KB of the 1,000 KB (photos are lazy and small). The apartment JSON-LD no longer repeats the summary (the meta description carries it) because the heaviest apartment page, Ahuzat HaMaayan, is at 999.8 of 1,000 KB.
+
+## The photo strip (the user, 2026-12-06)
+
+- **Where:** a new part between the apartments and "what the guests say", at the width of the page's container. The arrangement follows an example the user showed (the arrangement only, C5): one row of photos at one height, each at its own width (a portrait photo is narrow, a landscape one wide), no gaps and no rounded corners, the photos at the edges cut to show that there is more.
+- **Photos:** the nine of `src/config/home-strip.ts`, in the user's order. The height is 16rem on a phone, 48vw on a tablet and 34rem on a computer.
+- **How it moves:** by plain CSS scrolling, no script: a finger, the wheel and a trackpad; the row takes focus (a named region) and the arrow keys scroll it. It stops softly on a photo's start (`scroll-snap`, proximity). It does not move by itself.
+- **Weight:** a phone loads each photo's 640 px file, a wider screen the 960 px and larger ones (`<picture>`); the home page's total went from 367 to 913 KB of the 1,000 KB.
+
+## The strip drifts, the apartments get a band (the user, 2026-12-06, later)
+
+- **The strip moves by itself**, slowly and for ever (40 px a second, no wait between photos), like a carousel; there is no scrollbar. It still scrolls by finger, wheel and keyboard. It stands still under the pointer, while the keyboard or a finger is on it, off screen and in a hidden tab, and never starts for "reduce motion" or Save-Data. A hidden second copy of the set (added by `photo-strip.ts`, so the page and its weight hold each photo once) makes the loop seamless. **There is no pause button: a WCAG 2.2.2 gap, recorded in `docs/compliance.md` (A5), as for the apartments' carousel.**
+- **The apartments' section has a background of its own**, the band colour (`--color-band`), on the home page and on `/apartments`, and the photos hang straight under it with no gap, like the example the user showed.
+- **The button "all apartments"** is the gold filled button of the site's primary actions, instead of the blue outline.
+
+## The strip under the mouse, the panel layout (the user, 2026-12-06, last)
+
+- **One photo out:** the bedroom with the orange cushions (Villa B'Chaf-Hei no. 16) is no longer in the strip: eight photos.
+- **It does not stop under the mouse any more.** It stands still only while the keyboard is on it or a finger is on it, off screen and in a hidden tab (the docs/compliance.md A5 gap is the larger for it).
+- **The apartments are a panel, not a full-width band** (an example the user showed: every part of the page has its own background on the page's own): the band colour fills a panel as wide as the page's container, the page's background shows on both sides, and the strip hangs straight under the panel at the same width, with no gap.
+
+## The home page's panels (the user, 2026-12-06, after the strip)
+
+- **Each part of the home page is a panel on the cream page**, as wide as the apartments' panel (72rem); the top photo's panel is wider (84rem). The footer is not a panel and does not change. One `Panel.astro` draws the ground, a thin gold edge (`--color-panel-line`, the gold softened) and rounded corners; the part inside keeps its landmark, heading and spacing.
+- **The grounds, in order:** the top photo (dark), "about us" white (`--color-surface`), the apartments and the strip together on the band's cream (`--color-band`; the strip hangs under the rows inside the same panel), the guests' reviews on the pale gold (`--color-notice-bg`), the three points on a sand (`--color-sand`, `#e6d3a8`, new, between the band and the gold). The three points were blue for a few hours; the user did not want blue there, so the sand replaced it, with the blue headings and icons the other grounds use. `/apartments` also stands on one band panel.
+- **Ornaments:** the contour lines of "about us" and of the reviews stay. A gold inner frame, a diamond on the edge and four gold corners were tried and **taken off at the user's word the same day**; `home-panels.spec.ts` pins that none of them is there.
+- **The button "all apartments"** is on the left of the page (in both languages), not in the middle, with a little air between it and the strip.
+- **The header:** the small "בס"ד" line and the links are 0.6rem nearer (the bar is that much lower); the test `header-blessing.spec.ts` still shows the line covers nothing.
+- **Contrast:** `contrast.test.ts` pins text and the blue headings on the sand and on the pale gold.
