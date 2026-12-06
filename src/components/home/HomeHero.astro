@@ -1,6 +1,6 @@
 ---
 /**
- * The top of the home page: a photo across the full width, the headline over it on a dark plate (the logo's slogan under it
+ * The top of the home page: a photo across the width of its wide panel (`Panel.astro`, 84rem), the headline over it on a dark plate (the logo's slogan under it
  * was removed by the user, 2026-12-01), and the
  * booking-request bar (the slot) at its bottom. Text over the photo always sits on the plate (A1). On a phone the photo
  * has its own area (about 60% of the screen), the two lines sit on its bottom edge and the request card starts under it,
@@ -96,7 +96,7 @@ const t = getMessages(locale);
   @media (max-width: 47.99rem) {
     :global(html:lang(en)) .hero h1 {
       max-width: none;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
     }
   }
 

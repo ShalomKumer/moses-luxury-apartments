@@ -242,3 +242,12 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 - **One photo out:** the bedroom with the orange cushions (Villa B'Chaf-Hei no. 16) is no longer in the strip: eight photos.
 - **It does not stop under the mouse any more.** It stands still only while the keyboard is on it or a finger is on it, off screen and in a hidden tab (the docs/compliance.md A5 gap is the larger for it).
 - **The apartments are a panel, not a full-width band** (an example the user showed: every part of the page has its own background on the page's own): the band colour fills a panel as wide as the page's container, the page's background shows on both sides, and the strip hangs straight under the panel at the same width, with no gap.
+
+## The home page's panels (the user, 2026-12-06, after the strip)
+
+- **Each part of the home page is a panel on the cream page**, as wide as the apartments' panel (72rem); the top photo's panel is wider (84rem). The footer is not a panel and does not change. One `Panel.astro` draws the ground, a thin gold edge (`--color-panel-line`, the gold softened) and rounded corners; the part inside keeps its landmark, heading and spacing.
+- **The grounds, in order:** the top photo (dark), "about us" white (`--color-surface`), the apartments and the strip together on the band's cream (`--color-band`; the strip hangs under the rows inside the same panel), the guests' reviews on the pale gold (`--color-notice-bg`), the three points on a sand (`--color-sand`, `#e6d3a8`, new, between the band and the gold). The three points were blue for a few hours; the user did not want blue there, so the sand replaced it, with the blue headings and icons the other grounds use. `/apartments` also stands on one band panel.
+- **Ornaments:** the contour lines of "about us" and of the reviews stay. A gold inner frame, a diamond on the edge and four gold corners were tried and **taken off at the user's word the same day**; `home-panels.spec.ts` pins that none of them is there.
+- **The button "all apartments"** is on the left of the page (in both languages), not in the middle, with a little air between it and the strip.
+- **The header:** the small "בס"ד" line and the links are 0.6rem nearer (the bar is that much lower); the test `header-blessing.spec.ts` still shows the line covers nothing.
+- **Contrast:** `contrast.test.ts` pins text and the blue headings on the sand and on the pale gold.

@@ -49,6 +49,11 @@ const TEXT_PAIRS: [string, string][] = [
   ['on-blue', 'blue'],
   // the reviews page's source note: the Google link in the blue of Safed on a card (the user, 2026-12-04)
   ['blue', 'surface'],
+  // the home page's panels (the user, 2026-12-06): headings in the blue on the pale gold panel and on the band
+  ['blue', 'notice-bg'],
+  ['blue', 'band'],
+  ['text', 'sand'],
+  ['blue', 'sand'],
 ];
 
 /** Edges of controls and the focus ring: 3:1. */

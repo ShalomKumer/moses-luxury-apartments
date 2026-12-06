@@ -152,18 +152,21 @@ for (const { label, path, name, rtl } of [
   });
 }
 
-test('the apartments are a panel with the band colour as wide as the container, and the strip hangs straight under it', async ({
+test('the apartments and the strip share one band panel, and the strip hangs straight under the rows', async ({
   page,
 }) => {
   await page.goto('/');
-  const panel = page.locator('#cabins .cabins__panel');
+  const panel = page.locator('.panel--band').filter({ has: page.locator('#cabins') });
   await expect(panel).toHaveCSS('background-color', 'rgb(241, 234, 217)');
+  await expect(panel.locator('.photo-strip__track')).toHaveCount(1);
   const band = (await panel.boundingBox())!;
   const track = (await page.locator('.photo-strip__track').boundingBox())!;
-  // no gap under the panel, and the same width and place as the photos
-  expect(Math.abs(track.y - (band.y + band.height))).toBeLessThanOrEqual(1);
-  expect(Math.abs(track.x - band.x)).toBeLessThanOrEqual(1);
-  expect(Math.abs(track.width - band.width)).toBeLessThanOrEqual(1);
+  const cabins = (await page.locator('#cabins').boundingBox())!;
+  // only a little air (1.5rem) between the rows' section and the photos, and the photos lie inside the panel
+  expect(track.y - (cabins.y + cabins.height)).toBeGreaterThanOrEqual(0);
+  expect(track.y - (cabins.y + cabins.height)).toBeLessThanOrEqual(32);
+  expect(track.x).toBeGreaterThanOrEqual(band.x);
+  expect(track.x + track.width).toBeLessThanOrEqual(band.x + band.width);
   // the page's own background shows beside the panel
   const page_ = await page.evaluate(() => document.documentElement.clientWidth);
   expect(band.width).toBeLessThan(page_);
@@ -175,4 +178,16 @@ test('the button to all the apartments is the gold one', async ({ page }) => {
   const button = page.locator('#cabins .cabins__all a.button');
   await expect(button).toHaveCSS('background-color', 'rgb(201, 151, 44)');
   await expect(button).not.toHaveClass(/button--secondary/);
+});
+
+test('the button to all the apartments stands on the left of the page, not in the middle (the user, 2026-12-06)', async ({
+  page,
+}) => {
+  for (const path of ['/', '/en/']) {
+    await page.goto(path);
+    const button = (await page.locator('#cabins .cabins__all a.button').boundingBox())!;
+    const panel = (await page.locator('.panel--band').first().boundingBox())!;
+    const middle = panel.x + panel.width / 2;
+    expect(button.x + button.width).toBeLessThan(middle);
+  }
 });

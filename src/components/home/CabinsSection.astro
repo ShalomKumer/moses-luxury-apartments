@@ -30,7 +30,7 @@ const Heading = asPageHeading ? 'h1' : 'h2';
 ---
 
 <section id="cabins" class:list={['section', { 'cabins--attached': attachedBelow }]} aria-labelledby="cabins-title">
-  <div class="container cabins__panel">
+  <div class="container">
     <Heading id="cabins-title" class:list={{ cabins__title: asPageHeading }}>
       {t.home.cabinsHeading}
     </Heading>
@@ -48,16 +48,10 @@ const Heading = asPageHeading ? 'h1' : 'h2';
 </section>
 
 <style>
-  /* a panel of its own on the page's background, the band colour, as wide as the page's container (the user, 2026-12-06, after an
-     example: every part has its own background); the photo strip hangs straight under it */
-  .cabins__panel {
-    padding-block: var(--space-8);
-    padding-inline: var(--space-4);
-    background: var(--color-band);
-  }
-
+  /* the panel around it (`Panel.astro`) gives the band ground; the photo strip hangs straight under the rows */
   .cabins--attached {
-    padding-block-end: 0;
+    /* a little air between the button and the photos hanging under it (the button is on the left, the user, 2026-12-06) */
+    padding-block-end: var(--space-6);
   }
 
   /* the page's heading looks exactly like the home page's section heading (an <h2> there) */
@@ -67,7 +61,8 @@ const Heading = asPageHeading ? 'h1' : 'h2';
 
   .cabins__all {
     display: flex;
-    justify-content: center;
+    /* on the left of the page, not the middle (the user, 2026-12-06), in both languages */
+    justify-content: left;
     margin-block: var(--space-8) 0;
   }
 </style>

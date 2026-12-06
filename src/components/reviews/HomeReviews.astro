@@ -4,10 +4,12 @@
  * all of them (no source line here: the user removed it on 2026-12-03; it stays on /reviews). The three are the ones the
  * owner marked `featured`; with none marked the section is not drawn at all. The section is a fifth larger than the reviews
  * page's cards (`--review-scale`), with the soft contour lines in all four corners, and its content rises into place when
- * scrolled to, like "about us" (the user, 2026-12-03).
+ * scrolled to, like "about us" (the user, 2026-12-03). It stands on a pale gold panel (the user, 2026-12-06); the panel is drawn here and
+ * not by the page, so that with no featured review no empty panel is left.
  */
 import { getCollection } from 'astro:content';
 import ContourArt from '@components/ui/ContourArt.astro';
+import Panel from '@components/ui/Panel.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
 import { featuredReviews } from '@domain/reviews/featured-reviews';
 import { getMessages } from '@i18n/get-messages';
@@ -28,19 +30,21 @@ const ordered = featuredReviews(
 ---
 
 {ordered.length > 0 && (
-  <section class="section home-reviews" aria-labelledby="home-reviews-title">
-    <ContourArt corners="four" id="contour-lines-reviews" />
-    <div class="container home-reviews__inner" data-reveal>
-      <h2 id="home-reviews-title">{t.reviews.heading}</h2>
-      <HeartRule />
-      <ReviewGrid locale={locale} reviews={ordered} />
-      <p class="home-reviews__all">
-        <a class="button button--secondary" href={localizedPath('/reviews', locale)}>
-          {t.reviews.all}
-        </a>
-      </p>
-    </div>
-  </section>
+  <Panel tone="gold">
+    <section class="section home-reviews" aria-labelledby="home-reviews-title">
+      <ContourArt corners="four" id="contour-lines-reviews" />
+      <div class="container home-reviews__inner" data-reveal>
+        <h2 id="home-reviews-title">{t.reviews.heading}</h2>
+        <HeartRule />
+        <ReviewGrid locale={locale} reviews={ordered} />
+        <p class="home-reviews__all">
+          <a class="button button--secondary" href={localizedPath('/reviews', locale)}>
+            {t.reviews.all}
+          </a>
+        </p>
+      </div>
+    </section>
+  </Panel>
 )}
 
 <style>
@@ -49,8 +53,6 @@ const ordered = featuredReviews(
     position: relative;
     /* a fifth taller than the ordinary section */
     padding-block: calc(var(--space-8) * 1.2);
-    background: var(--color-band);
-    border-block-start: 1px solid var(--color-border);
     text-align: center;
   }
 
