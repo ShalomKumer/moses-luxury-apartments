@@ -213,3 +213,5 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 - **The first five apartment rows rise into place** when scrolled to, like "about us" (`data-reveal`); the folded rows open as before. With less motion asked for, the rows are drawn at once.
 
 **The pause button is removed (the user, 2026-12-05):** the carousel under each row has no pause button, for the keyboard or for anyone. The moving still stops while the pointer or the keyboard is on the row and does not start with "reduce motion"; the gap against WCAG 2.2.2 is recorded in `docs/compliance.md` (A5). This replaces the pause-button paragraphs above.
+
+**Two small changes (2026-12-06, from the review):** on a tablet (768 to 1023 px) the about block is a quarter taller too, by its own padding (about 459 px at 768 px); the apartment rows folded under "show more" rise into place when scrolled to, like the first five.

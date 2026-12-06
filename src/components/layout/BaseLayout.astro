@@ -22,9 +22,11 @@ interface Props {
   description?: string;
   /** True for a page that is not to be found by a search engine (the 404 page); it then has no canonical or sharing tags. */
   noindex?: boolean;
+  /** Structured data of the page itself (an apartment), written in the head. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { locale, path, title, documentTitle, description, noindex = false } = Astro.props;
+const { locale, path, title, documentTitle, description, noindex = false, jsonLd } = Astro.props;
 const t = getMessages(locale);
 const fullTitle =
   documentTitle ?? (title === t.brand.name ? title : fillTemplate(t.common.pageTitle, { title, site: t.brand.name }));
@@ -43,7 +45,14 @@ const pageDescription = description ?? t.brand.description;
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/heebo/heebo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/frank-ruhl-libre/frank-ruhl-libre.woff2" as="font" type="font/woff2" crossorigin />
-    <SeoHead locale={locale} path={path} title={fullTitle} description={pageDescription} noindex={noindex} />
+    <SeoHead
+      locale={locale}
+      path={path}
+      title={fullTitle}
+      description={pageDescription}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
     <title>{fullTitle}</title>
   </head>
   <body>

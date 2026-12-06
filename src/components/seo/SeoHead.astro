@@ -24,9 +24,11 @@ interface Props {
   description: string;
   /** True for a page that is not to be found by a search engine. */
   noindex?: boolean;
+  /** The page's own structured data (an apartment's page); the home page builds the business's here. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { locale, path, title, description, noindex = false } = Astro.props;
+const { locale, path, title, description, noindex = false, jsonLd } = Astro.props;
 const t = getMessages(locale);
 const canonical = absoluteUrl(SITE_URL, localizedPath(path, locale));
 const share = noindex
@@ -59,7 +61,7 @@ const lodging =
     : null;
 ---
 
-{lodging && <JsonLd data={lodging} />}
+{!noindex && (jsonLd ?? lodging) && <JsonLd data={(jsonLd ?? lodging)!} />}
 {noindex && <meta name="robots" content="noindex" />}
 {!noindex && <link rel="canonical" href={canonical} />}
 {!noindex && languageLinks(path).map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.url} />)}

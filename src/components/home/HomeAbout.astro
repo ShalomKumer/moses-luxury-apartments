@@ -48,6 +48,13 @@ const { about } = getMessages(locale).home;
     max-inline-size: 44rem;
   }
 
+  /* a tablet: a quarter taller, not a third (768 px: 367 to about 459 px; the phone's factor gave 483) */
+  @media (min-width: 48rem) {
+    .home-about {
+      padding-block: calc(var(--space-8) * 3.3);
+    }
+  }
+
   /* on a computer: a wide block with more air and larger text, not a narrow column in the middle of a wide page */
   @media (min-width: 64rem) {
     .home-about {
