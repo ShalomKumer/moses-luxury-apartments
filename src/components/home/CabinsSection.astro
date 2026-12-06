@@ -36,7 +36,7 @@ const Heading = asPageHeading ? 'h1' : 'h2';
     <ApartmentRows cabins={cabins} locale={locale} carousel reveal />
     {linkToAll && (
       <p class="cabins__all">
-        <a class="button button--secondary" href={localizedPath('/apartments', locale)}>
+        <a class="button" href={localizedPath('/apartments', locale)}>
           {t.home.allApartments}
         </a>
       </p>
@@ -46,6 +46,11 @@ const Heading = asPageHeading ? 'h1' : 'h2';
 </section>
 
 <style>
+  /* a background of its own, the band colour (the user, 2026-12-06): the photo strip below hangs from it */
+  #cabins {
+    background: var(--color-band);
+  }
+
   /* the page's heading looks exactly like the home page's section heading (an <h2> there) */
   .cabins__title {
     font-size: var(--text-xl);

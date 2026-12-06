@@ -2,7 +2,8 @@
 /**
  * A strip of chosen photos that scrolls sideways (the user, 2026-12-06; the arrangement follows an example the user showed, the
  * arrangement only: C5): one row of photos at a fixed height and their own widths, with the neighbours cut at the edges, no gaps.
- * Plain CSS scrolling, no script: a finger, the wheel or a trackpad moves it, and the keyboard once it is focused (the arrow keys).
+ * It scrolls by itself, slowly and for ever (`photo-strip.ts`, the user, 2026-12-06), and also by a finger, the wheel or a trackpad, and by
+ * the keyboard once it is focused (the arrow keys); without the script it is a plain scrolling row. There is no scrollbar.
  * A phone loads each photo's 640 px file; a wider screen the 960 px and larger ones (`<picture>`), so the page keeps its weight (rule 3).
  */
 import { getCollection } from 'astro:content';
@@ -35,7 +36,7 @@ const photos = pickStripPhotos(HOME_STRIP, (name) => byName.get(name)).map((phot
   <div class="container">
     {/* a scrolling box must take focus so the keyboard can move it (WCAG 2.1.1); it is named, and axe checks it */}
     {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
-    <div class="photo-strip__track" role="region" tabindex="0" aria-label={t.home.strip.label}>
+    <div class="photo-strip__track" role="region" tabindex="0" aria-label={t.home.strip.label} data-photo-strip>
       <ul role="list" class="photo-strip__list">
         {photos.map((photo) => (
           <li class="photo-strip__item">
@@ -57,17 +58,29 @@ const photos = pickStripPhotos(HOME_STRIP, (name) => byName.get(name)).map((phot
   </div>
 </section>
 
+<script>
+  import { initPhotoStrip } from './photo-strip';
+
+  initPhotoStrip();
+</script>
+
 <style>
   .photo-strip {
     --strip-height: clamp(16rem, 48vw, 34rem);
+    /* the photos hang straight from the band of the apartments above them (the user, 2026-12-06): no gap on top */
+    padding-block-start: 0;
   }
 
   /* the row scrolls inside the container: the photos at its edges are cut, which shows there is more */
   .photo-strip__track {
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
+    /* no scrollbar (the user, 2026-12-06): the row still scrolls by finger, wheel and keyboard */
+    scrollbar-width: none;
+  }
+
+  .photo-strip__track::-webkit-scrollbar {
+    display: none;
   }
 
   .photo-strip__list {
@@ -79,7 +92,6 @@ const photos = pickStripPhotos(HOME_STRIP, (name) => byName.get(name)).map((phot
 
   .photo-strip__item {
     flex: none;
-    scroll-snap-align: start;
   }
 
   .photo-strip__item picture,
