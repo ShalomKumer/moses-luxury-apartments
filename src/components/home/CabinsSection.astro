@@ -20,14 +20,16 @@ interface Props {
   asPageHeading?: boolean;
   /** Draws the link to the page of all the apartments under the rows (the home page). */
   linkToAll?: boolean;
+  /** Something hangs straight under the panel (the home page's photo strip): no space is left below it. */
+  attachedBelow?: boolean;
 }
 
-const { locale, cabins, asPageHeading = false, linkToAll = false } = Astro.props;
+const { locale, cabins, asPageHeading = false, linkToAll = false, attachedBelow = false } = Astro.props;
 const t = getMessages(locale);
 const Heading = asPageHeading ? 'h1' : 'h2';
 ---
 
-<section id="cabins" class="section" aria-labelledby="cabins-title">
+<section id="cabins" class:list={['section', { 'cabins--attached': attachedBelow }]} aria-labelledby="cabins-title">
   <div class="container">
     <Heading id="cabins-title" class:list={{ cabins__title: asPageHeading }}>
       {t.home.cabinsHeading}
@@ -46,9 +48,10 @@ const Heading = asPageHeading ? 'h1' : 'h2';
 </section>
 
 <style>
-  /* a background of its own, the band colour (the user, 2026-12-06): the photo strip below hangs from it */
-  #cabins {
-    background: var(--color-band);
+  /* the panel around it (`Panel.astro`) gives the band ground; the photo strip hangs straight under the rows */
+  .cabins--attached {
+    /* a little air between the button and the photos hanging under it (the button is on the left, the user, 2026-12-06) */
+    padding-block-end: var(--space-6);
   }
 
   /* the page's heading looks exactly like the home page's section heading (an <h2> there) */
@@ -58,7 +61,8 @@ const Heading = asPageHeading ? 'h1' : 'h2';
 
   .cabins__all {
     display: flex;
-    justify-content: center;
+    /* on the left of the page, not the middle (the user, 2026-12-06), in both languages */
+    justify-content: left;
     margin-block: var(--space-8) 0;
   }
 </style>

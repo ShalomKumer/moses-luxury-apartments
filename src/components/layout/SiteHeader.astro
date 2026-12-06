@@ -90,6 +90,9 @@ const home = localizedPath('/', locale);
     /* lower, towards the middle of the bar's height but still above it (the user, 2026-12-03): moved by a transform, so the
        bar is no taller and nothing under it shifts; the logo and the links start below this line */
     transform: translateY(0.75rem);
+    /* the bar's row rises under the line (the user, 2026-12-06: the line and the links were far apart, and the gap made the bar tall):
+       the line stays where it was and the bar is 0.6rem lower in height, the links as near to it as they can be without touching it */
+    margin-block-end: -0.6rem;
   }
 
   .site-header__inner {

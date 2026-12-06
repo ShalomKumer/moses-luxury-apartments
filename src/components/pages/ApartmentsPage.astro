@@ -6,6 +6,7 @@
 import { getCollection } from 'astro:content';
 import CabinsSection from '@components/home/CabinsSection.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
+import Panel from '@components/ui/Panel.astro';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 
@@ -24,5 +25,7 @@ const cabins = (await getCollection('cabins')).sort((a, b) => a.data.order - b.d
   title={t.apartmentsPage.title}
   description={t.apartmentsPage.description}
 >
-  <CabinsSection locale={locale} cabins={cabins} asPageHeading />
+  <Panel tone="band">
+    <CabinsSection locale={locale} cabins={cabins} asPageHeading />
+  </Panel>
 </BaseLayout>

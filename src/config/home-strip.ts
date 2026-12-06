@@ -12,13 +12,13 @@ export interface StripEntry {
   file: string;
 }
 
+/* Villa B'Chaf-Hei no. 16 (the bedroom with the orange cushions) was taken out by the user on 2026-12-06. */
 export const HOME_STRIP: readonly StripEntry[] = [
   { cabin: 'artist-estate', photo: 1, file: '/photos/artist-estate/photo-33-1280.webp' },
   { cabin: 'artist-estate', photo: 12, file: '/photos/artist-estate/photo-11-1280.webp' },
   { cabin: 'atzulat-hakikar-b', photo: 7, file: '/photos/atzulat-hakikar-b/photo-06-960.webp' },
   { cabin: 'tarpat-18', photo: 12, file: '/photos/tarpat-18/photo-12-960.webp' },
   { cabin: 'ahuzat-hamaayan', photo: 1, file: '/photos/ahuzat-hamaayan/photo-24-1280.webp' },
-  { cabin: 'villa-bechaf-hei', photo: 16, file: '/photos/villa-bechaf-hei/bedroom-twin-pillows-1280.webp' },
   { cabin: 'villa-bechaf-hei', photo: 19, file: '/photos/villa-bechaf-hei/bathroom-sink-1280.webp' },
   { cabin: 'nobility-1', photo: 1, file: '/photos/nobility-1/photo-04-1280.webp' },
   { cabin: 'tet-zayin-8', photo: 1, file: '/photos/tet-zayin-8/photo-05-1280.webp' },

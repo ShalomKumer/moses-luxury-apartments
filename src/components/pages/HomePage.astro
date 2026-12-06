@@ -1,7 +1,9 @@
 ---
 /**
- * Home: a full-width photo with the booking-request bar, a short "about us", the first three apartments as large rows and a link to
- * all of them, three guest reviews, three points, in one language (docs/design/home.md). The ways to reach the owner are in the footer.
+ * Home: a wide photo with the booking-request bar, a short "about us", the first three apartments as large rows and a link to
+ * all of them with a strip of photos hanging under them, three guest reviews, three points, in one language (docs/design/home.md).
+ * Every part stands on a panel of its own on the cream page (`Panel.astro`, the user, 2026-12-06); the footer is not one.
+ * The ways to reach the owner are in the footer.
  */
 import { getCollection } from 'astro:content';
 import BookingRequest from '@components/booking/BookingRequest.astro';
@@ -13,6 +15,7 @@ import HomePhotoStrip from '@components/home/HomePhotoStrip.astro';
 import HomePoints from '@components/home/HomePoints.astro';
 import BaseLayout from '@components/layout/BaseLayout.astro';
 import HomeReviews from '@components/reviews/HomeReviews.astro';
+import Panel from '@components/ui/Panel.astro';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 
@@ -29,17 +32,25 @@ const cabins = (await getCollection('cabins')).sort((a, b) => a.data.order - b.d
 ---
 
 <BaseLayout locale={locale} path="/" title={t.brand.name} documentTitle={t.brand.homeTitle}>
-  <HomeHero locale={locale} photo={toPagePhoto(cabins[0].data.photos[0], locale)}>
-    <BookingRequest locale={locale} cabins={cabins} />
-  </HomeHero>
+  <Panel tone="photo" wide>
+    <HomeHero locale={locale} photo={toPagePhoto(cabins[0].data.photos[0], locale)}>
+      <BookingRequest locale={locale} cabins={cabins} />
+    </HomeHero>
+  </Panel>
 
-  <HomeAbout locale={locale} />
+  <Panel tone="surface">
+    <HomeAbout locale={locale} />
+  </Panel>
 
-  <CabinsSection locale={locale} cabins={cabins.slice(0, ROWS_SHOWN)} linkToAll />
-
-  <HomePhotoStrip locale={locale} />
+  {/* the apartments and the strip under them share one panel: the photos hang straight from the rows */}
+  <Panel tone="band">
+    <CabinsSection locale={locale} cabins={cabins.slice(0, ROWS_SHOWN)} linkToAll attachedBelow />
+    <HomePhotoStrip locale={locale} />
+  </Panel>
 
   <HomeReviews locale={locale} />
 
-  <HomePoints locale={locale} />
+  <Panel tone="sand">
+    <HomePoints locale={locale} />
+  </Panel>
 </BaseLayout>

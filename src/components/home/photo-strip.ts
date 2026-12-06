@@ -1,8 +1,8 @@
 /**
  * The slow, continuous movement of the home page's photo strip (the user, 2026-12-06): the row of photos drifts toward its end at a
  * calm pace and goes round for ever, like a carousel, with no wait between photos. It works on the row's own scroll position, so a
- * finger, the wheel and the keyboard still move it; it stands still while the pointer or the keyboard is on it, while a finger is
- * on it, while it is off screen or the tab is hidden, and never starts when the visitor asked for less motion or less data. The
+ * finger, the wheel and the keyboard still move it; it goes on under the mouse (the user, 2026-12-06: it must not stop there), and
+ * stands still only while the keyboard is on it, while a finger is on it, while it is off screen or the tab is hidden, and never starts when the visitor asked for less motion or less data. The
  * page holds each photo once: this script adds a second, hidden copy of the set after the first so the loop has no seam, and
  * the copy loads the same files, which the browser already has.
  */
@@ -45,7 +45,7 @@ export function initPhotoStrip(): void {
   let position = Math.abs(track.scrollLeft);
   let last = 0;
   let frame = 0;
-  const holds = { pointer: false, focus: false, touch: false, hidden: false, away: true };
+  const holds = { focus: false, touch: false, hidden: false, away: true };
   const mayRun = () => !Object.values(holds).some(Boolean);
 
   const step = (now: number): void => {
@@ -75,10 +75,6 @@ export function initPhotoStrip(): void {
     refresh();
   };
 
-  track.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse' || event.pointerType === 'pen') hold('pointer', true);
-  });
-  track.addEventListener('pointerleave', () => hold('pointer', false));
   track.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'touch') hold('touch', true);
   });
