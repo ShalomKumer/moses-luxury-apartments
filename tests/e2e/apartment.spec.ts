@@ -210,7 +210,7 @@ for (const { base, label, position, home, all, hide } of PAGES) {
     test('the rest of the apartments open on this page, folded until asked, and nothing leaves the page (the user, 2026-11-19)', async ({
       page,
     }) => {
-      await page.goto(`${home}`);
+      await page.goto(`${home}apartments`);
       const total = await page.locator('#cabins .row').count();
       await page.goto(`${base}/artist-estate/`);
       const url = page.url();
@@ -239,19 +239,17 @@ for (const { base, label, position, home, all, hide } of PAGES) {
       expect(page.url()).toBe(url);
     });
 
-    test('the "All apartments" link at the top lands on the home page with every apartment already open', async ({
+    test('the "All apartments" link at the top leads to the page of all the apartments (the user, 2026-12-06)', async ({
       page,
     }) => {
       await page.goto(`${base}/artist-estate/`);
       const link = page.locator('.cabin__back a');
-      await expect(link).toHaveAttribute('href', `${home}#all-cabins`);
+      await expect(link).toHaveAttribute('href', `${home}apartments`);
       await link.click();
-      await expect(page).toHaveURL(new RegExp(`${home}#all-cabins$`));
+      await expect(page).toHaveURL(new RegExp(`${home}apartments/?$`));
       const total = await page.locator('#cabins .row').count();
-      await expect(page.locator('#cabins .more')).toHaveAttribute('open', '');
       await expect(page.locator('#cabins .row:visible')).toHaveCount(total);
-      // the page stands at the start of the list, so the heading is in view
-      await expect(page.locator('#cabins-title')).toBeInViewport();
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
 
     test('the fold opens from the keyboard', async ({ page }) => {

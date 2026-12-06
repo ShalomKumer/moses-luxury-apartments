@@ -215,3 +215,11 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 **The pause button is removed (the user, 2026-12-05):** the carousel under each row has no pause button, for the keyboard or for anyone. The moving still stops while the pointer or the keyboard is on the row and does not start with "reduce motion"; the gap against WCAG 2.2.2 is recorded in `docs/compliance.md` (A5). This replaces the pause-button paragraphs above.
 
 **Two small changes (2026-12-06, from the review):** on a tablet (768 to 1023 px) the about block is a quarter taller too, by its own padding (about 459 px at 768 px); the apartment rows folded under "show more" rise into place when scrolled to, like the first five.
+
+## The apartments move to a page of their own (the user, 2026-12-06)
+
+- **The component is unchanged:** the heading, the heart rule, the large rows with the photo carousel and their rise into place stand exactly as they did, now in `CabinsSection.astro`. The page `/apartments` (and `/en/apartments`) shows all fourteen, all open; its heading is the page's `<h1>` with the same look the `<h2>` had on the home page.
+- **The home page** shows the first three apartments and, under them, a centred secondary button "לכל הדירות" / "All apartments" in the site's own button style. The "show more" fold is gone from the home page (it stays on an apartment's page and the landing page).
+- **Links:** "הדירות שלנו" in the menu and the footer, the "all apartments" link of an apartment page and the 404 page lead to `/apartments`. The old `/#all-cabins` address now only reaches the top of the home page.
+- **The booking request** on the home page still offers all the apartments.
+- **Size:** the page's code is about 98 KB and its total 977 KB of the 1,000 KB (photos are lazy and small). The apartment JSON-LD no longer repeats the summary (the meta description carries it) because the heaviest apartment page, Ahuzat HaMaayan, is at 999.8 of 1,000 KB.

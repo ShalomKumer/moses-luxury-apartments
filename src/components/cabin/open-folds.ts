@@ -1,8 +1,7 @@
 /**
- * Opens every fold of the apartments (`details.more`) when the address asks for all of them: `#all-cabins`, which the "All
- * apartments" link of an apartment's page uses. The address names an empty anchor placed at the start of the list
- * (`HomePage.astro`), so the page stands at the list whatever happens here; without JavaScript the list simply arrives
- * closed. It reads the address and changes nothing stored. The plain `#cabins` address leaves the fold as it is.
+ * Opens every fold of the apartments (`details.more`) when the address asks for all of them: `#all-cabins`. No link of the site
+ * uses it since 2026-12-06 (the "All apartments" links lead to `/apartments`), and the home page has no anchor of that name
+ * now; it stays for an old link to an apartment page's folds. Without JavaScript the list simply arrives closed. It reads the address and changes nothing stored. The plain `#cabins` address leaves the fold as it is.
  */
 const ALL_APARTMENTS = '#all-cabins';
 

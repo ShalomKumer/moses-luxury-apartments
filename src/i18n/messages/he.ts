@@ -40,6 +40,12 @@ export const he = {
     breadcrumb: 'פירורי לחם',
     allCabins: 'כל הדירות',
   },
+  /** The page of all the apartments (the user, 2026-12-06): its tab title and its description. */
+  apartmentsPage: {
+    title: 'הדירות שלנו',
+    description:
+      'כל הדירות והצימרים של דירת מוזס בצפת: סוויטות זוגיות, בתי נופש ווילות, עם תמונות ופרטים והזמנה ישירה.',
+  },
   home: {
     request: {
       heading: 'בקשת הזמנה',
@@ -96,6 +102,8 @@ export const he = {
       more: 'עוד עלינו',
     },
     cabinsHeading: ' הדירות שלנו',
+    /** The link under the home page's three apartments (the user, 2026-12-06). */
+    allApartments: 'לכל הדירות',
     moreApartments: {
       one: 'הצגת דירה נוספת',
       many: 'הצגת עוד {count} דירות',

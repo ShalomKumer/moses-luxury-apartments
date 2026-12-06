@@ -307,10 +307,20 @@ for (const { label, home, nameKey } of [
       expect(await hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     });
 
-    test('lists the real apartments first, in their order', async ({ page }) => {
-      await page.goto(home);
+    // the home page shows the first three (the user, 2026-12-06); the page of all the apartments lists every one, in the same order
+    test('lists the real apartments first, in their order, on the page of all of them', async ({ page }) => {
+      await page.goto(`${home}apartments/`);
       const rows = page.locator('.row');
       for (const [index, apartment] of APARTMENTS.entries()) {
+        await expect(rows.nth(index)).toContainText(apartment[nameKey]);
+      }
+    });
+
+    test('shows the first three of them on the home page, in the same order', async ({ page }) => {
+      await page.goto(home);
+      const rows = page.locator('.row');
+      await expect(rows).toHaveCount(3);
+      for (const [index, apartment] of APARTMENTS.slice(0, 3).entries()) {
         await expect(rows.nth(index)).toContainText(apartment[nameKey]);
       }
     });

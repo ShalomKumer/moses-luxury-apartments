@@ -1,0 +1,59 @@
+---
+/**
+ * The apartments as large rows with the photo carousel (the section that stood on the home page until 2026-12-06, the user): the
+ * heading, the heart rule and the rows, unchanged. The home page shows its first three and a link to all of them; the
+ * "all apartments" page (`ApartmentsPage.astro`) shows every one and gives the heading its `<h1>` (the same look as the `<h2>`).
+ */
+import type { CollectionEntry } from 'astro:content';
+import ApartmentRows from '@components/cabin/ApartmentRows.astro';
+import RowCarouselScript from '@components/cabin/RowCarouselScript.astro';
+import HeartRule from '@components/ui/HeartRule.astro';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+import { localizedPath } from '@i18n/paths';
+
+interface Props {
+  locale: Locale;
+  /** The apartments to draw, in their order. */
+  cabins: CollectionEntry<'cabins'>[];
+  /** The page's own heading is this section's: the "all apartments" page has no other. */
+  asPageHeading?: boolean;
+  /** Draws the link to the page of all the apartments under the rows (the home page). */
+  linkToAll?: boolean;
+}
+
+const { locale, cabins, asPageHeading = false, linkToAll = false } = Astro.props;
+const t = getMessages(locale);
+const Heading = asPageHeading ? 'h1' : 'h2';
+---
+
+<section id="cabins" class="section" aria-labelledby="cabins-title">
+  <div class="container">
+    <Heading id="cabins-title" class:list={{ cabins__title: asPageHeading }}>
+      {t.home.cabinsHeading}
+    </Heading>
+    <HeartRule />
+    <ApartmentRows cabins={cabins} locale={locale} carousel reveal />
+    {linkToAll && (
+      <p class="cabins__all">
+        <a class="button button--secondary" href={localizedPath('/apartments', locale)}>
+          {t.home.allApartments}
+        </a>
+      </p>
+    )}
+    <RowCarouselScript />
+  </div>
+</section>
+
+<style>
+  /* the page's heading looks exactly like the home page's section heading (an <h2> there) */
+  .cabins__title {
+    font-size: var(--text-xl);
+  }
+
+  .cabins__all {
+    display: flex;
+    justify-content: center;
+    margin-block: var(--space-8) 0;
+  }
+</style>

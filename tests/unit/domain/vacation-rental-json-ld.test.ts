@@ -4,7 +4,6 @@ import { serializeJsonLd } from '@domain/seo/lodging-json-ld';
 
 const INPUT = {
   name: 'אחוזת האמן',
-  description: 'וילה בצפת',
   url: 'https://www.example.com/cabins/artist-estate',
   image: 'https://www.example.com/photos/artist-estate/photo-33-1280.webp',
   address: 'רחוב יז 8, צפת',
@@ -39,7 +38,6 @@ describe('buildVacationRentalJsonLd (E5)', () => {
       name: INPUT.name,
       url: INPUT.url,
       image: INPUT.image,
-      description: INPUT.description,
     });
     expect(data.address).toEqual({
       '@type': 'PostalAddress',
@@ -59,6 +57,10 @@ describe('buildVacationRentalJsonLd (E5)', () => {
     const features = (data.containsPlace as { amenityFeature: { name: string; value: boolean }[] }).amenityFeature;
     expect(features.map((feature) => feature.name)).toEqual(['Wi-Fi', 'ג׳קוזי']);
     expect(features.every((feature) => feature.value === true)).toBe(true);
+  });
+
+  it('does not repeat the summary: the page’s meta description carries it', () => {
+    expect(data).not.toHaveProperty('description');
   });
 
   it('claims no rating, review, price, offer or availability (H1, H2)', () => {

@@ -45,13 +45,13 @@ test('every page ends with the footer: phone, WhatsApp, email, links and the but
       await expect(footer.locator(`nav a[href="${base}/${page_}"]`), `${path} ${page_}`).toHaveCount(1);
     }
     // the user removed the "all apartments" button (2026-12-01), and asked for "our apartments" among the site's links
-    await expect(footer.locator('a.button[href$="#cabins"]'), path).toHaveCount(0);
-    const apartments = footer.locator(`nav a[href="${base}/#cabins"]`);
+    await expect(footer.locator('a.button[href$="/apartments"]'), path).toHaveCount(0);
+    const apartments = footer.locator(`nav a[href="${base}/apartments"]`);
     await expect(apartments, path).toHaveText(base ? 'Our Apartments' : 'הדירות שלנו');
     // first in its list, as in the menu at the top
     await expect(footer.locator('nav ul').first().locator('a').first(), path).toHaveAttribute(
       'href',
-      `${base}/#cabins`,
+      `${base}/apartments`,
     );
     // the same footer everywhere, its form included (the user, 2026-12-01); the property page adds its owners' block
     await expect(footer.locator('form'), path).toHaveCount(1);

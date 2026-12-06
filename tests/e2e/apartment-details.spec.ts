@@ -91,7 +91,7 @@ for (const language of LANGUAGES) {
     });
 
     for (const [where, path] of [
-      ['the home page', home],
+      ['the page of all the apartments', `${home}apartments`],
       ['an apartment page’s other apartments', apartment],
     ]) {
       test(`the name in every row of ${where} leads where its button leads`, async ({ page }) => {
@@ -108,7 +108,7 @@ for (const language of LANGUAGES) {
     }
 
     test('pressing a name opens that apartment', async ({ page }) => {
-      await page.goto(home);
+      await page.goto(`${home}apartments`);
       const link = page.locator('#cabins .row h3 a').first();
       const name = await link.innerText();
       await link.click();

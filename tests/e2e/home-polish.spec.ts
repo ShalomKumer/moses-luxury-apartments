@@ -61,7 +61,7 @@ test.describe('the home page’s motion', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
     const rows = page.locator('#cabins .container > .rows > li[data-reveal]');
-    expect(await rows.count()).toBeGreaterThanOrEqual(5);
+    expect(await rows.count()).toBeGreaterThanOrEqual(3);
     for (const row of await rows.all()) {
       await row.scrollIntoViewIfNeeded();
       await expect(row).toHaveAttribute('data-revealed', '');
@@ -75,18 +75,6 @@ test.describe('the home page’s motion', () => {
     await expect(first).toHaveCSS('opacity', '1');
     await expect(first).toHaveCSS('transform', 'none');
   });
-});
-
-test('the folded rows rise into place too, once "show more" is opened (the user, 2026-12-05)', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const folded = page.locator('#cabins details.more .rows > li[data-reveal]');
-  expect(await folded.count()).toBeGreaterThanOrEqual(1);
-  await page.locator('#cabins details.more > summary').click();
-  for (const row of await folded.all()) {
-    await row.scrollIntoViewIfNeeded();
-    await expect(row).toHaveAttribute('data-revealed', '');
-  }
 });
 
 test('on a tablet the about block is a quarter taller, not a third (768 px: about 459 px)', async ({ page }) => {

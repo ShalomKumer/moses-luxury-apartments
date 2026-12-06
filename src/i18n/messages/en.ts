@@ -41,6 +41,11 @@ export const en: Messages = {
     breadcrumb: 'Breadcrumb',
     allCabins: 'All apartments',
   },
+  apartmentsPage: {
+    title: 'Our Apartments',
+    description:
+      'All the apartments of Moses Luxury Apartments in Safed: romantic suites, holiday homes and villas, with photos, details and direct booking.',
+  },
   home: {
     request: {
       heading: 'Booking request',
@@ -97,6 +102,7 @@ export const en: Messages = {
       more: 'More about us',
     },
     cabinsHeading: 'The apartments',
+    allApartments: 'All apartments',
     moreApartments: {
       one: 'Show one more apartment',
       many: 'Show {count} more apartments',

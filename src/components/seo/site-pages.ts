@@ -12,5 +12,5 @@ export async function listSitePaths(): Promise<string[]> {
   const info = (await getCollection('pages')).filter((page) => page.id.startsWith('he/'));
   const texts = [...info, ...legal].map((page) => `/${page.id.split('/')[1]}`);
   const reviews = (await getCollection('reviews')).length > 0 ? ['/reviews'] : [];
-  return ['/', ...cabins.map((cabin) => `/cabins/${cabin.id}`), ...texts, ...reviews];
+  return ['/', '/apartments', ...cabins.map((cabin) => `/cabins/${cabin.id}`), ...texts, ...reviews];
 }
