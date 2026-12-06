@@ -35,7 +35,7 @@ const cabins = (await getCollection('cabins')).sort((a, b) => a.data.order - b.d
 
   <HomeAbout locale={locale} />
 
-  <CabinsSection locale={locale} cabins={cabins.slice(0, ROWS_SHOWN)} linkToAll />
+  <CabinsSection locale={locale} cabins={cabins.slice(0, ROWS_SHOWN)} linkToAll attachedBelow />
 
   <HomePhotoStrip locale={locale} />
 

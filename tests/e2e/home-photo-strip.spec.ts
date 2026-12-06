@@ -1,4 +1,4 @@
-// The strip of chosen photos between the apartments and the reviews (the user, 2026-12-06): nine photos in the user's order, at one
+// The strip of chosen photos between the apartments and the reviews (the user, 2026-12-06): eight photos in the user's order, at one
 // height with their own widths, scrolling sideways by finger, wheel and keyboard, with no script; a phone loads the 640 px files.
 import { expect, test } from '@playwright/test';
 
@@ -9,7 +9,6 @@ const FILES = [
   'atzulat-hakikar-b/photo-06',
   'tarpat-18/photo-12',
   'ahuzat-hamaayan/photo-24',
-  'villa-bechaf-hei/bedroom-twin-pillows',
   'villa-bechaf-hei/bathroom-sink',
   'nobility-1/photo-04',
   'tet-zayin-8/photo-05',
@@ -127,15 +126,16 @@ for (const { label, path, name, rtl } of [
       expect(rtl ? moved < 0 : moved > 0).toBe(true);
     });
 
-    test('stands still under the pointer', async ({ page }) => {
+    test('goes on drifting under the pointer (the user, 2026-12-06: it must not stop there)', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto(path);
       const strip = page.getByRole('region', { name });
       await strip.scrollIntoViewIfNeeded();
       await strip.hover();
-      const held = await strip.evaluate((node) => node.scrollLeft);
-      await page.waitForTimeout(1500);
-      expect(Math.abs((await strip.evaluate((node) => node.scrollLeft)) - held)).toBeLessThanOrEqual(2);
+      const start = await strip.evaluate((node) => node.scrollLeft);
+      await expect
+        .poll(async () => Math.abs((await strip.evaluate((node) => node.scrollLeft)) - start), { timeout: 5000 })
+        .toBeGreaterThan(20);
     });
 
     test('does not move by itself when less motion is asked for, and adds no copy', async ({ page }) => {
@@ -152,15 +152,22 @@ for (const { label, path, name, rtl } of [
   });
 }
 
-test('the apartments have a band background of their own and the strip hangs straight under it, with no gap', async ({
+test('the apartments are a panel with the band colour as wide as the container, and the strip hangs straight under it', async ({
   page,
 }) => {
   await page.goto('/');
-  const cabins = page.locator('#cabins');
-  await expect(cabins).toHaveCSS('background-color', 'rgb(241, 234, 217)');
-  const band = (await cabins.boundingBox())!;
+  const panel = page.locator('#cabins .cabins__panel');
+  await expect(panel).toHaveCSS('background-color', 'rgb(241, 234, 217)');
+  const band = (await panel.boundingBox())!;
   const track = (await page.locator('.photo-strip__track').boundingBox())!;
+  // no gap under the panel, and the same width and place as the photos
   expect(Math.abs(track.y - (band.y + band.height))).toBeLessThanOrEqual(1);
+  expect(Math.abs(track.x - band.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(track.width - band.width)).toBeLessThanOrEqual(1);
+  // the page's own background shows beside the panel
+  const page_ = await page.evaluate(() => document.documentElement.clientWidth);
+  expect(band.width).toBeLessThan(page_);
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 248, 243)');
 });
 
 test('the button to all the apartments is the gold one', async ({ page }) => {

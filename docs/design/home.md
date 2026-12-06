@@ -236,3 +236,9 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 - **The strip moves by itself**, slowly and for ever (40 px a second, no wait between photos), like a carousel; there is no scrollbar. It still scrolls by finger, wheel and keyboard. It stands still under the pointer, while the keyboard or a finger is on it, off screen and in a hidden tab, and never starts for "reduce motion" or Save-Data. A hidden second copy of the set (added by `photo-strip.ts`, so the page and its weight hold each photo once) makes the loop seamless. **There is no pause button: a WCAG 2.2.2 gap, recorded in `docs/compliance.md` (A5), as for the apartments' carousel.**
 - **The apartments' section has a background of its own**, the band colour (`--color-band`), on the home page and on `/apartments`, and the photos hang straight under it with no gap, like the example the user showed.
 - **The button "all apartments"** is the gold filled button of the site's primary actions, instead of the blue outline.
+
+## The strip under the mouse, the panel layout (the user, 2026-12-06, last)
+
+- **One photo out:** the bedroom with the orange cushions (Villa B'Chaf-Hei no. 16) is no longer in the strip: eight photos.
+- **It does not stop under the mouse any more.** It stands still only while the keyboard is on it or a finger is on it, off screen and in a hidden tab (the docs/compliance.md A5 gap is the larger for it).
+- **The apartments are a panel, not a full-width band** (an example the user showed: every part of the page has its own background on the page's own): the band colour fills a panel as wide as the page's container, the page's background shows on both sides, and the strip hangs straight under the panel at the same width, with no gap.
