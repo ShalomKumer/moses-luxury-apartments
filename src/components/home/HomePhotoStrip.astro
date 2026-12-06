@@ -1,0 +1,95 @@
+---
+/**
+ * A strip of chosen photos that scrolls sideways (the user, 2026-12-06; the arrangement follows an example the user showed, the
+ * arrangement only: C5): one row of photos at a fixed height and their own widths, with the neighbours cut at the edges, no gaps.
+ * Plain CSS scrolling, no script: a finger, the wheel or a trackpad moves it, and the keyboard once it is focused (the arrow keys).
+ * A phone loads each photo's 640 px file; a wider screen the 960 px and larger ones (`<picture>`), so the page keeps its weight (rule 3).
+ */
+import { getCollection } from 'astro:content';
+import { toPagePhoto } from '@components/cabin/cabin-photo';
+import { HOME_STRIP } from '@config/home-strip';
+import { pickStripPhotos } from '@domain/photos/strip-photos';
+import { getMessages } from '@i18n/get-messages';
+import type { Locale } from '@i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+/** The photo's height on a wide screen in pixels (34rem): the width a picture needs there is this times its proportions. */
+const WIDE_HEIGHT_PX = 544;
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+const cabins = await getCollection('cabins');
+const byName = new Map(cabins.map((cabin) => [cabin.id, cabin.data.photos]));
+const photos = pickStripPhotos(HOME_STRIP, (name) => byName.get(name)).map((photo) => {
+  const page = toPagePhoto(photo, locale);
+  // the files wider than the smallest, for a screen that is not a phone's
+  const wide = (page.srcset ?? '').split(', ').slice(1).join(', ');
+  return { ...page, wide: wide || page.full, sizes: `${Math.round((WIDE_HEIGHT_PX * page.width) / page.height)}px` };
+});
+---
+
+<section class="section photo-strip" aria-label={t.home.strip.heading}>
+  <div class="container">
+    {/* a scrolling box must take focus so the keyboard can move it (WCAG 2.1.1); it is named, and axe checks it */}
+    {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
+    <div class="photo-strip__track" role="region" tabindex="0" aria-label={t.home.strip.label}>
+      <ul role="list" class="photo-strip__list">
+        {photos.map((photo) => (
+          <li class="photo-strip__item">
+            <picture>
+              <source media="(min-width: 48rem)" srcset={photo.wide} sizes={photo.sizes} />
+              <img
+                src={photo.small}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .photo-strip {
+    --strip-height: clamp(16rem, 48vw, 34rem);
+  }
+
+  /* the row scrolls inside the container: the photos at its edges are cut, which shows there is more */
+  .photo-strip__track {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  .photo-strip__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .photo-strip__item {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .photo-strip__item picture,
+  .photo-strip__item img {
+    display: block;
+  }
+
+  .photo-strip__item img {
+    block-size: var(--strip-height);
+    inline-size: auto;
+    max-inline-size: none;
+  }
+</style>
