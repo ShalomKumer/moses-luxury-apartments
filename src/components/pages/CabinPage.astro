@@ -17,9 +17,14 @@ import { toPagePhoto } from '@components/cabin/cabin-photo';
 import BaseLayout from '@components/layout/BaseLayout.astro';
 import HeartRule from '@components/ui/HeartRule.astro';
 import Prose from '@components/ui/Prose.astro';
+import { highlightLabel, orderHighlights } from '@domain/apartments/highlights';
 import { nextApartments } from '@domain/apartments/next-apartments';
+import { absoluteUrl } from '@domain/seo/absolute-url';
+import { buildVacationRentalJsonLd } from '@domain/seo/vacation-rental-json-ld';
 import { fillTemplate } from '@domain/text/fill-template';
 import { splitParagraphs } from '@domain/text/paragraphs';
+import { SITE } from '@config/site';
+import { SITE_URL } from '@config/site-url';
 import { getMessages } from '@i18n/get-messages';
 import type { Locale } from '@i18n/locales';
 import { localizedPath } from '@i18n/paths';
@@ -40,6 +45,18 @@ const name = pick(cabin.data.name, locale);
 const summary = pick(cabin.data.summary, locale);
 const metaTitle = fillTemplate(t.cabin.metaTitle, { name });
 const metaDescription = `${summary} ${t.cabin.metaTail}`;
+const jsonLd = buildVacationRentalJsonLd({
+  name,
+  description: summary,
+  url: absoluteUrl(SITE_URL, localizedPath(`/cabins/${cabin.id}`, locale)),
+  image: absoluteUrl(SITE_URL, cabin.data.photos[0].src),
+  address: pick(cabin.data.address, locale),
+  country: SITE.address.country,
+  maxGuests,
+  bedrooms,
+  bathrooms,
+  amenities: orderHighlights(highlights).map((item) => highlightLabel(item, t.facts.highlights)),
+});
 const paragraphs = splitParagraphs(pick(cabin.data.description, locale));
 const features = cabin.data.features.map((feature) => pick(feature, locale));
 const photos = cabin.data.photos.map((photo) => toPagePhoto(photo, locale));
@@ -49,7 +66,13 @@ const others = ordered.slice(0, OTHERS_SHOWN);
 const folded = ordered.slice(OTHERS_SHOWN);
 ---
 
-<BaseLayout locale={locale} path={`/cabins/${cabin.id}`} title={metaTitle} description={metaDescription}>
+<BaseLayout
+  locale={locale}
+  path={`/cabins/${cabin.id}`}
+  title={metaTitle}
+  description={metaDescription}
+  jsonLd={jsonLd}
+>
   <div class="container section cabin">
     <nav aria-label={t.nav.breadcrumb} class="cabin__back">
       <a href={`${localizedPath('/', locale)}#all-cabins`}>{t.nav.allCabins}</a>

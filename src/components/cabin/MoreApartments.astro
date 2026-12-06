@@ -22,9 +22,11 @@ interface Props {
   label?: string;
   /** Rows with a carousel of photos (the home page only). */
   carousel?: boolean;
+  /** The rows rise into place when scrolled to (the home page). */
+  reveal?: boolean;
 }
 
-const { cabins, locale, start, label: closedLabel, carousel = false } = Astro.props;
+const { cabins, locale, start, label: closedLabel, carousel = false, reveal = false } = Astro.props;
 const t = getMessages(locale).home.moreApartments;
 const label = closedLabel ?? (cabins.length === 1 ? t.one : fillTemplate(t.many, { count: cabins.length }));
 ---
@@ -39,7 +41,7 @@ const label = closedLabel ?? (cabins.length === 1 ? t.one : fillTemplate(t.many,
       </span>
     </summary>
     <div class="more__rows">
-      <ApartmentRows cabins={cabins} locale={locale} start={start} carousel={carousel} />
+      <ApartmentRows cabins={cabins} locale={locale} start={start} carousel={carousel} reveal={reveal} />
     </div>
   </details>
 )}

@@ -46,7 +46,7 @@ const { shown, rest } = splitList(cabins, ROWS_SHOWN);
       <h2 id="cabins-title">{t.home.cabinsHeading}</h2>
       <HeartRule />
       <ApartmentRows cabins={shown} locale={locale} carousel reveal />
-      <MoreApartments cabins={rest} locale={locale} start={shown.length} carousel />
+      <MoreApartments cabins={rest} locale={locale} start={shown.length} carousel reveal />
       <RowCarouselScript />
     </div>
   </section>
