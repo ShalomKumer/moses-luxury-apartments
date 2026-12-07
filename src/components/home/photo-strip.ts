@@ -57,7 +57,7 @@ export function initPhotoStrip(): void {
     if (Math.abs(actual - Math.floor(position)) > 2) position = foldStripPosition(actual, loopWidth);
     position = nextStripPosition(position, last === 0 ? 0 : now - last, loopWidth);
     last = now;
-    // a row can only scroll by whole pixels, and at 40 px a second that is a pixel in one frame and none in the next, which looks
+    // a row can only scroll by whole pixels, and at 40 px a second (44 now) that is a pixel in one frame and none in the next, which looks
     // like a stutter (measured: a third of the frames stood still): the whole pixels go to the scroll, the rest of a pixel to a
     // transform, which is drawn exactly, so the picture moves a little every frame
     const whole = Math.floor(position);

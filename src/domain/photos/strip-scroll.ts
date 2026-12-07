@@ -1,5 +1,5 @@
-/** How far the strip moves each second, in pixels: a calm pace (the user, 2026-12-06). */
-export const STRIP_SPEED_PX_PER_S = 40;
+/** How far the strip moves each second, in pixels: a calm pace (the user, 2026-12-06: 40, then a tenth faster, 44, after the strip moved smoothly). */
+export const STRIP_SPEED_PX_PER_S = 44;
 
 /** The longest time one step counts, in milliseconds: after a late frame (a busy page, a picture being drawn) the row goes on from where it was at its own pace instead of leaping to catch up. */
 export const STRIP_MAX_STEP_MS = 50;

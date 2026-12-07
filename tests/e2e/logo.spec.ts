@@ -4,9 +4,9 @@
 import { expect, test } from '@playwright/test';
 
 const PAGES = [
-  { label: 'Hebrew home', path: '/', alt: 'דירת מוזס, Moses Luxury Apartments' },
+  { label: 'Hebrew home', path: '/', alt: 'דירות מוזס, Moses Luxury Apartments' },
   { label: 'English home', path: '/en/', alt: 'Moses Luxury Apartments' },
-  { label: 'a Hebrew apartment', path: '/cabins/nobility-1/', alt: 'דירת מוזס, Moses Luxury Apartments' },
+  { label: 'a Hebrew apartment', path: '/cabins/nobility-1/', alt: 'דירות מוזס, Moses Luxury Apartments' },
   { label: 'an English apartment', path: '/en/cabins/nobility-1/', alt: 'Moses Luxury Apartments' },
 ];
 

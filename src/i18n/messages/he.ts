@@ -7,14 +7,14 @@ export const he = {
   /** The offer shown on the English page to a visitor whose browser prefers Hebrew (written in Hebrew, for that visitor). */
   languageOffer: { label: 'הצעת שפה', message: 'האתר זמין גם בעברית', close: 'סגירה' },
   brand: {
-    name: 'דירת מוזס',
+    name: 'דירות מוזס',
     /** The logo's own line (the owner's words). */
     tagline: 'דירות יוקרה בלב העיר העתיקה צפת',
     /** The home page's tab and search title (the user, 2026-12-04): invisible on the page, it carries the words people search for. */
-    homeTitle: 'צימרים בצפת | דירת מוזס – דירות יוקרה בעיר העתיקה',
+    homeTitle: 'צימרים בצפת | דירות מוזס – האתר הרשמי',
     description:
-      'דירת מוזס: צימרים ודירות נופש יוקרתיות בלב העיר העתיקה בצפת. תמונות ופרטים, והזמנה ישירה בוואטסאפ או במייל.',
-    logoAlt: 'דירת מוזס, Moses Luxury Apartments',
+      'האתר הרשמי של דירות מוזס: צימרים ודירות נופש יוקרתיות בלב העיר העתיקה בצפת. תמונות ופרטים, והזמנה ישירה בוואטסאפ או במייל.',
+    logoAlt: 'דירות מוזס, Moses Luxury Apartments',
     /** The small line at the top of the bar, centred (the user, 2026-12-03). */
     blessing: 'בס"ד',
   },
@@ -44,7 +44,7 @@ export const he = {
   apartmentsPage: {
     title: 'הדירות שלנו',
     description:
-      'כל הדירות והצימרים של דירת מוזס בצפת: סוויטות זוגיות, בתי נופש ווילות, עם תמונות ופרטים והזמנה ישירה.',
+      'כל הדירות והצימרים של דירות מוזס בצפת: סוויטות זוגיות, בתי נופש ווילות, עם תמונות ופרטים והזמנה ישירה.',
   },
   home: {
     request: {
@@ -163,7 +163,7 @@ export const he = {
     metaTitle: '{name} – צימר בצפת',
     metaTail: 'צימר בצפת, הזמנה ישירה.',
     /** The link that shares an apartment's page on WhatsApp (the user, 2026-12-05); the message has the {name} and {url} slots. */
-    share: { label: 'שלחו את הדירה בוואטסאפ', message: '{name} – דירת מוזס, צפת\n{url}' },
+    share: { label: 'שלחו את הדירה בוואטסאפ', message: '{name} – דירות מוזס, צפת\n{url}' },
     details: 'לפרטים והזמנה',
     about: 'על הדירה',
     more: 'דירות נוספות',
@@ -277,7 +277,7 @@ export const he = {
     pagesHeading: 'באתר',
     navLabel: 'קישורי האתר',
     legalHeading: 'מידע ומדיניות',
-    line: 'דירת מוזס – צימרים ודירות נופש בלב העיר העתיקה בצפת.',
+    line: 'דירות מוזס – צימרים ודירות נופש בלב העיר העתיקה בצפת.',
   },
   legal: {
     draft: 'טיוטה.',
