@@ -33,28 +33,26 @@ const photos = pickStripPhotos(HOME_STRIP, (name) => byName.get(name)).map((phot
 ---
 
 <section class="section photo-strip" aria-label={t.home.strip.heading}>
-  <div class="container">
-    {/* a scrolling box must take focus so the keyboard can move it (WCAG 2.1.1); it is named, and axe checks it */}
-    {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
-    <div class="photo-strip__track" role="region" tabindex="0" aria-label={t.home.strip.label} data-photo-strip>
-      <ul role="list" class="photo-strip__list">
-        {photos.map((photo) => (
-          <li class="photo-strip__item">
-            <picture>
-              <source media="(min-width: 48rem)" srcset={photo.wide} sizes={photo.sizes} />
-              <img
-                src={photo.small}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </li>
-        ))}
-      </ul>
-    </div>
+  {/* a scrolling box must take focus so the keyboard can move it (WCAG 2.1.1); it is named, and axe checks it */}
+  {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
+  <div class="photo-strip__track" role="region" tabindex="0" aria-label={t.home.strip.label} data-photo-strip>
+    <ul role="list" class="photo-strip__list">
+      {photos.map((photo) => (
+        <li class="photo-strip__item">
+          <picture>
+            <source media="(min-width: 48rem)" srcset={photo.wide} sizes={photo.sizes} />
+            <img
+              src={photo.small}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -67,11 +65,12 @@ const photos = pickStripPhotos(HOME_STRIP, (name) => byName.get(name)).map((phot
 <style>
   .photo-strip {
     --strip-height: clamp(16rem, 48vw, 34rem);
-    /* the photos hang straight from the band of the apartments above them (the user, 2026-12-06): no gap on top */
-    padding-block-start: 0;
+    /* the photos run from one edge of their panel to the other and down to its bottom edge (the user, 2026-12-07): no space on
+       the sides or below, and none on top either, as before */
+    padding-block: 0;
   }
 
-  /* the row scrolls inside the container: the photos at its edges are cut, which shows there is more */
+  /* the row scrolls across the whole width of its panel: the photos at its edges are cut, which shows there is more */
   .photo-strip__track {
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -83,7 +82,15 @@ const photos = pickStripPhotos(HOME_STRIP, (name) => byName.get(name)).map((phot
     display: none;
   }
 
+  /* the row meets the edges of its panel, which clips what is outside it: the focus ring is drawn inside the row, on the photos */
+  .photo-strip__track:focus-visible {
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 6px var(--color-surface);
+  }
+
   .photo-strip__list {
+    /* the script moves the row by a fraction of a pixel with a transform (photo-strip.ts): a layer of its own keeps that smooth */
+    will-change: transform;
     display: flex;
     margin: 0;
     padding: 0;

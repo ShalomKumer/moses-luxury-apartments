@@ -60,9 +60,27 @@ const Heading = asPageHeading ? 'h1' : 'h2';
   }
 
   .cabins__all {
+    --all-height: 3.25rem;
+
     display: flex;
-    /* on the left of the page, not the middle (the user, 2026-12-06), in both languages */
-    justify-content: left;
+    /* at the end of the line, not the middle (the user, 2026-12-06): on the left of a Hebrew page, on the right of an English one,
+       away from the last row's photo, which the rows put on the start side */
+    justify-content: flex-end;
     margin-block: var(--space-8) 0;
+  }
+
+  /* longer sideways and a little taller than the site's other buttons (the user, 2026-12-07) */
+  .cabins__all .button {
+    min-inline-size: 12.5rem;
+    min-block-size: var(--all-height);
+    padding-inline: var(--space-8);
+  }
+
+  /* beside the rows (a tablet and up) the button's bottom edge is level with the bottom of the last row's three small photos
+     (the user, 2026-12-07): the row ends there, so the button rises by its own height into the empty side of that row */
+  @media (min-width: 48rem) {
+    .cabins__all {
+      margin-block-start: calc(-1 * var(--all-height));
+    }
   }
 </style>

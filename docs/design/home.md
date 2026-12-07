@@ -245,9 +245,29 @@ The slogan under the headline on the photo is gone too; it stays in the logo's p
 
 ## The home page's panels (the user, 2026-12-06, after the strip)
 
-- **Each part of the home page is a panel on the cream page**, as wide as the apartments' panel (72rem); the top photo's panel is wider (84rem). The footer is not a panel and does not change. One `Panel.astro` draws the ground, a thin gold edge (`--color-panel-line`, the gold softened) and rounded corners; the part inside keeps its landmark, heading and spacing.
+- **Each part of the home page is a panel on the cream page**; since 2026-12-07 **all of them are the wide width (84rem, a rem less on each side of a phone)**, the top photo's too, with **square corners** (90 degrees, no rounding) and **a gap of at least 1.5rem** between two panels (`--panel-gap`, merged margins). The parts inside keep their own 72rem container, so the text does not spread. The footer is not a panel and does not change. One `Panel.astro` draws the ground; the part inside keeps its landmark, heading and spacing.
 - **The grounds, in order:** the top photo (dark), "about us" white (`--color-surface`), the apartments and the strip together on the band's cream (`--color-band`; the strip hangs under the rows inside the same panel), the guests' reviews on the pale gold (`--color-notice-bg`), the three points on a sand (`--color-sand`, `#e6d3a8`, new, between the band and the gold). The three points were blue for a few hours; the user did not want blue there, so the sand replaced it, with the blue headings and icons the other grounds use. `/apartments` also stands on one band panel.
+- **No border:** the thin gold edge was taken off too (the user, the same day): the parts are told apart by their grounds alone; `home-panels.spec.ts` pins a border of 0.
 - **Ornaments:** the contour lines of "about us" and of the reviews stay. A gold inner frame, a diamond on the edge and four gold corners were tried and **taken off at the user's word the same day**; `home-panels.spec.ts` pins that none of them is there.
 - **The button "all apartments"** is on the left of the page (in both languages), not in the middle, with a little air between it and the strip.
 - **The header:** the small "בס"ד" line and the links are 0.6rem nearer (the bar is that much lower); the test `header-blessing.spec.ts` still shows the line covers nothing.
 - **Contrast:** `contrast.test.ts` pins text and the blue headings on the sand and on the pale gold.
+
+## The strip moves smoothly (the user, 2026-12-06, after release 13)
+
+- **The complaint:** the strip "jerked forward" instead of rolling. **Measured** on the built page (a frame-by-frame record of the first photo's place, 3 seconds, at 1x, 2x and 3x pixel ratios): every frame moved the photo by exactly 1 px or 0 px, and **60 of 181 frames stood still**. The cause: the strip moves by its scroll position, which is a whole number of pixels, and at 40 px a second that is 0.67 px a frame.
+- **The fix:** the whole pixels still go to the scroll position (so a finger, the wheel and the keyboard keep working), and the rest of a pixel goes to a `translate3d` on the list (`will-change: transform`), which the browser draws exactly. **After:** 0 frames stand still, every frame moves 0.66 to 0.67 px (a spread of 0.00).
+- **A late frame** (a busy page, a picture being drawn) counts as at most 50 ms (`STRIP_MAX_STEP_MS`), so the row slows for a moment instead of leaping to catch up.
+- **A tenth faster (the user, the same day):** 40 px a second became 44 (`STRIP_SPEED_PX_PER_S`); the strip still moves a little in every frame (0.73 px at 60 frames a second).
+- **Tests:** `strip-scroll.test.ts` (the fraction is kept, the clamp) and `home-photo-strip.spec.ts` (every on-time frame moves between 0.2 and 1.5 px).
+
+## Panels of one width, square, with gaps; the strip edge to edge (the user, 2026-12-07)
+
+- **All the panels are the wide width** (84rem), the top photo's too; the corners are square (90 degrees) and there is no border; two panels are at least 1.5rem apart. This holds for every panel of the home page and of `/apartments`. The parts inside keep their own 72rem container.
+- **The photo strip has no space round it:** it runs from one edge of its panel to the other and down to the panel's bottom edge (no container, no padding under it). The only air is the 1.5rem between the "all apartments" button and the photos. The keyboard's focus ring is drawn inside the row, because the panel clips what lies outside it.
+
+## The button, the official site and the name (the user, 2026-12-07)
+
+- **The button "all apartments"** is longer sideways (at least 12.5rem) and a little taller (3.25rem, from 2.9rem). On a tablet and up its bottom edge is **level with the bottom of the last row's three small photos** (the row ends there, so the button rises by its own height into the row's empty side). It is at the **end of the line**: on the left of the Hebrew page (as the user showed) and, mirrored, on the right of the English one, because the rows put the last photo on the start side and a button on the left of an English page would cover it. On a phone the rows are stacked and the button follows them.
+- **"האתר הרשמי" (the official site):** the Hebrew home title is now "צימרים בצפת | דירות מוזס – האתר הרשמי" and its description opens "האתר הרשמי של דירות מוזס: …". The English texts are unchanged (not asked).
+- **The Hebrew name is "דירות מוזס"** (was "דירת מוזס") in all seven places of the dictionary (`brand.name`, the home title and description, the logo's alt text, the apartments page's description, the reviews' description, the share message and the footer line). The logo picture itself still reads "דירת מוזס" (an image: the owner's file).
