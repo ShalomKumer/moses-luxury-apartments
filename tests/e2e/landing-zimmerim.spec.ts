@@ -8,7 +8,7 @@ const PAGES = [
     path: '/zimmerim-safed/',
     safed: '/safed/',
     link: '/zimmerim-safed',
-    title: 'צימרים בצפת | דירת מוזס',
+    title: 'צימרים בצפת | דירות מוזס',
   },
   {
     label: 'English',
